@@ -1,0 +1,13 @@
+build/
+dist/
+/SZUninstaller.exe
+/SZUninstaller.old.exe
+vcpkg_installed/
+.vs/
+*.user
+settings.ini
+
+# Données d'exécution (journal, manifestes de quarantaine : contiennent des chemins personnels)
+SZ-Data/
+# Documents de travail internes
+admin/
