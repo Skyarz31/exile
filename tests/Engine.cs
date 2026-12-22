@@ -331,7 +331,7 @@ namespace Exile
                     k.SetValue("dw", unchecked((int)0xFFFFFFFF), RegistryValueKind.DWord); k.SetValue("bin", new byte[] { 1, 2, 255 }, RegistryValueKind.Binary);
                     k.SetValue("multi", new[] { "é", "b" }, RegistryValueKind.MultiString); k.SetValue("exp", "%TEMP%\\x", RegistryValueKind.ExpandString);
                 }
-                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(run, true)) k.SetValue(Id, "\"" + app + "\\app.exe\" -é");
+                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(run)) k.SetValue(Id, "\"" + app + "\\app.exe\" -é");
                 Cmd("schtasks /Create /TN \"" + task + "\" /SC ONCE /ST 00:00 /SD 01/01/2099 /TR \"" + app + "\\app.exe\" /F");
                 bool hasTask = File.Exists(Environment.SystemDirectory + "\\Tasks" + task);
 
@@ -416,7 +416,7 @@ namespace Exile
                 if (left != null) Quarantine.Purge(left, null);
                 foreach (string d in new[] { app, data, near }) try { Fs.Delete(d); } catch { }
                 Registry.CurrentUser.DeleteSubKeyTree(un, false); Registry.CurrentUser.DeleteSubKeyTree(soft, false);
-                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(run, true)) k.DeleteValue(Id, false);
+                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(run)) k.DeleteValue(Id, false);
                 using (RegistryKey k = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run", true)) if (k != null) k.DeleteValue(Id, false);
                 Cmd("schtasks /Delete /TN \"" + task + "\" /F");
             }
@@ -556,7 +556,7 @@ namespace Exile
                 // dossier déclaré sans rapport avec le programme : montré avec son contenu, jamais coché, et ce qui y pointe non plus
                 string odd = Make(Path.Combine(Path.GetDirectoryName(work), "Mes jeux " + Id.Substring(12)), "photos.bin", @"Autre jeu\x.exe"); made.Add(odd);   // hors du dossier de travail, qui porte le nom du test
                 Prog o1 = Entry(Id + "O", "Zorglub Rare", "1", odd);
-                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(run, true)) k.SetValue(Id + "Qq", "\"" + odd + "\\x.exe\"");
+                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(run)) k.SetValue(Id + "Qq", "\"" + odd + "\\x.exe\"");
                 l = Left(o1);
                 Residue d = l.FirstOrDefault(r => r.Path == odd);
                 Ok(d != null && !d.Selected && d.Reason == "rOddDir" && d.Note.Contains("photos.bin"), "dossier sans rapport : contenu montré, pas coché", d == null ? "absent" : d.Reason + " " + d.Note);
@@ -607,7 +607,7 @@ namespace Exile
             {
                 foreach (string x in made) try { Fs.Delete(x); } catch { }
                 foreach (string root in new[] { "Software", UnRoot.TrimEnd('\\') }) using (RegistryKey k = Registry.CurrentUser.OpenSubKey(root, true)) foreach (string s in k.GetSubKeyNames().Where(x => x.StartsWith(Id))) k.DeleteSubKeyTree(s, false);
-                using (RegistryKey k = Registry.CurrentUser.OpenSubKey(run, true)) k.DeleteValue(Id + "Qq", false);
+                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(run)) k.DeleteValue(Id + "Qq", false);
             }
         }
 
