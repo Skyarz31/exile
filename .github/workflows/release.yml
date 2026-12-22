@@ -1,0 +1,47 @@
+# Publie Exile.exe quand on pousse une étiquette « v… » (par exemple v0.9.0).
+# Lancé à la main (Actions > Release > Run workflow), il compile et teste sans rien publier.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Langues
+        run: node tools/lang.js
+      - name: Tests
+        shell: powershell
+        run: .\tests\run.ps1
+      - name: Compilation
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          .\build.ps1 -Out (Join-Path $PWD 'dist\Exile.exe')
+      # L'étiquette doit annoncer la même version que l'exe : sinon l'appli refuserait la mise à jour.
+      - name: Fichiers de la version (somme SHA-256, notes par langue)
+        shell: powershell
+        run: |
+          $version = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME.TrimStart('v') } else { (Get-Item dist\Exile.exe).VersionInfo.ProductVersion }
+          .\tools\release-files.ps1 -Folder dist -Version $version
+      # Brouillon d'abord, publication une fois tous les fichiers envoyés : personne ne voit une version sans son exe.
+      - name: Publication sur GitHub
+        if: github.ref_type == 'tag'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"; ver="${tag#v}"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --draft --verify-tag --title "Exile $ver" --notes-file "release-notes/$ver/en.md"
+          fi
+          gh release upload "$tag" dist/Exile.exe dist/SHA256SUMS.txt dist/release-notes.json --clobber
+          gh release edit "$tag" --draft=false --latest

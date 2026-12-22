@@ -1,4 +1,4 @@
-﻿// SZ Uninstaller - logique (sans interface). Compatible C# 5 (compilateur intégré à Windows).
+﻿// Exile - inventaire des programmes (sans interface). Compatible C# 5 (compilateur intégré à Windows).
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -9,244 +9,13 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Runtime.InteropServices;
+using System.Xml;
 using Microsoft.Win32;
+using Microsoft.Win32.SafeHandles;
 
-namespace SZ
+namespace Exile
 {
-    // ---------------------------------------------------------------- Langue
-    static class L
-    {
-        public static string Lang = "en";      // langue effective : "en" ou "fr"
-        public static string Setting = "auto"; // choix de l'utilisateur : "auto", "en", "fr"
-
-        static readonly Dictionary<string, string[]> T = new Dictionary<string, string[]>
-        {
-            {"title", new[]{"SZ Uninstaller", "SZ Uninstaller"}},
-            {"tabPrograms", new[]{"Installed programs", "Programmes installés"}},
-            {"tabDisk", new[]{"Disk space", "Espace disque"}},
-            {"language", new[]{"Language:", "Langue :"}},
-            {"auto", new[]{"Automatic (system)", "Automatique (système)"}},
-            {"search", new[]{"Search:", "Rechercher :"}},
-            {"showUpdates", new[]{"Show updates", "Afficher les mises à jour"}},
-            {"showSystem", new[]{"Show system components", "Afficher les composants système"}},
-            {"refresh", new[]{"Refresh", "Actualiser"}},
-            {"uninstall", new[]{"Uninstall...", "Désinstaller..."}},
-            {"loading", new[]{"Loading...", "Chargement..."}},
-            {"count", new[]{"{0} of {1} programs  •  total size {2}", "{0} sur {1} programmes  •  taille totale {2}"}},
-            {"storeHint", new[]{"Size = declared by the program, else measured on disk (Store apps: app + data)", "Taille = déclarée par le programme, sinon mesurée sur le disque (applis du Store : appli + données)"}},
-            {"measuring", new[]{"measuring sizes ({0} left)...", "calcul des tailles ({0} restantes)..."}},
-            {"noResults", new[]{"No program matches.", "Aucun programme ne correspond."}},
-            {"allDrives", new[]{"All drives", "Tous les disques"}},
-            {"driveLabel", new[]{"Drive:", "Disque :"}},
-            {"colDrive", new[]{"Drive", "Disque"}},
-            {"driveFree", new[]{"{0} free of {1}", "{0} libres sur {1}"}},
-            {"confTitle", new[]{"Uninstall {0}?", "Désinstaller {0} ?"}},
-            {"confCmd", new[]{"Command that will run", "Commande qui sera exécutée"}},
-            {"confDrive", new[]{"Drive {0}", "Disque {0}"}},
-            {"confNow", new[]{"Now", "Maintenant"}},
-            {"confAfter", new[]{"After (estimate)", "Après (estimation)"}},
-            {"confFree", new[]{"{0} free", "{0} libres"}},
-            {"confResult", new[]{"About {0} will be freed  →  {1} free on {2}", "Environ {0} seront libérés  →  {1} libres sur {2}"}},
-            {"confUnknown", new[]{"Size unknown: the space gained can't be estimated. Free space stays at {0}.", "Taille inconnue : l'espace gagné ne peut pas être estimé. L'espace libre reste à {0}."}},
-            {"confNote", new[]{"Estimate based on the size the program declares. Leftovers, caches or backups may change the result. No backup is made: for important programs, create a restore point first.",
-                               "Estimation basée sur la taille déclarée par le programme. Résidus, caches ou sauvegardes peuvent changer le résultat. Aucune sauvegarde n'est faite : pour un programme important, crée d'abord un point de restauration."}},
-            {"btnUninstallNow", new[]{"Uninstall", "Désinstaller"}},
-            {"btnCancel", new[]{"Cancel", "Annuler"}},
-            {"calculating", new[]{"Calculating size...", "Calcul de la taille..."}},
-            {"colName", new[]{"Name", "Nom"}},
-            {"colPublisher", new[]{"Publisher", "Éditeur"}},
-            {"colVersion", new[]{"Version", "Version"}},
-            {"colSize", new[]{"Size", "Taille"}},
-            {"colSource", new[]{"Source", "Source"}},
-            {"srcMachine", new[]{"Registry (64-bit)", "Registre (64 bits)"}},
-            {"srcMachine32", new[]{"Registry (32-bit)", "Registre (32 bits)"}},
-            {"srcUser", new[]{"Registry (user)", "Registre (utilisateur)"}},
-            {"srcStore", new[]{"Microsoft Store", "Microsoft Store"}},
-            {"noUninstaller", new[]{"This program has no uninstall command.", "Ce programme n'a pas de commande de désinstallation."}},
-            {"uninstalling", new[]{"Uninstalling... wait for the uninstaller to finish.", "Désinstallation en cours... attends la fin du désinstalleur."}},
-            {"finishedFreed", new[]{"Finished (exit code {0}). Free space on {1}: {2} (change: {3}).", "Terminé (code de sortie {0}). Espace libre sur {1} : {2} (variation : {3})."}},
-            {"error", new[]{"Error: {0}", "Erreur : {0}"}},
-            {"analyze", new[]{"Analyze", "Analyser"}},
-            {"up", new[]{"Parent folder", "Dossier parent"}},
-            {"openExplorer", new[]{"Show in Explorer", "Afficher dans l'Explorateur"}},
-            {"scanning", new[]{"Analyzing {0} ... (can take a minute)", "Analyse de {0} ... (peut prendre une minute)"}},
-            {"diskTotal", new[]{"{0}: {1} shown. Drive: {2} free of {3}. Double-click a folder to open it. Nothing is ever deleted by this tab.",
-                                "{0} : {1} affichés. Disque : {2} libres sur {3}. Double-clique un dossier pour l'ouvrir. Cet onglet ne supprime jamais rien."}},
-            {"colItem", new[]{"Folder / file", "Dossier / fichier"}},
-            {"colPct", new[]{"%", "%"}},
-            {"colBar", new[]{"Share", "Part"}},
-
-            // ---- Recherche des restes / quarantaine
-            {"tabQuarantine", new[]{"Leftovers and quarantine", "Restes et quarantaine"}},
-            {"navCleanup", new[]{"Cleanup", "Nettoyage"}},
-            {"scanningLeft", new[]{"Searching for leftovers of {0}...", "Recherche des restes de {0}..."}},
-            {"noLeftovers", new[]{"No leftovers found: {0} looks fully removed.", "Aucun reste trouvé : {0} semble entièrement supprimé."}},
-            {"stillInstalled", new[]{"{0} still seems to be installed (uninstall cancelled or unfinished): leftover search skipped.", "{0} semble encore installé (désinstallation annulée ou inachevée) : recherche des restes ignorée."}},
-            {"leftTitle", new[]{"Leftovers of {0}", "Restes de {0}"}},
-            {"leftIntro", new[]{"Checked items will be handled. \"Safe\" is pre-checked; review \"Probable\" and \"Doubtful\" yourself. By default nothing is erased: files go to quarantine (restorable) and registry keys are exported to a .reg file first.",
-                                "Les éléments cochés seront traités. « Sûr » est pré-coché ; vérifie toi-même « Probable » et « Douteux ». Par défaut rien n'est effacé : les fichiers vont en quarantaine (restaurables) et les clés du registre sont d'abord exportées en .reg."}},
-            {"colType", new[]{"Type", "Type"}},
-            {"colConf", new[]{"Confidence", "Confiance"}},
-            {"colReason", new[]{"Why it was found", "Pourquoi trouvé"}},
-            {"grpSafe", new[]{"Safe  ({0})", "Sûr  ({0})"}},
-            {"grpProbable", new[]{"Probable  ({0})", "Probable  ({0})"}},
-            {"grpDoubtful", new[]{"Doubtful - check carefully  ({0})", "Douteux - vérifie bien  ({0})"}},
-            {"cSafe", new[]{"Safe", "Sûr"}},
-            {"cProbable", new[]{"Probable", "Probable"}},
-            {"cDoubtful", new[]{"Doubtful", "Douteux"}},
-            {"kFolder", new[]{"Folder", "Dossier"}},
-            {"kFile", new[]{"File", "Fichier"}},
-            {"kShortcut", new[]{"Shortcut", "Raccourci"}},
-            {"kRegKey", new[]{"Registry key", "Clé de registre"}},
-            {"kRegValue", new[]{"Registry value", "Valeur de registre"}},
-            {"kService", new[]{"Service", "Service"}},
-            {"kTask", new[]{"Scheduled task", "Tâche planifiée"}},
-            {"rInstallDir", new[]{"Install folder still present", "Dossier d'installation toujours présent"}},
-            {"rExactName", new[]{"Name matches the program", "Nom identique au programme"}},
-            {"rContainsName", new[]{"Name contains the program name", "Le nom contient celui du programme"}},
-            {"rFuzzyName", new[]{"Name looks similar", "Nom ressemblant"}},
-            {"rUserData", new[]{"Your data (saves, documents)", "Tes données (sauvegardes, documents)"}},
-            {"rEmptyPublisher", new[]{"Empty publisher folder/key", "Dossier/clé d'éditeur vide"}},
-            {"rPackageData", new[]{"Store app data", "Données de l'appli du Store"}},
-            {"rStartFolder", new[]{"Start menu folder", "Dossier du menu Démarrer"}},
-            {"rShortcutName", new[]{"Shortcut named after the program", "Raccourci au nom du programme"}},
-            {"rShortcutTarget", new[]{"Shortcut points into the install folder", "Raccourci vers le dossier d'installation"}},
-            {"rUninstallKey", new[]{"Uninstall entry left behind", "Entrée de désinstallation restante"}},
-            {"rRunEntry", new[]{"Starts with Windows", "Démarre avec Windows"}},
-            {"rAppPath", new[]{"App Paths entry to the install folder", "Entrée App Paths vers le dossier d'installation"}},
-            {"rService", new[]{"Service runs from the install folder", "Service lancé depuis le dossier d'installation"}},
-            {"rServiceName", new[]{"Service named after the program", "Service au nom du programme"}},
-            {"rTask", new[]{"Task runs from the install folder", "Tâche lancée depuis le dossier d'installation"}},
-            {"rTaskName", new[]{"Task named after the program", "Tâche au nom du programme"}},
-            {"btnSelSafe", new[]{"Check only \"Safe\"", "Cocher seulement « Sûr »"}},
-            {"btnSelNone", new[]{"Uncheck all", "Tout décocher"}},
-            {"btnSimulate", new[]{"Simulate", "Simuler"}},
-            {"btnClean", new[]{"Clean checked", "Nettoyer les éléments cochés"}},
-            {"btnClose", new[]{"Close", "Fermer"}},
-            {"chkPermanent", new[]{"Delete permanently (no quarantine, no undo for files)", "Supprimer définitivement (pas de quarantaine, irréversible pour les fichiers)"}},
-            {"selSummary", new[]{"{0} checked of {1}  •  {2} of files", "{0} cochés sur {1}  •  {2} de fichiers"}},
-            {"permConfirm", new[]{"Files will be DELETED for good (they cannot be restored). Registry keys are still backed up as .reg files.\r\n\r\nContinue?", "Les fichiers seront SUPPRIMÉS définitivement (impossible de les restaurer). Les clés du registre restent sauvegardées en .reg.\r\n\r\nContinuer ?"}},
-            {"working", new[]{"Working... {0}", "En cours... {0}"}},
-            {"simDone", new[]{"Simulation finished: {0} item(s) would be handled. NOTHING was changed. Details in the journal.", "Simulation terminée : {0} élément(s) seraient traités. RIEN n'a été modifié. Détails dans le journal."}},
-            {"cleanDoneQ", new[]{"{0} item(s) handled. {1} moved to quarantine: that space is only freed when you purge the quarantine (tab \"Leftovers and quarantine\").", "{0} élément(s) traités. {1} déplacés en quarantaine : cet espace n'est libéré qu'en vidant la quarantaine (onglet « Restes et quarantaine »)."}},
-            {"cleanDoneP", new[]{"{0} item(s) handled. {1} deleted for good.", "{0} élément(s) traités. {1} supprimés définitivement."}},
-            {"cleanErrors", new[]{"{0} item(s) could not be handled:", "{0} élément(s) n'ont pas pu être traités :"}},
-            {"qHint", new[]{"Everything removed by the cleaner is kept here until you purge it. Restoring puts files, registry keys and tasks back where they were.",
-                            "Tout ce que le nettoyeur retire est gardé ici jusqu'à ce que tu le purges. Restaurer remet fichiers, clés de registre et tâches à leur place."}},
-            {"qEmpty", new[]{"Quarantine is empty.", "La quarantaine est vide."}},
-            {"colProgram", new[]{"Program", "Programme"}},
-            {"colDate", new[]{"Date", "Date"}},
-            {"colItems", new[]{"Items", "Éléments"}},
-            {"btnRestore", new[]{"Restore", "Restaurer"}},
-            {"btnPurge", new[]{"Purge (delete for good)", "Purger (supprimer définitivement)"}},
-            {"btnJournal", new[]{"Open journal", "Ouvrir le journal"}},
-            {"btnScanName", new[]{"Search leftovers of a removed program...", "Chercher les restes d'un programme supprimé..."}},
-            {"purgeConfirm", new[]{"Permanently delete the quarantined files of \"{0}\" ({1})? This cannot be undone.", "Supprimer définitivement les fichiers en quarantaine de « {0} » ({1}) ? Impossible d'annuler."}},
-            {"purgeDone", new[]{"Quarantine purged: {0} freed.", "Quarantaine purgée : {0} libérés."}},
-            {"restoreDone", new[]{"Everything was restored.", "Tout a été restauré."}},
-            {"restoreErrors", new[]{"Some items could not be restored:", "Certains éléments n'ont pas pu être restaurés :"}},
-            {"askName", new[]{"Name of the program that was uninstalled (as it appeared in the list):", "Nom du programme désinstallé (tel qu'il apparaissait dans la liste) :"}},
-            {"btnOk", new[]{"OK", "OK"}},
-
-            // ---- Dossiers non enregistrés, nouvelle navigation
-            {"srcFolder", new[]{"Orphan folder", "Dossier orphelin"}},
-            {"removeFolder", new[]{"Remove folder...", "Supprimer le dossier..."}},
-            {"folderCmd", new[]{"This folder will be moved to quarantine (restorable):", "Ce dossier sera déplacé en quarantaine (restaurable) :"}},
-            {"folderNote", new[]{"This program has no uninstaller. Its folder is moved to quarantine, not deleted: you can restore it from the \"Leftovers and quarantine\" tab, and the space is only freed when you purge the quarantine there. Close the program first if it is running.",
-                                 "Ce programme n'a pas de désinstalleur. Son dossier est déplacé en quarantaine, pas supprimé : tu peux le restaurer depuis l'onglet « Restes et quarantaine », et l'espace n'est libéré qu'en purgeant la quarantaine. Ferme d'abord le programme s'il est lancé."}},
-            {"folderDone", new[]{"{0}: folder moved to quarantine ({1}).", "{0} : dossier déplacé en quarantaine ({1})."}},
-            {"subProg", new[]{"Uninstall a program, then clean what it leaves behind. Click a drive to filter.", "Désinstalle un programme, puis nettoie ce qu'il laisse derrière lui. Clique sur un disque pour filtrer."}},
-            {"subDisk", new[]{"See which folders take the most space. Read-only: nothing is deleted here.", "Vois quels dossiers prennent le plus de place. Lecture seule : rien n'est supprimé ici."}},
-            {"subQuar", new[]{"Everything the cleaner removed is kept here until you purge it.", "Tout ce que le nettoyeur a retiré est gardé ici jusqu'à ce que tu le purges."}},
-            {"searchHint", new[]{"Search a program or publisher...", "Rechercher un programme ou un éditeur..."}},
-            {"showUpdatesShort", new[]{"Updates", "Mises à jour"}},
-            {"showSystemShort", new[]{"System", "Système"}},
-
-            // ---- Clic droit : ouvrir / déplacer
-            {"ctxOpen", new[]{"Open install folder", "Ouvrir le dossier d'installation"}},
-            {"ctxMove", new[]{"Move to another folder / drive...", "Déplacer vers un autre dossier / disque..."}},
-            {"ctxOpenItem", new[]{"Show in Explorer", "Afficher dans l'Explorateur"}},
-            {"noFolder", new[]{"No folder is known for this program.", "Aucun dossier connu pour ce programme."}},
-            {"moveChoose", new[]{"Choose the folder that will contain \"{0}\":", "Choisis le dossier qui contiendra « {0} » :"}},
-            {"moveConfirm", new[]{"Move this program?\r\n\r\nFrom:  {0}\r\nTo:  {1}\r\nSize:  {2}\r\nFree on {3}  after:  {4}\r\n\r\nThe program keeps working: a link is left at the old place, so Windows and shortcuts still find it. Close the program first. A move between drives can take several minutes.",
-                                  "Déplacer ce programme ?\r\n\r\nDe :  {0}\r\nVers :  {1}\r\nTaille :  {2}\r\nLibre sur {3}  après :  {4}\r\n\r\nLe programme continue de fonctionner : un lien est laissé à l'ancien emplacement, Windows et les raccourcis le retrouvent. Ferme d'abord le programme. Un déplacement entre deux disques peut prendre plusieurs minutes."}},
-            {"moveBusy", new[]{"Moving {0}... don't close this window.", "Déplacement de {0}... ne ferme pas la fenêtre."}},
-            {"moveCopying", new[]{"Copying files...", "Copie des fichiers..."}},
-            {"moveVerifying", new[]{"Checking the copy...", "Vérification de la copie..."}},
-            {"moveDone", new[]{"{0} moved to {1}. Free space on {2}: {3} (change: {4}).", "{0} déplacé vers {1}. Espace libre sur {2} : {3} (variation : {4})."}},
-            {"moveSystem", new[]{"This folder is a system or shared folder: it can't be moved safely.", "Ce dossier est un dossier système ou partagé : il ne peut pas être déplacé sans risque."}},
-            {"moveAlreadyLink", new[]{"{0} is already a link (already moved). Nothing to do.", "{0} est déjà un lien (déjà déplacé). Rien à faire."}},
-            {"moveInnerLink", new[]{"This folder contains links to other folders: moving it could break them. Cancelled.", "Ce dossier contient des liens vers d'autres dossiers : le déplacer pourrait les casser. Annulé."}},
-            {"moveInside", new[]{"The destination can't be inside the folder being moved.", "La destination ne peut pas être à l'intérieur du dossier déplacé."}},
-            {"moveExists", new[]{"The destination already exists and is not empty.", "La destination existe déjà et n'est pas vide."}},
-            {"moveBadDrive", new[]{"The destination drive is not available (network drives are not supported).", "Le disque de destination n'est pas disponible (les lecteurs réseau ne sont pas pris en charge)."}},
-            {"moveNoSpace", new[]{"Not enough free space on {0}: {1} needed, {2} available.", "Pas assez de place sur {0} : {1} nécessaires, {2} disponibles."}},
-            {"moveHoldExists", new[]{"{0} already exists (left by an earlier move). Remove it first.", "{0} existe déjà (reste d'un déplacement précédent). Supprime-le d'abord."}},
-            {"moveLocked", new[]{"Could not take over the old folder: is the program running? Close it and try again. Nothing was changed.", "Impossible de prendre la main sur l'ancien dossier : le programme est-il lancé ? Ferme-le et réessaie. Rien n'a été modifié."}},
-            {"moveCopyFail", new[]{"The copy failed (code {0}). Nothing was changed.", "La copie a échoué (code {0}). Rien n'a été modifié."}},
-            {"moveVerify", new[]{"The copy is not identical to the original. Cancelled, nothing was changed.", "La copie n'est pas identique à l'original. Annulé, rien n'a été modifié."}},
-            {"moveLinkFail", new[]{"Could not create the link ({0}). Everything was put back.", "Impossible de créer le lien ({0}). Tout a été remis en place."}},
-            {"moveLeft", new[]{"Moved, but the old copy could not be deleted ({0}: {1}). You can delete it yourself.", "Déplacé, mais l'ancienne copie n'a pas pu être supprimée ({0} : {1}). Tu peux la supprimer toi-même."}},
-        };
-
-        public static string Get(string key)
-        {
-            string[] v;
-            if (!T.TryGetValue(key, out v)) return key;
-            return v[Lang == "fr" ? 1 : 0];
-        }
-
-        // setting : "auto" (langue de Windows, anglais par défaut), "en" ou "fr".
-        public static void Apply(string setting)
-        {
-            if (setting == "en" || setting == "fr") { Setting = setting; Lang = setting; return; }
-            Setting = "auto";
-            Lang = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "fr" ? "fr" : "en";
-        }
-
-        public static string Size(long bytes)
-        {
-            if (bytes <= 0) return "-";
-            string[] u = Lang == "fr" ? new[]{"o", "Ko", "Mo", "Go", "To"} : new[]{"B", "KB", "MB", "GB", "TB"};
-            double v = bytes; int i = 0;
-            while (v >= 1024 && i < 4) { v /= 1024; i++; }
-            return v.ToString(i >= 3 ? "0.00" : "0.#", CultureInfo.CurrentCulture) + " " + u[i];
-        }
-
-        // Taille avec signe, pour les variations d'espace libre ("+1,2 Go" / "-300 Mo").
-        public static string SizeSigned(long delta)
-        {
-            if (delta == 0) return "0";
-            return (delta > 0 ? "+" : "-") + Size(Math.Abs(delta));
-        }
-    }
-
-    // ---------------------------------------------------------------- Réglages (portables)
-    static class Settings
-    {
-        static string FilePath { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "settings.ini"); } }
-
-        public static string LoadLanguage()
-        {
-            try
-            {
-                foreach (string line in File.ReadAllLines(FilePath))
-                {
-                    int eq = line.IndexOf('=');
-                    if (eq > 0 && line.Substring(0, eq).Trim() == "language") return line.Substring(eq + 1).Trim();
-                }
-            }
-            catch { }
-            return "auto";
-        }
-
-        public static void SaveLanguage(string value)
-        {
-            try { File.WriteAllText(FilePath, "language=" + value + "\r\n"); }
-            catch { /* dossier protégé : le choix reste valable pour cette session */ }
-        }
-    }
-
     // ---------------------------------------------------------------- Modèles
     class Prog
     {
@@ -256,14 +25,31 @@ namespace SZ
         public string Drive = "";   // ex. "C:\" : disque où le programme est installé (estimé)
         public string IconPath = "";      // fichier contenant le logo (exe, dll ou ico) ; vide = pas de logo connu
         public int IconIndex;
-        public System.Drawing.Bitmap IconImage;   // logo chargé à la demande (null = pas de logo : pastille de repli)
-        public bool IconTried, IconQueued;
+        public System.Windows.Media.ImageSource Icon;   // logo chargé à la demande (null = pas encore cherché)
+        public bool IconQueued;
         public bool SizePending;      // taille en cours de mesure sur le disque
         public string MeasureRoot = "";   // dossier mesuré quand la taille n'est pas déclarée
+        public string QuietUninstall = "";   // désinstallation silencieuse déclarée par le programme
+        public string InstallDate = "";      // "aaaa-mm-jj" ou vide
+        public bool FolderGuessed;           // Folder trouvé par ressemblance de nom : à confirmer par l'utilisateur
+        public bool IsProtected;             // appli du Store que Windows refuse de désinstaller
+        public RegistryHive Hive;            // où se trouve l'entrée de désinstallation
+        public RegistryView View;
+        public bool IsMsi;
         public string KeyName = "";   // nom de la sous-clé du registre (souvent le code produit MSI {GUID})
         public long SizeBytes;
+        public long LastSize;         // taille connue avant la dernière actualisation, montrée en attendant la nouvelle
+        public bool Measured;
+        public long Shown { get { return Measured ? SizeBytes : Math.Max(SizeBytes, LastSize); } }
+        public List<Prog> Contains = new List<Prog>();   // autres programmes rangés DANS son dossier (ex. les jeux dans celui de Steam)
+        public string Manifest = "";  // jeu Epic : sa fiche ; elle disparaît quand Epic le désinstalle
         public bool IsUpdate, IsSystem, IsStore;
         public string Folder = "";    // dossier réel du programme, déduit par Locator (peut rester vide)
+        public bool Broken;           // désinstalleur disparu : Windows garde une entrée qui ne mène plus à rien
+        public string Service = "";   // dossier orphelin utilisé par un service Windows (anti-triche...) : ne pas supprimer à la légère
+        public string PartOf = "";    // dossier orphelin rangé chez un éditeur dont des programmes sont installés
+        public DateTime LastUsed;     // dernier lancement connu de Windows, de Steam (MinValue = inconnu)
+        public bool Blocked;          // empêché de s'ouvrir ou de revenir (page Réglages)
         public bool IsFolder;         // dossier trouvé dans Program Files mais absent du registre (pas de désinstalleur)
     }
 
@@ -293,6 +79,46 @@ namespace SZ
             return 0;
         }
 
+        [DllImport("advapi32.dll", CharSet = CharSet.Unicode)]
+        static extern int RegQueryInfoKey(SafeRegistryHandle key, IntPtr cls, IntPtr clsLen, IntPtr reserved, IntPtr subKeys, IntPtr maxSub, IntPtr maxCls,
+            IntPtr values, IntPtr maxName, IntPtr maxValue, IntPtr security, out long lastWrite);
+
+        // Date d'installation : celle que le programme déclare (AAAAMMJJ), sinon la dernière écriture de son entrée dans le registre.
+        static string DateOf(RegistryKey k, string declared)
+        {
+            DateTime d;
+            if (DateTime.TryParseExact(declared, "yyyyMMdd", CultureInfo.InvariantCulture, DateTimeStyles.None, out d) && d.Year > 1995 && d <= DateTime.Now.AddDays(1))
+                return d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+            long t;
+            try { if (RegQueryInfoKey(k.Handle, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero, out t) == 0)
+                return DateTime.FromFileTime(t).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture); }
+            catch { }
+            return "";
+        }
+
+        // Chemin exact de son entrée dans le registre ("HKLM\SOFTWARE\WOW6432Node\..."), vide s'il n'en a pas (Store, Epic, dossier).
+        public static string EntryPath(Prog p)
+        {
+            if (p.IsStore || p.IsFolder || p.Manifest.Length > 0 || p.KeyName.Length == 0) return "";
+            bool lm = p.Hive == RegistryHive.LocalMachine;
+            return (lm ? "HKLM\\" : "HKCU\\") + (lm && p.View == RegistryView.Registry32 ? UninstallPath.Replace("SOFTWARE\\", "SOFTWARE\\WOW6432Node\\") : UninstallPath) + "\\" + p.KeyName;
+        }
+
+        // L'entrée de désinstallation existe-t-elle encore ? (vérification directe, sans tout relire)
+        public static bool EntryExists(Prog p)
+        {
+            if (p.IsStore) return Directory.Exists(p.Location ?? "");
+            if (p.IsFolder) return Directory.Exists(p.Location ?? "");
+            if (p.Manifest.Length > 0) return File.Exists(p.Manifest);
+            try
+            {
+                using (RegistryKey bk = RegistryKey.OpenBaseKey(p.Hive, p.View))
+                using (RegistryKey k = bk.OpenSubKey(UninstallPath + "\\" + p.KeyName))
+                    return k != null && Str(k, "DisplayName").Trim().Length > 0;
+            }
+            catch { return true; }   // dans le doute, on le considère comme installé
+        }
+
         public static List<Prog> Registry(bool resolve = true)
         {
             var list = new List<Prog>();
@@ -300,8 +126,55 @@ namespace SZ
             ScanHive(RegistryHive.LocalMachine, RegistryView.Registry64, "srcMachine", list, seen);
             ScanHive(RegistryHive.LocalMachine, RegistryView.Registry32, "srcMachine32", list, seen);
             ScanHive(RegistryHive.CurrentUser, RegistryView.Default, "srcUser", list, seen);
-            if (resolve) { FixSteamLocations(list); Locator.Resolve(list); }
+            Epic(list);
+            if (resolve) { FixSteamLocations(list); Locator.Resolve(list); MarkBroken(list); }
             return list;
+        }
+
+        static void MarkBroken(List<Prog> list)
+        {
+            foreach (Prog p in list)
+                try
+                {
+                    if (p.IsSystem || p.IsUpdate || p.Manifest.Length > 0 || !Directory.Exists(p.Drive)) continue;   // disque débranché : ce n'est pas cassé
+                    if (!UninstallCommand.For(p, false).Missing) continue;
+                    p.Broken = true;
+                    // Plus aucun fichier ? La taille déclarée à l'installation n'existe plus : ne pas promettre des Go qui ne sont pas là.
+                    string exe; string args; bool denied;
+                    UninstallCommand.Split(p.Uninstall, out exe, out args);
+                    string dir = p.Folder.Length > 0 ? p.Folder : p.Location.Length > 0 ? p.Location : exe.LastIndexOf('\\') > 2 ? exe.Substring(0, exe.LastIndexOf('\\')) : "";
+                    if (dir.Length > 3 && (!Directory.Exists(dir) || (Fs.List(dir, out denied).Count == 0 && !denied))) p.SizeBytes = 0;
+                }
+                catch { }
+        }
+
+        // Jeux Epic Games : Epic ne les déclare pas à Windows, ils manquent donc dans la plupart des désinstalleurs alors qu'ils pèsent
+        // des dizaines de Go. Sa liste est dans ProgramData, une fiche JSON par jeu.
+        static void Epic(List<Prog> list)
+        {
+            string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), @"Epic\EpicGamesLauncher\Data\Manifests");
+            if (!Directory.Exists(dir)) return;
+            string[] files;
+            try { files = Directory.GetFiles(dir, "*.item"); } catch { return; }
+            foreach (string f in files)
+                try { Prog p = EpicItem(f, File.ReadAllText(f, Encoding.UTF8)); if (p != null && !list.Any(o => o.Location.TrimEnd('\\').Equals(p.Location, StringComparison.OrdinalIgnoreCase))) list.Add(p); } catch { }
+        }
+
+        internal static Prog EpicItem(string file, string json)
+        {
+            Func<string, string> val = k => { Match m = Regex.Match(json, "\"" + k + "\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\""); return m.Success ? Regex.Unescape(m.Groups[1].Value.Replace("\\/", "/")) : ""; };
+            string name = val("DisplayName"), loc = val("InstallLocation").Replace('/', '\\').TrimEnd('\\'), main = val("MainGameAppName");
+            if (name.Length == 0 || loc.Length < 4 || !Directory.Exists(loc)) return null;
+            if (main.Length > 0 && main != val("AppName")) return null;   // extension d'un jeu, rangée dans son dossier
+            var p = new Prog { Name = name, Publisher = "Epic Games Launcher", Location = loc, Manifest = file, KeyName = Path.GetFileNameWithoutExtension(file), SourceKey = "srcEpic", Drive = DriveOf(loc) };
+            // Via l'Explorateur : le lanceur démarre avec les droits normaux de l'utilisateur, pas en administrateur.
+            p.Uninstall = "explorer.exe \"com.epicgames.launcher://store/library\"";
+            Match size = Regex.Match(json, "\"InstallSize\"\\s*:\\s*(\\d+)");
+            if (size.Success) p.SizeBytes = long.Parse(size.Groups[1].Value, CultureInfo.InvariantCulture);
+            string exe = Path.Combine(loc, val("LaunchExecutable").Replace('/', '\\'));
+            if (File.Exists(exe)) p.IconPath = exe;
+            try { p.InstallDate = Directory.GetCreationTime(loc).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture); } catch { }
+            return p;
         }
 
         static void ScanHive(RegistryHive hive, RegistryView view, string srcKey, List<Prog> list, HashSet<string> seen)
@@ -319,7 +192,7 @@ namespace SZ
                             using (RegistryKey k = root.OpenSubKey(name))
                             {
                                 if (k == null) continue;
-                                string dn = Str(k, "DisplayName").Trim();
+                                string dn = Regex.Replace(Str(k, "DisplayName"), @"\s+", " ").Trim();   // un retour à la ligne dans un nom couperait nos listes
                                 if (dn.Length == 0) continue;
                                 var p = new Prog();
                                 p.Name = dn;
@@ -330,7 +203,10 @@ namespace SZ
                                 p.SizeBytes = Dword(k, "EstimatedSize") * 1024;
                                 p.SourceKey = srcKey;
                                 p.Drive = DriveOf(p.Location, p.Uninstall, Str(k, "DisplayIcon"));
-                                p.KeyName = name;
+                                p.KeyName = name; p.Hive = hive; p.View = view;
+                                p.QuietUninstall = Str(k, "QuietUninstallString").Trim();
+                                p.IsMsi = Dword(k, "WindowsInstaller") == 1;
+                                p.InstallDate = DateOf(k, Str(k, "InstallDate").Trim());
                                 // DisplayIcon seul : les autres sources (MSI, menu Démarrer...) sont gérées par IconResolver.
                                 ParseIcon(Str(k, "DisplayIcon"), "", out p.IconPath, out p.IconIndex);
                                 p.IsSystem = Dword(k, "SystemComponent") == 1;
@@ -357,8 +233,8 @@ namespace SZ
             {
                 string script = "[Console]::OutputEncoding=[Text.Encoding]::UTF8; " +
                     "Get-AppxPackage | Where-Object { -not $_.IsFramework -and -not $_.IsResourcePackage -and $_.SignatureKind -ne 'System' } | " +
-                    "Select-Object Name,PackageFullName,PackageFamilyName,Version,Publisher,InstallLocation | ConvertTo-Csv -NoTypeInformation";
-                var psi = new ProcessStartInfo("powershell.exe", "-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"" + script + "\"");
+                    "Select-Object Name,PackageFullName,PackageFamilyName,Version,Publisher,InstallLocation,NonRemovable | ConvertTo-Csv -NoTypeInformation";
+                var psi = new ProcessStartInfo(Sys.Find("powershell.exe"), "-NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"" + script + "\"");
                 psi.UseShellExecute = false;
                 psi.RedirectStandardOutput = true;
                 psi.CreateNoWindow = true;
@@ -384,6 +260,9 @@ namespace SZ
                     p.Publisher = CommonName(f[4]);
                     p.Location = f[5];
                     p.StoreFamily = f[2];
+                    p.IsProtected = f.Count > 6 && f[6].Equals("True", StringComparison.OrdinalIgnoreCase);
+                    try { p.InstallDate = Directory.GetCreationTime(p.Location).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture); } catch { }
+                    ReadableStoreName(p);
                     p.Drive = DriveOf(p.Location);
                     list.Add(p);
                 }
@@ -397,6 +276,46 @@ namespace SZ
             }
             catch { }
             return list;
+        }
+
+        [DllImport("shlwapi.dll", CharSet = CharSet.Unicode)]
+        static extern int SHLoadIndirectString(string source, StringBuilder buffer, int size, IntPtr reserved);
+
+        // Get-AppxPackage donne un nom technique ("5319275A.WhatsAppDesktop"). Le vrai nom est dans le manifeste, souvent sous
+        // forme de ressource traduite ("ms-resource:AppName") que Windows sait résoudre.
+        static void ReadableStoreName(Prog p)
+        {
+            try
+            {
+                var doc = new XmlDocument();
+                doc.XmlResolver = null;
+                doc.Load(Path.Combine(p.Location, "AppxManifest.xml"));
+                string name = Resource(p, Inner(doc, "DisplayName")), pub = Resource(p, Inner(doc, "PublisherDisplayName"));
+                if (name.Length > 0) p.Name = name;
+                if (pub.Length > 0) p.Publisher = pub;
+            }
+            catch { /* manifeste illisible : on garde le nom technique */ }
+        }
+
+        static string Inner(XmlDocument doc, string tag)
+        {
+            XmlNode n = doc.SelectSingleNode("//*[local-name()='Properties']/*[local-name()='" + tag + "']");
+            return n == null ? "" : n.InnerText.Trim();
+        }
+
+        static string Resource(Prog p, string value)
+        {
+            if (!value.StartsWith("ms-resource:", StringComparison.OrdinalIgnoreCase)) return value;
+            string package = p.StoreFull.Split('_')[0], res = value.Substring("ms-resource:".Length);
+            string[] tries = res.StartsWith("//") ? new[] { value } : new[] {
+                "ms-resource://" + package + "/" + (res.StartsWith("/") ? res.Substring(1) : "resources/" + res),
+                "ms-resource://" + package + "/" + res.TrimStart('/') };
+            foreach (string t in tries)
+            {
+                var sb = new StringBuilder(512);
+                if (SHLoadIndirectString("@{" + p.StoreFull + "?" + t + "}", sb, 512, IntPtr.Zero) == 0 && sb.Length > 0) return sb.ToString().Trim();
+            }
+            return "";
         }
 
         // ---- Dossiers "orphelins" : présents dans Program Files / AppData\Local\Programs mais sans entrée de désinstallation
@@ -423,7 +342,10 @@ namespace SZ
                     foreach (string c in new[] { p.Folder, p.Location, IconResolver.MsiLocation(p), DirOf(p.IconPath), DirOf(ue) })
                     {
                         string d = (c ?? "").Trim().Trim('"').TrimEnd('\\');
-                        if (d.Length > 3 && !IsBroadDir(d)) known.Add(d);
+                        if (d.Length <= 3 || IsBroadDir(d)) continue;
+                        known.Add(d);
+                        string real = Locator.RealPath(d);   // programme déplacé : son vrai dossier (sur l'autre disque) n'est pas orphelin
+                        if (!real.Equals(d, StringComparison.OrdinalIgnoreCase)) known.Add(real.TrimEnd('\\'));
                     }
                 }
                 catch { }
@@ -458,10 +380,23 @@ namespace SZ
                     foreach (string kid in kids)
                     {
                         if (IgnoredFolderName(Path.GetFileName(kid)) || inside(kid) || above(kid)) continue;
-                        if (nonEmpty(kid)) result.Add(MakeFolderProg(kid, tn));
+                        if (nonEmpty(kid)) { Prog piece = MakeFolderProg(kid, tn); piece.PartOf = tn; result.Add(piece); }
                     }
                 }
             }
+            // Un orphelin déplacé apparaît deux fois (le lien et sa destination) : on garde le lien, qui porte l'emplacement d'origine.
+            foreach (Prog p in result.Where(x => Fs.IsLink(x.Location)).ToList())
+            {
+                string real = Locator.RealPath(p.Location).TrimEnd('\\');
+                result.RemoveAll(x => x != p && x.Location.Equals(real, StringComparison.OrdinalIgnoreCase));
+            }
+            if (result.Count > 0)
+                foreach (string svc in LeftoverScanner.Services())
+                {
+                    string image = LeftoverScanner.ImageOf(svc);
+                    if (image.Length < 4 || LeftoverScanner.InWindows(image)) continue;
+                    foreach (Prog p in result) if (p.Service.Length == 0 && LeftoverScanner.Mentions(image, p.Location)) p.Service = svc;
+                }
             return result;
         }
 
@@ -470,6 +405,7 @@ namespace SZ
             var p = new Prog();
             p.Name = Path.GetFileName(path); p.Publisher = publisher; p.Location = path; p.IsFolder = true;
             p.SourceKey = "srcFolder"; p.Drive = DriveOf(Locator.RealPath(path)); p.Folder = path;
+            try { p.InstallDate = Directory.GetCreationTime(path).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture); } catch { }
             return p;
         }
 
@@ -551,6 +487,8 @@ namespace SZ
                     string txt = File.ReadAllText(acf);
                     Match sm = Regex.Match(txt, "\"SizeOnDisk\"\\s+\"(\\d+)\"");
                     if (sm.Success) size = long.Parse(sm.Groups[1].Value);
+                    Match lp = Regex.Match(txt, "\"LastPlayed\"\\s+\"(\\d{9,11})\"");
+                    if (lp.Success) p.LastUsed = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddSeconds(long.Parse(lp.Groups[1].Value)).ToLocalTime();
                     Match im = Regex.Match(txt, "\"installdir\"\\s+\"([^\"]+)\"");
                     if (im.Success)
                     {
@@ -584,34 +522,50 @@ namespace SZ
             if (!SteamApp(p, null, out dir, out size)) return -1;
             return size;
         }
+
+        static bool Overlap(string a, string b)
+        {
+            string x = a.TrimEnd('\\') + "\\", y = b.TrimEnd('\\') + "\\";
+            return x.StartsWith(y, StringComparison.OrdinalIgnoreCase) || y.StartsWith(x, StringComparison.OrdinalIgnoreCase);
+        }
+
         // Mesure les tailles manquantes. onProgress est appelé (depuis un thread de fond) à chaque résultat.
         public static void MeasureMissing(List<Prog> list, CancellationToken ct, Action onProgress)
         {
             var todo = new List<Prog>();
             var folders = new List<Prog>();
+            var declared = list.ToDictionary(p => p, p => p.SizeBytes);
+            LastUse(list);
             foreach (Prog p in list)
             {
                 if (p.IsStore || p.SizeBytes > 0) continue;
+                if (p.Broken && p.Folder.Length == 0) continue;   // plus rien sur le disque : mesurer un dossier voisin donnerait une taille fantôme
                 if (p.IsFolder) { p.MeasureRoot = p.Location; p.SizePending = true; folders.Add(p); continue; }   // le dossier lui-même
                 long steam = SteamSize(p);
                 if (steam > 0) { p.SizeBytes = steam; continue; }
                 if (steam == 0) continue;   // jeu Steam dont la taille est introuvable : ne surtout pas mesurer le dossier de Steam
-                string r = FindRoot(p);
+                // dossier racine introuvable (ex. rangé sous "Common Files") : son propre dossier suffit
+                string r = FindRoot(p) ?? (p.Folder.Length > 3 && !IsBroadDir(p.Folder) && Directory.Exists(p.Folder) ? p.Folder : null);
                 if (r == null) continue;
                 p.MeasureRoot = r; todo.Add(p);
             }
-            // Un dossier partagé par 3 programmes ou plus (ex. "NVIDIA Corporation") ne donne pas la taille de chacun.
+            // Un dossier partagé par plusieurs programmes (ex. "NVIDIA Corporation") ne donne pas la taille de chacun.
             // On se rabat alors sur le dossier propre au programme (son InstallLocation), s'il est plus précis.
-            foreach (var grp in todo.GroupBy(x => x.MeasureRoot, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() >= 3).ToList())
+            foreach (var grp in todo.GroupBy(x => x.MeasureRoot, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() >= 2).ToList())
                 foreach (Prog p in grp)
                 {
                     string own = (p.Location ?? "").Trim().TrimEnd('\\');
                     if (own.Length > 3 && !own.Equals(p.MeasureRoot, StringComparison.OrdinalIgnoreCase) && !IsBroadDir(own) && Directory.Exists(own)) p.MeasureRoot = own;
-                    else { p.MeasureRoot = ""; todo.Remove(p); }
+                    else if (grp.Count() >= 3) { p.MeasureRoot = ""; todo.Remove(p); }   // à deux (versions 32/64 bits...), mieux vaut la taille commune que rien
                 }
             todo.AddRange(folders);
+            // Taille déclarée souvent fausse (un lanceur annonce 200 Mo et occupe 80 Go) : quand le dossier du programme n'appartient
+            // qu'à lui, on le mesure aussi et on garde la plus grande des deux valeurs.
+            var owned = list.Where(p => !p.IsStore && !p.IsFolder && p.Folder.Length > 3 && !p.FolderGuessed).ToList();
+            var check = owned.Where(p => p.SizeBytes > 0 && SteamSize(p) < 0 && !owned.Any(o => o != p && Overlap(o.Folder, p.Folder))).ToList();
+            foreach (Prog p in check) p.MeasureRoot = p.Folder;
             foreach (Prog p in todo) p.SizePending = true;
-            if (todo.Count == 0) return;
+            todo.AddRange(check);
             onProgress();
             var cache = new Dictionary<string, long>(StringComparer.OrdinalIgnoreCase);   // plusieurs programmes peuvent partager un dossier
             try
@@ -621,11 +575,71 @@ namespace SZ
                     long s; bool have;
                     lock (cache) have = cache.TryGetValue(p.MeasureRoot, out s);
                     if (!have) { s = Disk.DirSize(p.MeasureRoot, ct); lock (cache) cache[p.MeasureRoot] = s; }
-                    p.SizeBytes = s; p.SizePending = false;
+                    if (!ct.IsCancellationRequested) p.SizeBytes = Math.Max(p.SizeBytes, s);
+                    p.SizePending = false;
                     onProgress();
                 });
             }
-            catch (OperationCanceledException) { }
+            catch (OperationCanceledException) { return; }
+            Untangle(list, todo, declared);
+        }
+
+        // Le dossier de Steam contient les jeux Steam : sans correction, chaque jeu serait compté deux fois. On retire donc de la taille
+        // d'un programme celle des autres programmes rangés dans son dossier.
+        static void Untangle(List<Prog> list, List<Prog> measured, Dictionary<Prog, long> declared)
+        {
+            var full = list.ToDictionary(p => p, p => p.SizeBytes);
+            var located = list.Where(p => !p.IsStore && !p.IsFolder && p.Folder.Length > 3).ToList();
+            var roots = new HashSet<Prog>(measured);
+            foreach (Prog p in list)
+            {
+                if (p.IsStore) continue;
+                string root = roots.Contains(p) && p.MeasureRoot.Length > 3 ? p.MeasureRoot : p.Folder;
+                if (root.Length <= 3) continue;
+                string pre = root.TrimEnd('\\') + "\\";
+                p.Contains = located.Where(o => o != p && (o.Folder.TrimEnd('\\') + "\\").StartsWith(pre, StringComparison.OrdinalIgnoreCase) && o.Folder.TrimEnd('\\').Length > pre.Length && !Fs.IsLink(o.Folder)).ToList();
+                if (!roots.Contains(p) || p.Contains.Count == 0) continue;
+                // imbriqués : on ne retire que le niveau le plus haut, qui compte déjà les autres
+                long inner = p.Contains.Where(o => !p.Contains.Any(u => u != o && o.Folder.StartsWith(u.Folder.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)))
+                    .GroupBy(o => o.Folder.TrimEnd('\\').ToLowerInvariant()).Sum(g => g.Max(o => full[o]));
+                p.SizeBytes = Math.Max(declared[p], Math.Max(0, full[p] - inner));
+            }
+            foreach (Prog p in list) p.Measured = true;
+        }
+
+        // Dernier lancement : l'Explorateur note chaque programme ouvert depuis le menu Démarrer, le bureau ou un dossier ("UserAssist",
+        // chemins écrits en ROT13). Un programme lancé autrement n'y est pas : l'absence de date ne prouve donc rien.
+        static void LastUse(List<Prog> list)
+        {
+            try
+            {
+                var runs = new List<KeyValuePair<string, DateTime>>();
+                using (RegistryKey k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\Count"))
+                {
+                    if (k == null) return;
+                    string pf = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), pf86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+                    foreach (string n in k.GetValueNames())
+                    {
+                        byte[] b = k.GetValue(n) as byte[];
+                        if (b == null || b.Length < 68) continue;
+                        long t = BitConverter.ToInt64(b, 60);
+                        if (t <= 0) continue;
+                        string path = new string(n.Select(c => c >= 'a' && c <= 'z' ? (char)((c - 'a' + 13) % 26 + 'a') : c >= 'A' && c <= 'Z' ? (char)((c - 'A' + 13) % 26 + 'A') : c).ToArray());
+                        path = path.Replace("{6D809377-6AF0-444B-8957-A3773F02200E}", pf).Replace("{7C5A40EF-A0FB-4BFC-874A-C0F2E0B9FA8E}", pf86);
+                        if (Regex.IsMatch(Sys.NameOf(path), "unins|setup|install", RegexOptions.IgnoreCase)) continue;
+                        try { runs.Add(new KeyValuePair<string, DateTime>(path, DateTime.FromFileTime(t))); } catch { }
+                    }
+                }
+                List<Prog> located = list.Where(p => !p.IsStore && p.Folder.Length > 3).OrderByDescending(p => p.Folder.Length).ToList();
+                foreach (var run in runs)
+                {
+                    int bang = run.Key.IndexOf('!');   // appli du Store : "Famille!Appli"
+                    Prog owner = bang > 0 ? list.FirstOrDefault(p => p.IsStore && run.Key.StartsWith(p.StoreFamily + "!", StringComparison.OrdinalIgnoreCase))
+                        : located.FirstOrDefault(p => run.Key.StartsWith(p.Folder.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase));   // le dossier le plus précis d'abord
+                    if (owner != null && run.Value > owner.LastUsed) owner.LastUsed = run.Value;
+                }
+            }
+            catch { }
         }
 
         // DisplayIcon vaut "C:\app\app.exe,0" ou "\"C:\app\app.exe\",2" ou un .ico. Sans DisplayIcon, on
@@ -639,7 +653,7 @@ namespace SZ
                 int idx;
                 int comma = s.LastIndexOf(',');
                 if (comma > 0 && int.TryParse(s.Substring(comma + 1).Trim(), out idx)) { s = s.Substring(0, comma); index = idx; }
-                path = s.Trim().Trim('"');
+                path = Environment.ExpandEnvironmentVariables(s.Trim().Trim('"'));
                 return;
             }
             s = (uninstall ?? "").Trim();
@@ -650,7 +664,7 @@ namespace SZ
                 if (end > 0) exe = s.Substring(1, end - 1);
             }
             else exe = Regex.Match(s, @"^\S+?\.exe", RegexOptions.IgnoreCase).Value;
-            string fn = Path.GetFileName(exe).ToLowerInvariant();
+            string fn = Sys.NameOf(exe).ToLowerInvariant();   // Path.GetFileName échoue sur un chemin mal formé, et la liste entière avec lui
             if (exe.Length > 0 && fn != "msiexec.exe" && fn != "cmd.exe" && fn != "rundll32.exe") path = exe;
         }
 
@@ -669,21 +683,44 @@ namespace SZ
             return SystemDrive;
         }
 
-        // Dossiers trop larges pour estimer la taille d'un programme (un installeur mal fait peut
-        // déclarer "C:\Program Files" comme dossier d'installation).
+        // Dossiers trop larges pour être "le dossier d'un programme" : ni mesure, ni déplacement, ni suppression.
+        // Un installeur mal fait peut déclarer C:\Program Files, D:\Games ou "Documents" comme dossier d'installation.
+        static HashSet<string> broad;
+        static readonly string[] BroadNames = {
+            "program files", "program files (x86)", "programdata", "users", "windows", "games", "game", "jeux", "jeu", "applications", "apps",
+            "programs", "programmes", "steamlibrary", "steamlibrary\\steamapps", "steamlibrary\\steamapps\\common", "epic games", "xboxgames",
+            "gog games", "riot games", "origin games", "ea games", "sz-quarantine", "$recycle.bin", "system volume information", "recovery" };
+
+        static HashSet<string> BroadDirs()
+        {
+            if (broad != null) return broad;
+            var set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            Action<string> add = s => { if (!string.IsNullOrEmpty(s)) set.Add(s.TrimEnd('\\')); };
+            foreach (Environment.SpecialFolder f in Enum.GetValues(typeof(Environment.SpecialFolder)))
+                try { add(Environment.GetFolderPath(f)); } catch { }
+            string profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            foreach (string n in new[] { "Downloads", "Saved Games", "Contacts", "Links", "Searches", "Favorites", "OneDrive", "AppData", "AppData\\LocalLow", "3D Objects", @"Documents\My Games" })
+                add(Path.Combine(profile, n));
+            foreach (string n in new[] { "Programs", "Packages", "Temp", "Microsoft", "VirtualStore" }) add(Path.Combine(local, n));
+            foreach (string v in new[] { "OneDrive", "OneDriveConsumer", "OneDriveCommercial", "PUBLIC", "ProgramW6432", "TEMP", "TMP" }) add(Environment.GetEnvironmentVariable(v));
+            string pd = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+            foreach (string n in new[] { "Microsoft", "Package Cache", "Packages" }) add(Path.Combine(pd, n));
+            foreach (DriveInfo d in DriveInfo.GetDrives()) foreach (string n in BroadNames) add(d.Name + n);
+            add(AppDomain.CurrentDomain.BaseDirectory);   // nous-mêmes
+            broad = set;
+            return set;
+        }
+
         public static bool IsBroadDir(string path)
         {
             if (string.IsNullOrEmpty(path)) return true;
-            string p = path.TrimEnd('\\');
-            if (p.Length <= 2) return true;
-            Environment.SpecialFolder[] broad = {
-                Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86,
-                Environment.SpecialFolder.Windows, Environment.SpecialFolder.CommonApplicationData,
-                Environment.SpecialFolder.UserProfile, Environment.SpecialFolder.LocalApplicationData,
-                Environment.SpecialFolder.ApplicationData, Environment.SpecialFolder.Desktop };
-            foreach (var f in broad)
-                if (string.Equals(p, Environment.GetFolderPath(f).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) return true;
-            return false;
+            string p = path.Trim().TrimEnd('\\');
+            if (p.Length <= 3 || p.StartsWith("\\\\")) return true;   // racine d'un disque, partage réseau
+            HashSet<string> set = BroadDirs();
+            if (set.Contains(p)) return true;
+            if (p.EndsWith("\\steamapps", StringComparison.OrdinalIgnoreCase) || p.EndsWith("\\steamapps\\common", StringComparison.OrdinalIgnoreCase)) return true;
+            string pre = p + "\\";
+            return set.Any(b => b.StartsWith(pre, StringComparison.OrdinalIgnoreCase));   // un dossier qui CONTIENT un dossier protégé l'est aussi
         }
 
         static string CommonName(string dn)
@@ -715,63 +752,6 @@ namespace SZ
             }
             res.Add(sb.ToString());
             return res;
-        }
-    }
-
-    // ---------------------------------------------------------------- Scan du disque (lecture seule)
-    static class Disk
-    {
-        // Taille totale d'un dossier. Ignore les liens/jonctions (évite doubles comptages et boucles).
-        public static long DirSize(string root, CancellationToken ct)
-        {
-            long total = 0;
-            var stack = new Stack<string>();
-            stack.Push(root);
-            while (stack.Count > 0)
-            {
-                if (ct.IsCancellationRequested) return total;
-                string dir = stack.Pop();
-                try
-                {
-                    foreach (FileSystemInfo e in new DirectoryInfo(dir).EnumerateFileSystemInfos())
-                    {
-                        if ((e.Attributes & FileAttributes.ReparsePoint) != 0) continue;
-                        if ((e.Attributes & FileAttributes.Directory) != 0) stack.Push(e.FullName);
-                        else total += ((FileInfo)e).Length;
-                    }
-                }
-                catch { /* accès refusé : on passe */ }
-            }
-            return total;
-        }
-
-        // Taille de chaque enfant direct de 'path', calculée en parallèle.
-        public static List<Entry> Children(string path, CancellationToken ct)
-        {
-            var result = new List<Entry>();
-            var dirs = new List<string>();
-            try
-            {
-                foreach (FileSystemInfo e in new DirectoryInfo(path).EnumerateFileSystemInfos())
-                {
-                    if ((e.Attributes & FileAttributes.ReparsePoint) != 0) continue;
-                    if ((e.Attributes & FileAttributes.Directory) != 0) dirs.Add(e.FullName);
-                    else result.Add(new Entry { Path = e.FullName, Size = ((FileInfo)e).Length, IsDir = false });
-                }
-            }
-            catch { }
-            try
-            {
-                var opts = new ParallelOptions { CancellationToken = ct, MaxDegreeOfParallelism = Environment.ProcessorCount };
-                Parallel.ForEach(dirs, opts, d =>
-                {
-                    long s = DirSize(d, ct);
-                    lock (result) result.Add(new Entry { Path = d, Size = s, IsDir = true });
-                });
-            }
-            catch (OperationCanceledException) { }
-            result.Sort((a, b) => b.Size.CompareTo(a.Size));
-            return result;
         }
     }
 }

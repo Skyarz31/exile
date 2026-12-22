@@ -1,0 +1,494 @@
+Nothing was done: Windows needs your permission for this.	아무 작업도 하지 않았습니다. Windows에 사용자의 허용이 필요합니다.
+Windows gave its permission: you can go on.	Windows가 허용했습니다. 계속하셔도 됩니다.
+another tool already controls how this program starts	다른 도구가 이미 이 프로그램의 시작을 제어하고 있습니다
+Edge will no longer open, even if Windows installs it again. Links that Windows forces into Edge, and web apps installed with Edge, will do nothing. WebView2, which many other apps need, is left alone.	Windows가 다시 설치해도 Edge는 더 이상 열리지 않습니다. Windows가 Edge로 강제로 여는 링크와 Edge로 설치한 웹 앱은 작동하지 않습니다. 많은 앱에 필요한 WebView2는 건드리지 않습니다.
+Windows will no longer put this app back by itself during a big update. You can still get it from the Microsoft Store.	큰 업데이트 때 Windows가 이 앱을 스스로 되돌리지 않습니다. Microsoft Store에서는 계속 받을 수 있습니다.
+This program will no longer open, even if it is installed again.	다시 설치해도 이 프로그램은 더 이상 열리지 않습니다.
+This program will no longer open, even if it is installed again in the same folder.	같은 폴더에 다시 설치해도 이 프로그램은 더 이상 열리지 않습니다.
+Edge is the only browser on this computer. Install another one first, otherwise you could no longer open any web page.	이 컴퓨터의 브라우저는 Edge뿐입니다. 먼저 다른 브라우저를 설치하세요. 그렇지 않으면 웹 페이지를 열 수 없습니다.
+Edge is your default browser: choose another one in the Windows settings, otherwise links will no longer open.	Edge가 기본 브라우저입니다. Windows 설정에서 다른 브라우저를 선택하세요. 그렇지 않으면 링크가 열리지 않습니다.
+Block {0}?	{0}을(를) 차단할까요?
+Nothing is deleted, and you can unblock it at any time in Settings.	아무것도 삭제되지 않으며, 설정에서 언제든 차단을 풀 수 있습니다.
+Block	차단
+Not changed: 	변경되지 않음: 
+{0} is blocked.	{0}이(가) 차단되었습니다.
+{0} is no longer blocked.	{0}의 차단이 해제되었습니다.
+Graphics cache of games	게임 그래픽 캐시
+Shaders prepared by the graphics driver. A game rebuilds what it needs: its next start may just take longer.	그래픽 드라이버가 준비한 셰이더입니다. 게임이 필요한 것을 다시 만들며, 다음 시작이 조금 오래 걸릴 수 있습니다.
+Temporary files	임시 파일
+Left by installers and programs. Anything a program is still working on is recent, and stays.	설치 관리자와 프로그램이 남긴 파일입니다. 프로그램이 아직 쓰는 것은 최근 파일이므로 남습니다.
+Crash reports	충돌 보고서
+Only useful to a developer looking into a crash.	충돌을 조사하는 개발자에게만 유용합니다.
+ was not found in Windows	 Windows에서 찾을 수 없음
+protected path, left alone	보호된 경로라 그대로 둠
+in use: 	사용 중: 
+in use: close the program and try again	사용 중: 프로그램을 닫고 다시 시도하세요
+backup failed, not deleted	백업에 실패하여 삭제하지 않음
+Unknown program	알 수 없는 프로그램
+not inside this quarantine, left alone	이 격리 보관함 밖이라 그대로 둠
+drive {0} is not connected	{0} 드라이브가 연결되어 있지 않음
+its original place is unknown: open the quarantine folder to take it back yourself	원래 위치를 알 수 없음: 격리 폴더를 열어 직접 가져오세요
+no longer in quarantine	격리 보관함에 더 이상 없음
+something already exists at the original place	원래 위치에 이미 다른 항목이 있음
+line of its list is damaged and was kept as is|lines of its list are damaged and were kept as is	개의 목록 줄이 손상되어 그대로 두었습니다
+less than a minute left	1분 미만 남음
+about {0} min left	약 {0}분 남음
+about {0} h {1:00} left	약 {0}시간 {1:00}분 남음
+For every account	모든 계정용
+For this account only	이 계정 전용
+Microsoft Store	Microsoft Store
+Safe	안전
+Probable	가능성 높음
+Doubtful	불확실
+Folder	폴더
+File	파일
+Shortcut	바로 가기
+Registry key	레지스트리 키
+Registry value	레지스트리 값
+Service	서비스
+Scheduled task	예약된 작업
+Install folder still present	설치 폴더가 아직 있음
+Name matches the program	프로그램과 이름이 같음
+Name contains the program name	이름에 프로그램 이름이 들어 있음
+Name looks similar	비슷한 이름
+Your data (saves, documents)	내 데이터(저장 파일, 문서)
+Empty publisher folder/key	비어 있는 게시자 폴더/키
+Store app data	Store 앱 데이터
+Start menu folder	시작 메뉴 폴더
+Shortcut named after the program	프로그램 이름의 바로 가기
+Shortcut points into the install folder	설치 폴더로 연결되는 바로 가기
+Uninstall entry left behind	남아 있는 제거 항목
+Starts with Windows	Windows와 함께 시작
+App Paths entry to the install folder	설치 폴더로 연결되는 App Paths 항목
+Service runs from the install folder	설치 폴더에서 실행되는 서비스
+Service named after the program	프로그램 이름의 서비스
+Task runs from the install folder	설치 폴더에서 실행되는 작업
+Task named after the program	프로그램 이름의 작업
+Epic Games	Epic Games
+Orphan folder	주인 없는 폴더
+Copying files...	파일 복사 중...
+Checking the copy...	복사본 확인 중...
+Cancelled. The copy was removed, the original did not move.	취소했습니다. 복사본은 제거되었고 원본은 그대로입니다.
+Folder found by its name: check that it is the right one	이름으로 찾은 폴더: 맞는지 확인하세요
+Declared as its folder, but its name is unrelated: check what is inside	프로그램 폴더로 등록되어 있지만 이름이 관련 없음: 내용을 확인하세요
+This folder is a system or shared folder: it can't be moved safely.	시스템 폴더 또는 공유 폴더라 안전하게 이동할 수 없습니다.
+{0} is already a link (already moved). Nothing to do.	{0}은(는) 이미 링크입니다(이미 이동됨). 할 일이 없습니다.
+This folder contains links to other folders: moving it could break them. Cancelled.	이 폴더에는 다른 폴더로 가는 링크가 있어 이동하면 깨질 수 있습니다. 취소했습니다.
+The destination can't be inside the folder being moved.	대상은 이동하는 폴더 안에 있을 수 없습니다.
+The destination already exists and is not empty.	대상이 이미 있고 비어 있지 않습니다.
+The destination drive is not available (network drives are not supported).	대상 드라이브를 사용할 수 없습니다(네트워크 드라이브는 지원하지 않음).
+{0} already exists (left by an earlier move). Remove it first.	{0}이(가) 이미 있습니다(이전 이동의 흔적). 먼저 제거하세요.
+Could not take over the old folder: is the program running? Close it and try again. Nothing was changed.	이전 폴더를 넘겨받지 못했습니다. 프로그램이 실행 중인가요? 닫고 다시 시도하세요. 변경된 것은 없습니다.
+The copy failed (code {0}). Nothing was changed.	복사에 실패했습니다(코드 {0}). 변경된 것은 없습니다.
+The copy is not identical to the original. Cancelled, nothing was changed.	복사본이 원본과 다릅니다. 취소했으며 변경된 것은 없습니다.
+Could not create the link ({0}). Everything was put back.	링크를 만들지 못했습니다({0}). 모두 원래대로 되돌렸습니다.
+Moved, but the old copy could not be deleted ({0}: {1}). You can delete it yourself.	이동했지만 이전 복사본을 삭제하지 못했습니다({0}: {1}). 직접 삭제하셔도 됩니다.
+Files of a program you moved to another folder	다른 폴더로 이동한 프로그램의 파일
+Created during the monitored installation	모니터링한 설치 중에 생성됨
+empty	비어 있음
+contains 	내용: 
+another entry with the same name is still installed	같은 이름의 다른 항목이 아직 설치되어 있음
+Something went wrong: 	문제가 발생했습니다: 
+Details are in the journal.	자세한 내용은 로그에 있습니다.
+An operation is still running. Wait for it to finish before closing.	작업이 아직 진행 중입니다. 끝난 뒤에 닫아 주세요.
+Programs	프로그램
+Disk space	디스크 공간
+Startup	시작 프로그램
+Quarantine	격리 보관함
+Install monitor	설치 모니터링
+Settings	설정
+Versions and updates	버전 및 업데이트
+Version {0} is available. Click to see what is new.	버전 {0}을(를) 사용할 수 있습니다. 클릭하여 새로운 기능을 확인하세요.
+The list could not be read completely: 	목록을 모두 읽지 못했습니다: 
+{0} of {1} ({2} %)	{1} 중 {0} ({2} %)
+Windows does not allow this app to be uninstalled.	Windows에서 이 앱의 제거를 허용하지 않습니다.
+A Windows service runs from this folder ({0}): it belongs to a program that is still in use, often the anti-cheat of a game. Removing it can stop that game from starting.	이 폴더에서 Windows 서비스가 실행됩니다({0}). 아직 사용 중인 프로그램, 흔히 게임의 치트 방지 서비스입니다. 제거하면 게임이 시작되지 않을 수 있습니다.
+Continue anyway	그래도 계속
+Its uninstaller no longer exists on this computer. You can still remove the program by force: its files, shortcuts and registry entries are listed, and you choose what goes.	이 컴퓨터에 제거 프로그램이 더 이상 없습니다. 그래도 강제로 제거할 수 있습니다. 파일, 바로 가기, 레지스트리 항목이 표시되며 무엇을 지울지 직접 선택합니다.
+Force removal	강제 제거
+Use this only if its own uninstaller is missing or broken. It will not be run: the app lists what belongs to the program and you choose what goes. Nothing is removed before you confirm that list.	자체 제거 프로그램이 없거나 고장 난 경우에만 사용하세요. 제거 프로그램은 실행되지 않으며, 앱이 관련 항목을 나열하면 무엇을 지울지 직접 선택합니다. 확인하기 전에는 아무것도 제거되지 않습니다.
+List its files	항목 나열
+Preparing...	준비 중...
+Creating a restore point (up to a minute)...	복원 지점 만드는 중(최대 1분)...
+No restore point was created	복원 지점이 만들어지지 않았습니다
+Continue without it	없이 계속
+Removing {0}...	{0} 제거 중...
+Uninstalling {0}. Follow its own window if one opens.	{0} 제거 중. 자체 창이 열리면 안내를 따르세요.
+I am done, continue	완료했습니다, 계속
+In the Epic library that opens, click the three dots of {0}, then Uninstall. This page continues by itself.	열리는 Epic 라이브러리에서 {0}의 점 세 개를 클릭한 다음 제거를 클릭하세요. 이 페이지는 자동으로 계속됩니다.
+Checking {0}...	{0} 확인 중...
+Looking for what {0} left behind...	{0}의 잔여 항목 검색 중...
+Not everything went well	일부 작업이 실패했습니다
+Here is what failed. Everything else was done normally.	실패한 항목은 다음과 같습니다. 나머지는 정상적으로 처리되었습니다.
+{0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.	{0}이(가) 아직 설치되어 있습니다. 제거가 취소되었거나 끝나지 않았습니다. 잔여 항목은 검색하지 않았습니다.
+These programs are still installed (cancelled or unfinished):	다음 프로그램은 아직 설치되어 있습니다(취소 또는 미완료):
+Still installed	아직 설치됨
+You can block it instead: it will no longer open.	대신 차단할 수 있습니다. 더 이상 열리지 않습니다.
+Block...	차단...
+Leave it	그대로 두기
+Force removal...	강제 제거...
+ free	 사용 가능
+{0}: moved to quarantine. Empty it to free the space.	{0}: 격리했습니다. 공간을 확보하려면 비우세요.
+{0}: removed, nothing left behind.	{0}: 제거했으며 남은 항목이 없습니다.
+Nothing found that clearly belongs to this program.	이 프로그램의 것이 확실한 항목을 찾지 못했습니다.
+Programs are running	프로그램이 실행 중입니다
+These programs are running from the files to handle. Save your work in them, then close them to continue.	처리할 파일에서 다음 프로그램이 실행 중입니다. 작업을 저장한 뒤 닫고 계속하세요.
+Close them	프로그램 닫기
+Checking the folder...	폴더 확인 중...
+its folder is unknown	폴더를 알 수 없음
+shares its folder with another program of the selection	선택한 다른 프로그램과 폴더를 공유함
+Some cannot be moved:	일부는 이동할 수 없습니다:
+Move the others	나머지 이동
+None can be moved:	이동할 수 있는 항목이 없습니다:
+Choose the folder that will contain {0}	{0}을(를) 넣을 폴더 선택
+Measuring the folder...	폴더 크기 측정 중...
+Not enough room on {0}: {1} needed, {2} free.	{0}에 공간이 부족합니다. {1} 필요, {2} 사용 가능.
+From:  	원본: 
+To:  	대상: 
+Size:  	크기: 
+Free afterwards:  	이동 후 여유 공간: 
+Move {0}?	{0}을(를) 이동할까요?
+The program keeps working: a link stays at the old place, so Windows and the shortcuts still find it. The original is only deleted once the copy has been checked, and you can cancel during the copy.	프로그램은 계속 작동합니다. 이전 위치에 링크가 남아 Windows와 바로 가기가 계속 찾을 수 있습니다. 원본은 복사본을 확인한 뒤에만 삭제되며, 복사 중에 취소할 수 있습니다.
+Move	이동
+{0} moved to {1}.	{0}을(를) {1}(으)로 이동했습니다.
+Move {0} back?	{0}을(를) 되돌릴까요?
+Its files return to their original place and the link is removed.	파일이 원래 위치로 돌아가고 링크가 제거됩니다.
+Move back	되돌리기
+{0} is back in {1}.	{0}이(가) {1}(으)로 돌아왔습니다.
+Moving {0}. 	{0} 이동 중. 
+Cancel	취소
+Cancelling, the copy is being removed...	취소 중, 복사본을 제거하고 있습니다...
+Finishing...	마무리 중...
+Not moved	이동하지 못함
+These could not be moved:	다음은 이동하지 못했습니다:
+Moved, with a remark	이동함, 참고 사항 있음
+See this program	이 프로그램 보기
+Measuring...	측정 중...
+Move to quarantine?	격리할까요?
+It leaves its folder but can be put back from the Quarantine page. Its space is only freed when you empty the quarantine.	폴더에서 빠지지만 격리 보관함 페이지에서 되돌릴 수 있습니다. 공간은 격리 보관함을 비울 때 확보됩니다.
+Move to quarantine	격리하기
+{0} is in quarantine: empty it to free {1}.	{0}을(를) 격리했습니다. {1}을(를) 확보하려면 비우세요.
+Windows needs this. The app does not touch it.	Windows에 필요한 항목이라 앱이 건드리지 않습니다.
+This is the quarantine: empty it from its own page.	격리 보관함입니다. 전용 페이지에서 비우세요.
+This belongs to {0}, which is installed. Uninstall or move the program instead: removing its files by hand would break it.	설치되어 있는 {0}의 항목입니다. 파일을 직접 지우면 고장 나므로 프로그램을 제거하거나 이동하세요.
+Find leftovers	잔여 항목 찾기
+Name of the program you already uninstalled, as it was shown in the list:	이미 제거한 프로그램의 이름(목록에 표시되던 대로):
+Search	검색
+This name is too short or too common to search safely.	이름이 너무 짧거나 흔해서 안전하게 검색할 수 없습니다.
+This program is still installed. Uninstall it from the Programs page first.	이 프로그램은 아직 설치되어 있습니다. 먼저 프로그램 페이지에서 제거하세요.
+Nothing found for {0}.	{0}에 대한 항목이 없습니다.
+size unknown	크기 알 수 없음
+Free on {0}	{0} 여유 공간
+Quarantined folders keep using space until you empty the quarantine.	격리된 폴더는 비울 때까지 공간을 차지합니다.
+About {0} will be freed (estimate).	약 {0}이(가) 확보됩니다(예상).
+Size unknown: the space gained cannot be estimated.	크기를 알 수 없어 확보될 공간을 예상할 수 없습니다.
+Other programs are stored in its folder and may be removed with it: {0}.	폴더 안에 다른 프로그램이 있어 함께 제거될 수 있습니다: {0}.
+Delete for good	영구 삭제
+Frees the space at once, but the folder cannot be restored. Otherwise it goes to quarantine.	공간을 바로 확보하지만 폴더를 복원할 수 없습니다. 끄면 격리됩니다.
+Create a restore point first	먼저 복원 지점 만들기
+Lets you bring Windows settings back if something goes wrong. Takes up to a minute.	문제가 생기면 Windows 설정을 되돌릴 수 있습니다. 최대 1분이 걸립니다.
+Without questions, when possible	가능하면 묻지 않고 제거
+Uses the silent mode the program declares. You will not be asked whether to keep your settings.	프로그램이 제공하는 자동 모드를 사용합니다. 설정을 보관할지 묻지 않습니다.
+Keep it from coming back	다시 돌아오지 못하게 하기
+Command: 	명령: 
+Remove	제거
+Uninstall	프로그램 제거
+Remove this folder?	이 폴더를 제거할까요?
+Uninstall?	제거할까요?
+Safe: clearly belongs to this program	안전: 이 프로그램의 것이 확실함
+Probable: check before ticking	가능성 높음: 선택하기 전에 확인하세요
+Doubtful: may be your own files or another program	불확실: 내 파일이나 다른 프로그램일 수 있음
+Force removal of {0}	{0} 강제 제거
+Leftovers of {0}	{0}의 잔여 항목
+This is what belongs to the program. Ticked items will be removed.	프로그램에 속한 항목입니다. 선택한 항목이 제거됩니다.
+The program left these items behind. Only the safe ones are ticked: check the others yourself.	프로그램이 남긴 항목입니다. 안전한 것만 선택되어 있으니 나머지는 직접 확인하세요.
+Tick only the safe ones	안전한 것만 선택
+Tick all	모두 선택
+Untick all	모두 해제
+Show in Explorer	탐색기에서 보기
+Copy path	경로 복사
+Delete files for good	파일 영구 삭제
+Frees the space at once, no way back. Otherwise files go to quarantine. Registry entries are always backed up.	공간을 바로 확보하지만 되돌릴 수 없습니다. 끄면 파일이 격리됩니다. 레지스트리는 항상 백업됩니다.
+Close	닫기
+Simulate	시뮬레이션
+Shows on each line what would happen, without changing anything.	아무것도 바꾸지 않고 각 줄에 일어날 일을 보여 줍니다.
+{0} of {1} ticked  •  {2}	{1}개 중 {0}개 선택  •  {2}
+Clean	정리
+Delete for good?	영구 삭제할까요?
+These files cannot be restored afterwards.	이 파일은 나중에 복원할 수 없습니다.
+Delete	삭제
+Would fail, 	실패 예상, 
+Would be backed up, then removed	백업 후 제거될 예정
+Would be deleted for good	영구 삭제될 예정
+Would go to quarantine	격리될 예정
+Simulation finished	시뮬레이션 완료
+Nothing was changed. {0} would be removed: the result is now written on each line.	변경된 것은 없습니다. {0}이(가) 제거될 예정이며, 결과가 각 줄에 표시됩니다.
+Would fail, because a program is using them:	프로그램이 사용 중이라 실패할 항목:
+Some items stayed in place	일부 항목이 남았습니다
+{0} handled. These could not be:	{0} 처리됨. 다음은 처리하지 못했습니다:
+{0} freed.	{0} 확보했습니다.
+{0} in quarantine: empty it to free the space.	{0} 격리됨: 공간을 확보하려면 비우세요.
+program|programs	개 프로그램
+program moved.|programs moved.	개 프로그램을 이동했습니다.
+item|items	개 항목
+item handled. |items handled. 	개 항목을 처리했습니다. 
+Blocked	차단됨
+Broken	손상됨
+Component?	구성 요소?
+Orphan	주인 없음
+Update	업데이트
+System	시스템
+{0} free of {1}	{1} 중 {0} 사용 가능
+No installed program was found.	설치된 프로그램이 없습니다.
+Reading the list of installed programs...	설치된 프로그램 목록을 읽는 중...
+looking for Store apps...	Store 앱 검색 중...
+measuring {0} sizes...	크기 {0}개 측정 중...
+Search (Ctrl+F)	검색(Ctrl+F)
+More	더 보기
+Name	이름
+Size	크기
+Installed	설치 날짜
+Last used	마지막 사용
+Drive	드라이브
+All	전체
+Desktop	데스크톱
+Orphans	주인 없음
+Show updates	업데이트 표시
+Show system components	시스템 구성 요소 표시
+Find leftovers of a program by its name...	이름으로 프로그램의 잔여 항목 찾기...
+Export the list (CSV)...	목록 내보내기(CSV)...
+Refresh (F5)	새로 고침(F5)
+The app runs with another account than yours ({0}). Store apps, startup entries and personal settings shown here are those of the administrator account.	앱이 다른 계정({0})으로 실행 중입니다. 여기 표시되는 Store 앱, 시작 항목, 개인 설정은 관리자 계정의 것입니다.
+{0} is back on this computer. It is still blocked: it cannot open.	{0}이(가) 이 컴퓨터에 다시 나타났습니다. 여전히 차단되어 열 수 없습니다.
+Uninstall again	다시 제거
+{0} are waiting in quarantine. That space is not free yet: empty the quarantine when you are sure you no longer need these files.	{0}이(가) 격리되어 있습니다. 아직 확보된 공간이 아닙니다. 파일이 더 필요 없다고 확신하면 격리 보관함을 비우세요.
+The oldest has been there for {0} days.	가장 오래된 항목은 {0}일째 보관 중입니다.
+See	보기
+Reading...	읽는 중...
+No orphan folder: every program folder has its uninstaller.	주인 없는 폴더가 없습니다. 모든 프로그램 폴더에 제거 프로그램이 있습니다.
+No broken entry.	손상된 항목이 없습니다.
+No program matches these filters.	이 필터에 맞는 프로그램이 없습니다.
+Show them	표시하기
+Untick them	선택 해제하기
+Choose a program to see its details.\n\nTick several to uninstall them one after the other.	프로그램을 선택하면 자세한 내용이 표시됩니다.\n\n여러 개를 선택하면 차례로 제거할 수 있습니다.
+Uninstall all {0}	{0}개 모두 제거
+Move them...	이동...
+Clear selection	선택 취소
+Blocked: once uninstalled, Windows will not install it again by itself.	차단됨: 제거한 뒤에 Windows가 스스로 다시 설치하지 않습니다.
+Blocked: this program can no longer open. You can unblock it by right-clicking it, or in Settings.	차단됨: 이 프로그램은 더 이상 열리지 않습니다. 마우스 오른쪽 버튼이나 설정에서 해제할 수 있습니다.
+Its uninstaller is gone: Windows only kept this entry. You can remove it, with whatever is left of the program.	제거 프로그램이 사라지고 이 항목만 남아 있습니다. 남은 파일과 함께 제거할 수 있습니다.
+A Windows service runs from this folder ({0}). It is probably still useful, often the anti-cheat of a game: do not remove it.	이 폴더에서 Windows 서비스가 실행됩니다({0}). 아직 필요할 가능성이 높으며 흔히 게임의 치트 방지 기능입니다. 제거하지 마세요.
+This folder sits with the installed programs of {0}: it may be one of their parts.	{0}의 설치된 프로그램과 함께 있는 폴더입니다. 구성 요소일 수 있습니다.
+This folder has no uninstaller. It may be a leftover, or a game managed by its own launcher.	이 폴더에는 제거 프로그램이 없습니다. 잔여 항목이거나 자체 실행기가 관리하는 게임일 수 있습니다.
+measuring...	측정 중...
+no file left	남은 파일 없음
+unknown	알 수 없음
+Version	버전
+ (found by its name)	 (이름으로 찾음)
+Other programs in its folder (not counted)	폴더 안의 다른 프로그램(계산 제외)
+Moved to	이동한 위치
+Source	출처
+Installed for	설치 대상
+Remove the folder	폴더 제거
+Remove this entry	이 항목 제거
+Open folder	폴더 열기
+Stuck? Force the removal	막혔나요? 강제 제거
+Open its folder	폴더 열기
+Move back to its original place	원래 위치로 되돌리기
+Move to another folder or drive...	다른 폴더나 드라이브로 이동...
+Analyze its folder	폴더 분석
+Copy name	이름 복사
+Remove the folder...	폴더 제거...
+Uninstall...	제거...
+Unblock	차단 해제
+Keep it from coming back...	다시 돌아오지 못하게 하기...
+Move {0} programs to another drive...	프로그램 {0}개를 다른 드라이브로 이동...
+Uninstall {0} programs...	프로그램 {0}개 제거...
+Publisher	게시자
+Size (bytes)	크기(바이트)
+programs	프로그램
+List exported: 	목록을 내보냈습니다: 
+Point at a window	창 가리키기
+Find a program by its window: hold this button, drag it onto the window, release	창으로 프로그램 찾기: 이 버튼을 누른 채 창으로 끌어다 놓으세요
+No installed program found for {0}	{0}에 해당하는 설치된 프로그램이 없습니다
+ticked program is hidden by the search or a filter: |ticked programs are hidden by the search or a filter: 	개의 선택한 프로그램이 검색이나 필터로 숨겨져 있습니다: 
+program selected|programs selected	개 프로그램 선택됨
+More actions	추가 작업
+What takes room, and where to start when a drive is full. Nothing is removed without asking you.	무엇이 공간을 차지하는지, 드라이브가 가득 찼을 때 어디서 시작할지 보여 줍니다. 묻지 않고 제거하는 것은 없습니다.
+Folders	폴더
+Biggest files	가장 큰 파일
+Make room	공간 확보
+Analyze another folder...	다른 폴더 분석...
+Folder to analyze	분석할 폴더
+Open in Explorer	탐색기에서 열기
+Analyze again	다시 분석
+Look inside	안을 보기
+Move to quarantine...	격리하기...
+Analyzing {0}\nA whole drive can take a minute.	{0} 분석 중\n드라이브 전체는 1분 정도 걸릴 수 있습니다.
+This folder is empty, or Windows does not allow reading it.	폴더가 비어 있거나 Windows가 읽기를 허용하지 않습니다.
+Click a drive to see what fills it.	드라이브를 클릭하면 무엇이 차지하는지 볼 수 있습니다.
+Reserved by Windows or not readable (restore points, protected folders...)	Windows가 예약했거나 읽을 수 없음(복원 지점, 보호된 폴더...)
+Program not found	프로그램을 찾을 수 없음
+on	켜짐
+off	꺼짐
+Startup folder	시작프로그램 폴더
+Every account	모든 계정
+This account	이 계정
+Stop starting this service with Windows? Its program can still start it when needed. Leave it on if it belongs to an antivirus, a driver or a device you use.	이 서비스를 Windows와 함께 시작하지 않을까요? 필요할 때 프로그램이 시작할 수는 있습니다. 백신, 드라이버 또는 사용 중인 장치의 서비스라면 켜 두세요.
+Turn off	끄기
+Programs that start with Windows.	Windows와 함께 시작되는 프로그램입니다.
+{0} of {1} services start with Windows and run in the background. Those of Windows itself are not shown.	서비스 {1}개 중 {0}개가 Windows와 함께 시작되어 백그라운드에서 실행됩니다. Windows 자체 서비스는 표시되지 않습니다.
+{0} of {1} start with Windows. Turning one off deletes nothing: you can turn it back on at any time.	{1}개 중 {0}개가 Windows와 함께 시작됩니다. 꺼도 삭제되지 않으며 언제든 다시 켤 수 있습니다.
+Services	서비스
+Starts	시작
+Show the file	파일 보기
+Copy command	명령 복사
+Remove this entry...	이 항목 제거...
+Nothing starts with Windows.	Windows와 함께 시작되는 항목이 없습니다.
+Remove this startup entry? The program itself stays installed, and you can bring the entry back from the Quarantine page.	이 시작 항목을 제거할까요? 프로그램은 그대로 설치되어 있으며, 격리 보관함 페이지에서 항목을 되돌릴 수 있습니다.
+ (startup)	 (시작 프로그램)
+What you cleaned waits here and can be put back. Its space is only freed when you empty it.	정리한 항목은 여기에 보관되며 되돌릴 수 있습니다. 비울 때 비로소 공간이 확보됩니다.
+Space used by the quarantine	격리 보관함이 차지하는 공간
+Journal	로그
+Empty all	모두 비우기
+The quarantine is empty.\n\nAfter each uninstall, the app looks for leftovers. Those you clean come here first, in case one was still useful.	격리 보관함이 비어 있습니다.\n\n제거할 때마다 앱이 잔여 항목을 찾습니다. 정리한 항목은 아직 필요할 수 있으므로 먼저 여기에 보관됩니다.
+for {0} days	{0}일째
+on drive {0}, which is not connected	연결되지 않은 {0} 드라이브에 있음
+some files are gone	일부 파일이 사라짐
+Registry backup	레지스트리 백업
+Put back	되돌리기
+Empty	비우기
+The journal is empty.	로그가 비어 있습니다.
+Putting {0} back...	{0} 되돌리는 중...
+{0} is back in place.	{0}이(가) 제자리로 돌아왔습니다.
+Not everything was put back	일부는 되돌리지 못했습니다
+These items stay in quarantine:	다음 항목은 격리 상태로 남습니다:
+Empty the quarantine?	격리 보관함을 비울까요?
+{0} will be deleted for good, along with the registry backups. This cannot be undone.	{0}이(가) 레지스트리 백업과 함께 영구 삭제됩니다. 되돌릴 수 없습니다.
+Emptying the quarantine... 	격리 보관함 비우는 중... 
+Some files could not be deleted	일부 파일을 삭제하지 못했습니다
+They stay in quarantine:	격리 상태로 남습니다:
+Notes what an installer adds, so that it can all be found again on the day you uninstall.	설치 관리자가 추가하는 항목을 기록하여 제거하는 날 모두 찾을 수 있게 합니다.
+Watching since {0}	{0}부터 모니터링 중
+Before you install a program	프로그램을 설치하기 전에
+Install your program now, start it once if you can, then come back and click Finish. You may close this app or restart the computer meanwhile.	이제 프로그램을 설치하고 가능하면 한 번 실행한 뒤 돌아와 완료를 클릭하세요. 그동안 이 앱을 닫거나 컴퓨터를 다시 시작해도 됩니다.
+Click Start watching, install the program, then click Finish. The app compares folders, registry, services, tasks and shortcuts before and after.	시작하기를 클릭하고 프로그램을 설치한 다음 완료를 클릭하세요. 설치 전후의 폴더, 레지스트리, 서비스, 작업, 바로 가기를 비교합니다.
+Finish	완료
+Start watching	시작하기
+No monitored program yet.\n\nPrograms already installed do not need this: their leftovers are searched anyway. Monitoring only makes the search more precise.	아직 모니터링한 프로그램이 없습니다.\n\n이미 설치된 프로그램에는 필요 없습니다. 잔여 항목은 어쨌든 검색됩니다. 모니터링은 검색을 더 정확하게 할 뿐입니다.
+Monitored programs	모니터링한 프로그램
+Details	자세히
+Forget	기록 삭제
+Forget {0}?	{0}의 기록을 삭제할까요?
+The program stays installed, but the list of what it added is lost: its leftovers will be found less precisely. This cannot be undone.	프로그램은 그대로 설치되어 있지만 추가한 항목의 목록이 사라져 잔여 항목을 덜 정확하게 찾게 됩니다. 되돌릴 수 없습니다.
+Taking note of the current state...	현재 상태 기록 중...
+Comparing...	비교 중...
+Nothing new was found since the start.	시작 이후 새로운 항목이 없습니다.
+Stop watching	모니터링 중지
+Keep watching	계속 모니터링
+Name of the installed program:	설치한 프로그램 이름:
+Save	저장
+Every change applies and is saved at once.	변경 사항은 바로 적용되고 저장됩니다.
+Theme	테마
+Language	언어
+System follows the language of Windows (English if it is not available).	시스템은 Windows 언어를 따릅니다(지원하지 않으면 영어).
+Interface size	인터페이스 크기
+Appearance	모양
+Look for leftovers after each uninstall	제거할 때마다 잔여 항목 찾기
+Folders, shortcuts, registry, services and tasks. You always choose what is removed.	폴더, 바로 가기, 레지스트리, 서비스, 작업. 무엇을 제거할지는 항상 직접 선택합니다.
+Create a restore point before uninstalling	제거하기 전에 복원 지점 만들기
+Needs System Protection to be on in Windows, which allows one point per 24 hours.	Windows의 시스템 보호가 켜져 있어야 하며 24시간에 한 번만 만들 수 있습니다.
+Uninstall without questions when possible	가능하면 묻지 않고 제거
+Handy for several programs at once. They will not ask whether to keep your settings.	여러 프로그램을 한꺼번에 제거할 때 편리합니다. 설정을 보관할지 묻지 않습니다.
+Uninstalling	제거
+Blocked programs	차단된 프로그램
+Always start as administrator	항상 관리자 권한으로 시작
+Off: the app opens without asking anything, and Windows asks for your permission the first time an action needs it.	꺼짐: 앱이 아무것도 묻지 않고 열리며, 필요한 작업을 처음 할 때 Windows가 허용을 요청합니다.
+Restart as administrator now	지금 관리자 권한으로 다시 시작
+Also shows the size of folders that Windows hides from ordinary programs.	Windows가 일반 프로그램에 숨기는 폴더의 크기도 표시합니다.
+Restart	다시 시작
+Administrator rights	관리자 권한
+Check for new versions automatically	새 버전 자동 확인
+An anonymous request to GitHub, twice a day at most. Nothing is installed without your click.	GitHub에 하루 최대 두 번 익명으로 요청합니다. 클릭하지 않으면 아무것도 설치되지 않습니다.
+Versions	버전
+See what is new, update, or go back to an earlier version.	새로운 기능을 보거나, 업데이트하거나, 이전 버전으로 돌아갑니다.
+Open	열기
+Journal and backups	로그 및 백업
+Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	무료 오픈 소스(MIT). 광고도 원격 분석도 없습니다. 인터넷은 새 버전 확인에만 사용합니다.
+About	정보
+Block Microsoft Edge	Microsoft Edge 차단
+Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge가 더 이상 열리거나 Windows 업데이트로 돌아오지 못합니다. 다른 앱에 필요한 WebView2는 건드리지 않습니다.
+Windows will not install it again by itself.	Windows가 스스로 다시 설치하지 않습니다.
+Stop Windows from adding suggested apps	Windows가 추천 앱을 추가하지 못하게 하기
+Games and apps that Windows installs without asking, for this account.	이 계정에 Windows가 묻지 않고 설치하는 게임과 앱입니다.
+Block another program	다른 프로그램 차단
+Right-click it in the list of programs, then Block.	프로그램 목록에서 마우스 오른쪽 버튼으로 클릭한 다음 차단을 선택하세요.
+See the list	목록 보기
+Light	밝게
+Dark	어둡게
+unreadable line|unreadable lines	개의 읽을 수 없는 줄
+item added|items added	개 항목 추가됨
+new item found.|new items found.	개의 새 항목을 찾았습니다.
+{0} to find on {1}	{1}에 {0} 부족
+There is already enough room on {0}	{0}에 이미 충분한 공간이 있습니다
+{0} free now. How much do you need?	현재 {0} 사용 가능. 얼마나 필요하세요?
+The first list below is enough.	아래 첫 번째 목록으로 충분합니다.
+Start here: what Windows recreates, and what you already set aside	여기부터 시작: Windows가 다시 만드는 것과 이미 따로 둔 것
+nothing to clean	정리할 것 없음
+{0} from the last {1} days stay.	최근 {1}일의 {0}은(는) 남습니다.
+Clean...	정리...
+What you already cleaned. Emptying it is final.	이미 정리한 항목입니다. 비우면 되돌릴 수 없습니다.
+Then the big programs, starting with those you use the least	그다음은 큰 프로그램, 가장 적게 쓰는 것부터
+Last use unknown	마지막 사용일 알 수 없음
+Last used on 	마지막 사용: 
+With the first list and the programs down to here, you would get the missing {0}.	첫 번째 목록과 여기까지의 프로그램으로 부족한 {0}을(를) 확보할 수 있습니다.
+Tick these programs	이 프로그램 선택
+ You can also move a program to {0} ({1} free) and keep using it.	 프로그램을 {0}({1} 사용 가능)(으)로 옮겨 계속 사용할 수도 있습니다.
+Windows only knows the last use of programs opened from the desktop, the Start menu or Steam.	Windows는 바탕 화면, 시작 메뉴 또는 Steam에서 연 프로그램의 마지막 사용만 알고 있습니다.
+Clean: {0}?	정리: {0}?
+{0} untouched for {1} days will be deleted for good, without going through quarantine. Files in use stay.	{1}일 동안 바뀌지 않은 {0}이(가) 격리 없이 영구 삭제됩니다. 사용 중인 파일은 남습니다.
+Stop	중지
+item in use was left.|items in use were left.	개의 사용 중인 항목은 남겨 두었습니다.
+{0} was not found	{0}을(를) 찾을 수 없음
+Windows only makes one restore point per 24 hours, and there is already a recent one.	Windows는 24시간에 복원 지점을 하나만 만들며, 최근 것이 이미 있습니다.
+this app no longer declares it	앱이 더 이상 선언하지 않음
+set by your organization	조직에서 설정함
+Clear	지우기
+... and 	... 외 
+ more	 개
+the address is not on GitHub	GitHub 주소가 아님
+no connection to GitHub	GitHub에 연결할 수 없음
+nothing is published yet	아직 게시된 버전이 없음
+GitHub asks to wait a little: try again in an hour	GitHub에서 잠시 기다려 달라고 합니다. 한 시간 뒤에 다시 시도하세요
+GitHub answered with error {0}	GitHub가 오류 {0}(으)로 응답함
+too many redirections	리디렉션이 너무 많음
+the answer is too big	응답이 너무 큼
+the answer cannot be read	응답을 읽을 수 없음
+this version has no file to download	이 버전에는 다운로드할 파일이 없음
+this version has no checksum: it cannot be verified	이 버전에는 체크섬이 없어 확인할 수 없음
+the file is not the one that was published	게시된 파일이 아님
+the file is not a program	프로그램 파일이 아님
+the file announces another version	파일의 버전이 다름
+the file does not have the published size	파일 크기가 게시된 크기와 다름
+Version {0} of Exile is available: click its number at the bottom left.	Exile {0} 버전을 사용할 수 있습니다. 왼쪽 아래의 번호를 클릭하세요.
+Check now	지금 확인
+Asking GitHub...	GitHub에 확인 중...
+Version {0} is available.	버전 {0}을(를) 사용할 수 있습니다.
+You have the latest version.	최신 버전입니다.
+Could not look for versions: 	버전을 확인하지 못했습니다: 
+Exile cannot be replaced in {0}. Move Exile.exe to a folder of yours, such as Documents, then try again.	{0}에서는 Exile을 바꿀 수 없습니다. Exile.exe를 문서 같은 내 폴더로 옮긴 뒤 다시 시도하세요.
+This version will be downloaded again and will replace the current one.	이 버전을 다시 다운로드하여 현재 버전을 바꿉니다.
+Exile downloads it, checks it, then restarts. Your settings and the quarantine are kept.	Exile이 다운로드하고 확인한 뒤 다시 시작합니다. 설정과 격리 보관함은 유지됩니다.
+Exile will go back to this older version, then restart. Your settings and the quarantine are kept.	Exile이 이 이전 버전으로 돌아간 뒤 다시 시작합니다. 설정과 격리 보관함은 유지됩니다.
+Not installed	설치되지 않음
+Your current version was not changed: 	현재 버전은 바뀌지 않았습니다: 
+Reinstall	다시 설치
+Update now	업데이트하기
+Go back to it	이 버전으로 돌아가기
+What is new	새로운 기능
+Current version	현재 버전
+Latest	최신
+no file	파일 없음
+No notes for this version.	이 버전의 설명이 없습니다.
+All versions	모든 버전
+What is new in Exile {0}	Exile {0}의 새로운 기능

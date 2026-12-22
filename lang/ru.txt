@@ -1,0 +1,494 @@
+Nothing was done: Windows needs your permission for this.	Ничего не сделано: для этого Windows нужно ваше разрешение.
+Windows gave its permission: you can go on.	Windows дала разрешение: можно продолжать.
+another tool already controls how this program starts	запуском этой программы уже управляет другой инструмент
+Edge will no longer open, even if Windows installs it again. Links that Windows forces into Edge, and web apps installed with Edge, will do nothing. WebView2, which many other apps need, is left alone.	Edge больше не откроется, даже если Windows установит его снова. Ссылки, которые Windows принудительно открывает в Edge, и веб-приложения, установленные через Edge, работать не будут. WebView2, нужный многим другим приложениям, не затрагивается.
+Windows will no longer put this app back by itself during a big update. You can still get it from the Microsoft Store.	Windows больше не вернёт это приложение сама при крупном обновлении. Его по-прежнему можно получить в Microsoft Store.
+This program will no longer open, even if it is installed again.	Эта программа больше не откроется, даже если её установят снова.
+This program will no longer open, even if it is installed again in the same folder.	Эта программа больше не откроется, даже если её снова установят в ту же папку.
+Edge is the only browser on this computer. Install another one first, otherwise you could no longer open any web page.	Edge — единственный браузер на этом компьютере. Сначала установите другой, иначе вы не сможете открыть ни одну веб-страницу.
+Edge is your default browser: choose another one in the Windows settings, otherwise links will no longer open.	Edge — ваш браузер по умолчанию: выберите другой в параметрах Windows, иначе ссылки перестанут открываться.
+Block {0}?	Заблокировать {0}?
+Nothing is deleted, and you can unblock it at any time in Settings.	Ничего не удаляется, и разблокировать можно в любой момент в настройках.
+Block	Заблокировать
+Not changed: 	Не изменено: 
+{0} is blocked.	{0}: заблокировано.
+{0} is no longer blocked.	{0}: больше не заблокировано.
+Graphics cache of games	Графический кэш игр
+Shaders prepared by the graphics driver. A game rebuilds what it needs: its next start may just take longer.	Шейдеры, подготовленные видеодрайвером. Игра создаст нужное заново: следующий запуск может лишь занять больше времени.
+Temporary files	Временные файлы
+Left by installers and programs. Anything a program is still working on is recent, and stays.	Оставлены установщиками и программами. То, с чем программа ещё работает, — свежее и остаётся.
+Crash reports	Отчёты о сбоях
+Only useful to a developer looking into a crash.	Полезны только разработчику, который изучает сбой.
+ was not found in Windows	 не найдено в Windows
+protected path, left alone	защищённый путь, не тронуто
+in use: 	используется: 
+in use: close the program and try again	используется: закройте программу и повторите попытку
+backup failed, not deleted	не удалось создать резервную копию, не удалено
+Unknown program	Неизвестная программа
+not inside this quarantine, left alone	вне этого карантина, не тронуто
+drive {0} is not connected	диск {0} не подключён
+its original place is unknown: open the quarantine folder to take it back yourself	исходное место неизвестно: откройте папку карантина, чтобы забрать это самостоятельно
+no longer in quarantine	больше не в карантине
+something already exists at the original place	на исходном месте уже что-то есть
+line of its list is damaged and was kept as is|lines of its list are damaged and were kept as is	строка списка повреждена и оставлена как есть|строки списка повреждены и оставлены как есть|строк списка повреждено и оставлено как есть
+less than a minute left	осталось меньше минуты
+about {0} min left	осталось около {0} мин
+about {0} h {1:00} left	осталось около {0} ч {1:00}
+For every account	Для всех учётных записей
+For this account only	Только для этой учётной записи
+Microsoft Store	Microsoft Store
+Safe	Надёжно
+Probable	Вероятно
+Doubtful	Сомнительно
+Folder	Папка
+File	Файл
+Shortcut	Ярлык
+Registry key	Раздел реестра
+Registry value	Параметр реестра
+Service	Служба
+Scheduled task	Запланированная задача
+Install folder still present	Папка установки всё ещё на месте
+Name matches the program	Имя совпадает с программой
+Name contains the program name	Имя содержит название программы
+Name looks similar	Похожее имя
+Your data (saves, documents)	Ваши данные (сохранения, документы)
+Empty publisher folder/key	Пустая папка или раздел издателя
+Store app data	Данные приложения Store
+Start menu folder	Папка меню «Пуск»
+Shortcut named after the program	Ярлык с именем программы
+Shortcut points into the install folder	Ярлык ведёт в папку установки
+Uninstall entry left behind	Оставшаяся запись об удалении
+Starts with Windows	Запускается вместе с Windows
+App Paths entry to the install folder	Запись App Paths, ведущая в папку установки
+Service runs from the install folder	Служба работает из папки установки
+Service named after the program	Служба с именем программы
+Task runs from the install folder	Задача запускается из папки установки
+Task named after the program	Задача с именем программы
+Epic Games	Epic Games
+Orphan folder	Бесхозная папка
+Copying files...	Копирование файлов...
+Checking the copy...	Проверка копии...
+Cancelled. The copy was removed, the original did not move.	Отменено. Копия удалена, оригинал остался на месте.
+Folder found by its name: check that it is the right one	Папка найдена по имени: проверьте, что это та самая
+Declared as its folder, but its name is unrelated: check what is inside	Указана как папка программы, но имя с ней не связано: проверьте, что внутри
+This folder is a system or shared folder: it can't be moved safely.	Это системная или общая папка: переместить её безопасно нельзя.
+{0} is already a link (already moved). Nothing to do.	{0} уже является ссылкой (уже перемещено). Делать нечего.
+This folder contains links to other folders: moving it could break them. Cancelled.	В этой папке есть ссылки на другие папки: перемещение может их сломать. Отменено.
+The destination can't be inside the folder being moved.	Папка назначения не может находиться внутри перемещаемой.
+The destination already exists and is not empty.	Папка назначения уже существует и не пуста.
+The destination drive is not available (network drives are not supported).	Диск назначения недоступен (сетевые диски не поддерживаются).
+{0} already exists (left by an earlier move). Remove it first.	{0} уже существует (осталось от прошлого перемещения). Сначала удалите это.
+Could not take over the old folder: is the program running? Close it and try again. Nothing was changed.	Не удалось занять старую папку: программа запущена? Закройте её и повторите попытку. Ничего не изменено.
+The copy failed (code {0}). Nothing was changed.	Не удалось скопировать (код {0}). Ничего не изменено.
+The copy is not identical to the original. Cancelled, nothing was changed.	Копия отличается от оригинала. Отменено, ничего не изменено.
+Could not create the link ({0}). Everything was put back.	Не удалось создать ссылку ({0}). Всё возвращено на место.
+Moved, but the old copy could not be deleted ({0}: {1}). You can delete it yourself.	Перемещено, но старую копию удалить не удалось ({0}: {1}). Её можно удалить вручную.
+Files of a program you moved to another folder	Файлы программы, которую вы переместили в другую папку
+Created during the monitored installation	Создано во время отслеживаемой установки
+empty	пусто
+contains 	содержит 
+another entry with the same name is still installed	другая запись с тем же именем всё ещё установлена
+Something went wrong: 	Что-то пошло не так: 
+Details are in the journal.	Подробности в журнале.
+An operation is still running. Wait for it to finish before closing.	Операция ещё выполняется. Дождитесь её завершения, прежде чем закрыть приложение.
+Programs	Программы
+Disk space	Место на диске
+Startup	Автозагрузка
+Quarantine	Карантин
+Install monitor	Отслеживание
+Settings	Настройки
+Versions and updates	Версии и обновления
+Version {0} is available. Click to see what is new.	Доступна версия {0}. Нажмите, чтобы узнать, что нового.
+The list could not be read completely: 	Не удалось прочитать список полностью: 
+{0} of {1} ({2} %)	{0} из {1} ({2} %)
+Windows does not allow this app to be uninstalled.	Windows не позволяет удалить это приложение.
+A Windows service runs from this folder ({0}): it belongs to a program that is still in use, often the anti-cheat of a game. Removing it can stop that game from starting.	Из этой папки работает служба Windows ({0}): она относится к программе, которая ещё используется, часто это античит игры. Без неё игра может не запуститься.
+Continue anyway	Всё равно продолжить
+Its uninstaller no longer exists on this computer. You can still remove the program by force: its files, shortcuts and registry entries are listed, and you choose what goes.	Её программы удаления на этом компьютере больше нет. Программу всё же можно удалить принудительно: будут перечислены её файлы, ярлыки и записи реестра, а вы выберете, что убрать.
+Force removal	Удалить принудительно
+Use this only if its own uninstaller is missing or broken. It will not be run: the app lists what belongs to the program and you choose what goes. Nothing is removed before you confirm that list.	Используйте, только если собственная программа удаления отсутствует или сломана. Она не запустится: приложение перечислит всё, что относится к программе, а вы выберете, что убрать. До вашего подтверждения ничего не удаляется.
+List its files	Показать её элементы
+Preparing...	Подготовка...
+Creating a restore point (up to a minute)...	Создание точки восстановления (до минуты)...
+No restore point was created	Точка восстановления не создана
+Continue without it	Продолжить без неё
+Removing {0}...	Удаление {0}...
+Uninstalling {0}. Follow its own window if one opens.	Удаляется {0}. Следуйте указаниям в окне программы, если оно откроется.
+I am done, continue	Готово, продолжить
+In the Epic library that opens, click the three dots of {0}, then Uninstall. This page continues by itself.	В открывшейся библиотеке Epic нажмите на три точки у {0}, затем «Удалить». Здесь всё продолжится само.
+Checking {0}...	Проверка {0}...
+Looking for what {0} left behind...	Поиск остатков {0}...
+Not everything went well	Не всё прошло гладко
+Here is what failed. Everything else was done normally.	Вот что не удалось. Всё остальное сделано как обычно.
+{0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.	{0}: всё ещё установлено, удаление отменено или не завершено. Остатки не искались.
+These programs are still installed (cancelled or unfinished):	Эти программы всё ещё установлены (отменено или не завершено):
+Still installed	Всё ещё установлено
+You can block it instead: it will no longer open.	Вместо этого программу можно заблокировать: она больше не откроется.
+Block...	Заблокировать...
+Leave it	Оставить
+Force removal...	Удалить принудительно...
+ free	 свободно
+{0}: moved to quarantine. Empty it to free the space.	{0}: перемещено в карантин. Очистите его, чтобы освободить место.
+{0}: removed, nothing left behind.	{0}: удалено, остатков нет.
+Nothing found that clearly belongs to this program.	Не найдено ничего, что явно относится к этой программе.
+Programs are running	Программы запущены
+These programs are running from the files to handle. Save your work in them, then close them to continue.	Эти программы работают из обрабатываемых файлов. Сохраните в них работу и закройте их, чтобы продолжить.
+Close them	Закрыть их
+Checking the folder...	Проверка папки...
+its folder is unknown	папка неизвестна
+shares its folder with another program of the selection	находится в одной папке с другой выбранной программой
+Some cannot be moved:	Некоторые переместить нельзя:
+Move the others	Переместить остальные
+None can be moved:	Ничего нельзя переместить:
+Choose the folder that will contain {0}	Выберите папку, в которой будет {0}
+Measuring the folder...	Измерение папки...
+Not enough room on {0}: {1} needed, {2} free.	Недостаточно места на {0}: нужно {1}, свободно {2}.
+From:  	Откуда: 
+To:  	Куда: 
+Size:  	Размер: 
+Free afterwards:  	Свободно после: 
+Move {0}?	Переместить {0}?
+The program keeps working: a link stays at the old place, so Windows and the shortcuts still find it. The original is only deleted once the copy has been checked, and you can cancel during the copy.	Программа продолжит работать: на старом месте останется ссылка, поэтому Windows и ярлыки её найдут. Оригинал удаляется только после проверки копии, а во время копирования можно отменить.
+Move	Переместить
+{0} moved to {1}.	{0}: перемещено в {1}.
+Move {0} back?	Вернуть {0} обратно?
+Its files return to their original place and the link is removed.	Файлы вернутся на исходное место, а ссылка будет удалена.
+Move back	Вернуть
+{0} is back in {1}.	{0}: снова в {1}.
+Moving {0}. 	Перемещение {0}. 
+Cancel	Отмена
+Cancelling, the copy is being removed...	Отмена, копия удаляется...
+Finishing...	Завершение...
+Not moved	Не перемещено
+These could not be moved:	Переместить не удалось:
+Moved, with a remark	Перемещено, с замечанием
+See this program	Показать программу
+Measuring...	Измерение...
+Move to quarantine?	Переместить в карантин?
+It leaves its folder but can be put back from the Quarantine page. Its space is only freed when you empty the quarantine.	Элемент покинет свою папку, но его можно вернуть на странице «Карантин». Место освободится, только когда вы очистите карантин.
+Move to quarantine	В карантин
+{0} is in quarantine: empty it to free {1}.	{0}: в карантине. Очистите его, чтобы освободить {1}.
+Windows needs this. The app does not touch it.	Это нужно Windows. Приложение этого не трогает.
+This is the quarantine: empty it from its own page.	Это карантин: очистите его на его собственной странице.
+This belongs to {0}, which is installed. Uninstall or move the program instead: removing its files by hand would break it.	Это относится к установленной программе {0}. Лучше удалите или переместите её: удаление файлов вручную её сломает.
+Find leftovers	Найти остатки
+Name of the program you already uninstalled, as it was shown in the list:	Имя уже удалённой программы, как оно было в списке:
+Search	Искать
+This name is too short or too common to search safely.	Это имя слишком короткое или слишком распространённое для безопасного поиска.
+This program is still installed. Uninstall it from the Programs page first.	Эта программа ещё установлена. Сначала удалите её на странице «Программы».
+Nothing found for {0}.	Для {0} ничего не найдено.
+size unknown	размер неизвестен
+Free on {0}	Свободно на {0}
+Quarantined folders keep using space until you empty the quarantine.	Папки в карантине занимают место, пока вы его не очистите.
+About {0} will be freed (estimate).	Освободится примерно {0} (оценка).
+Size unknown: the space gained cannot be estimated.	Размер неизвестен: оценить освобождаемое место нельзя.
+Other programs are stored in its folder and may be removed with it: {0}.	В её папке хранятся другие программы, они могут удалиться вместе с ней: {0}.
+Delete for good	Удалить навсегда
+Frees the space at once, but the folder cannot be restored. Otherwise it goes to quarantine.	Сразу освобождает место, но папку нельзя будет вернуть. Иначе она попадёт в карантин.
+Create a restore point first	Сначала создать точку восстановления
+Lets you bring Windows settings back if something goes wrong. Takes up to a minute.	Позволяет вернуть параметры Windows, если что-то пойдёт не так. Занимает до минуты.
+Without questions, when possible	Без вопросов, если возможно
+Uses the silent mode the program declares. You will not be asked whether to keep your settings.	Использует тихий режим, предусмотренный программой. Она не спросит, сохранить ли ваши настройки.
+Keep it from coming back	Не дать вернуться
+Command: 	Команда: 
+Remove	Убрать
+Uninstall	Удалить
+Remove this folder?	Удалить эту папку?
+Uninstall?	Удалить программу?
+Safe: clearly belongs to this program	Надёжно: явно относится к этой программе
+Probable: check before ticking	Вероятно: проверьте, прежде чем отмечать
+Doubtful: may be your own files or another program	Сомнительно: могут быть ваши файлы или другая программа
+Force removal of {0}	Принудительное удаление {0}
+Leftovers of {0}	Остатки {0}
+This is what belongs to the program. Ticked items will be removed.	Вот что относится к программе. Отмеченное будет удалено.
+The program left these items behind. Only the safe ones are ticked: check the others yourself.	Программа оставила эти элементы. Отмечены только надёжные: остальные проверьте сами.
+Tick only the safe ones	Отметить только надёжные
+Tick all	Отметить все
+Untick all	Снять все отметки
+Show in Explorer	Показать в Проводнике
+Copy path	Копировать путь
+Delete files for good	Удалить файлы навсегда
+Frees the space at once, no way back. Otherwise files go to quarantine. Registry entries are always backed up.	Сразу освобождает место, без возврата. Иначе файлы попадут в карантин. Записи реестра всегда сохраняются в копии.
+Close	Закрыть
+Simulate	Имитация
+Shows on each line what would happen, without changing anything.	Показывает в каждой строке, что произойдёт, ничего не меняя.
+{0} of {1} ticked  •  {2}	Отмечено {0} из {1}  •  {2}
+Clean	Очистить
+Delete for good?	Удалить навсегда?
+These files cannot be restored afterwards.	Восстановить эти файлы будет нельзя.
+Delete	Удалить
+Would fail, 	Не получится, 
+Would be backed up, then removed	Будет сохранено, затем удалено
+Would be deleted for good	Будет удалено навсегда
+Would go to quarantine	Попадёт в карантин
+Simulation finished	Имитация завершена
+Nothing was changed. {0} would be removed: the result is now written on each line.	Ничего не изменено. Было бы удалено: {0}. Результат записан в каждой строке.
+Would fail, because a program is using them:	Не получится, так как их использует программа:
+Some items stayed in place	Некоторые элементы остались
+{0} handled. These could not be:	Обработано: {0}. Не удалось обработать:
+{0} freed.	Освобождено {0}.
+{0} in quarantine: empty it to free the space.	{0} в карантине: очистите его, чтобы освободить место.
+program|programs	программа|программы|программ
+program moved.|programs moved.	программа перемещена.|программы перемещены.|программ перемещено.
+item|items	элемент|элемента|элементов
+item handled. |items handled. 	элемент обработан. |элемента обработано. |элементов обработано. 
+Blocked	Заблокировано
+Broken	Сломано
+Component?	Компонент?
+Orphan	Бесхозная
+Update	Обновление
+System	Система
+{0} free of {1}	{0} свободно из {1}
+No installed program was found.	Установленных программ не найдено.
+Reading the list of installed programs...	Чтение списка установленных программ...
+looking for Store apps...	поиск приложений Store...
+measuring {0} sizes...	измерение размеров: {0}...
+Search (Ctrl+F)	Поиск (Ctrl+F)
+More	Ещё
+Name	Имя
+Size	Размер
+Installed	Установлено
+Last used	Использовано
+Drive	Диск
+All	Все
+Desktop	Обычные
+Orphans	Бесхозные
+Show updates	Показывать обновления
+Show system components	Показывать системные компоненты
+Find leftovers of a program by its name...	Найти остатки программы по имени...
+Export the list (CSV)...	Экспортировать список (CSV)...
+Refresh (F5)	Обновить (F5)
+The app runs with another account than yours ({0}). Store apps, startup entries and personal settings shown here are those of the administrator account.	Приложение запущено не от вашей учётной записи ({0}). Приложения Store, автозагрузка и личные настройки здесь — от учётной записи администратора.
+{0} is back on this computer. It is still blocked: it cannot open.	{0} снова на этом компьютере. Блокировка действует: открыть нельзя.
+Uninstall again	Удалить снова
+{0} are waiting in quarantine. That space is not free yet: empty the quarantine when you are sure you no longer need these files.	{0} ждут в карантине. Это место ещё не свободно: очистите карантин, когда будете уверены, что файлы больше не нужны.
+The oldest has been there for {0} days.	Самое старое лежит там {0} дн.
+See	Показать
+Reading...	Чтение...
+No orphan folder: every program folder has its uninstaller.	Бесхозных папок нет: у каждой папки программы есть своя программа удаления.
+No broken entry.	Сломанных записей нет.
+No program matches these filters.	Нет программ, подходящих под эти фильтры.
+Show them	Показать их
+Untick them	Снять отметки
+Choose a program to see its details.\n\nTick several to uninstall them one after the other.	Выберите программу, чтобы увидеть сведения.\n\nОтметьте несколько, чтобы удалить их одну за другой.
+Uninstall all {0}	Удалить все: {0}
+Move them...	Переместить их...
+Clear selection	Снять выделение
+Blocked: once uninstalled, Windows will not install it again by itself.	Заблокировано: после удаления Windows больше не установит его сама.
+Blocked: this program can no longer open. You can unblock it by right-clicking it, or in Settings.	Заблокировано: эта программа больше не открывается. Разблокировать можно правой кнопкой мыши или в настройках.
+Its uninstaller is gone: Windows only kept this entry. You can remove it, with whatever is left of the program.	Программа удаления исчезла: Windows сохранила только эту запись. Её можно убрать вместе с остатками программы.
+A Windows service runs from this folder ({0}). It is probably still useful, often the anti-cheat of a game: do not remove it.	Из этой папки работает служба Windows ({0}). Вероятно, она ещё нужна, часто это античит игры: не удаляйте папку.
+This folder sits with the installed programs of {0}: it may be one of their parts.	Эта папка лежит рядом с установленными программами {0}: возможно, это одна из их частей.
+This folder has no uninstaller. It may be a leftover, or a game managed by its own launcher.	У этой папки нет программы удаления. Это может быть остаток или игра со своим лаунчером.
+measuring...	измерение...
+no file left	файлов не осталось
+unknown	неизвестно
+Version	Версия
+ (found by its name)	 (найдена по имени)
+Other programs in its folder (not counted)	Другие программы в её папке (не учтены)
+Moved to	Перемещено в
+Source	Источник
+Installed for	Установлено для
+Remove the folder	Удалить папку
+Remove this entry	Убрать эту запись
+Open folder	Открыть папку
+Stuck? Force the removal	Не выходит? Удалить принудительно
+Open its folder	Открыть её папку
+Move back to its original place	Вернуть на исходное место
+Move to another folder or drive...	Переместить в другую папку или на другой диск...
+Analyze its folder	Анализировать её папку
+Copy name	Копировать имя
+Remove the folder...	Удалить папку...
+Uninstall...	Удалить...
+Unblock	Разблокировать
+Keep it from coming back...	Не дать вернуться...
+Move {0} programs to another drive...	Переместить программы на другой диск ({0})...
+Uninstall {0} programs...	Удалить программы ({0})...
+Publisher	Издатель
+Size (bytes)	Размер (байт)
+programs	программы
+List exported: 	Список экспортирован: 
+Point at a window	Указать на окно
+Find a program by its window: hold this button, drag it onto the window, release	Найти программу по её окну: удерживайте эту кнопку, перетащите на окно и отпустите
+No installed program found for {0}	Для {0} не найдено установленной программы
+ticked program is hidden by the search or a filter: |ticked programs are hidden by the search or a filter: 	отмеченная программа скрыта поиском или фильтром: |отмеченные программы скрыты поиском или фильтром: |отмеченных программ скрыто поиском или фильтром: 
+program selected|programs selected	программа выбрана|программы выбрано|программ выбрано
+More actions	Другие действия
+What takes room, and where to start when a drive is full. Nothing is removed without asking you.	Что занимает место и с чего начать, когда диск заполнен. Ничего не удаляется без вашего согласия.
+Folders	Папки
+Biggest files	Самые большие файлы
+Make room	Освободить место
+Analyze another folder...	Анализировать другую папку...
+Folder to analyze	Папка для анализа
+Open in Explorer	Открыть в Проводнике
+Analyze again	Анализировать снова
+Look inside	Заглянуть внутрь
+Move to quarantine...	Переместить в карантин...
+Analyzing {0}\nA whole drive can take a minute.	Анализ {0}\nЦелый диск может занять минуту.
+This folder is empty, or Windows does not allow reading it.	Папка пуста, или Windows не разрешает её читать.
+Click a drive to see what fills it.	Нажмите на диск, чтобы увидеть, чем он занят.
+Reserved by Windows or not readable (restore points, protected folders...)	Зарезервировано Windows или недоступно (точки восстановления, защищённые папки...)
+Program not found	Программа не найдена
+on	вкл.
+off	выкл.
+Startup folder	Папка автозагрузки
+Every account	Все учётные записи
+This account	Эта учётная запись
+Stop starting this service with Windows? Its program can still start it when needed. Leave it on if it belongs to an antivirus, a driver or a device you use.	Больше не запускать эту службу вместе с Windows? Программа сможет запустить её при необходимости. Оставьте включённой, если она относится к антивирусу, драйверу или вашему устройству.
+Turn off	Выключить
+Programs that start with Windows.	Программы, которые запускаются вместе с Windows.
+{0} of {1} services start with Windows and run in the background. Those of Windows itself are not shown.	{0} из {1} служб запускаются с Windows и работают в фоне. Службы самой Windows не показаны.
+{0} of {1} start with Windows. Turning one off deletes nothing: you can turn it back on at any time.	{0} из {1} запускаются с Windows. Выключение ничего не удаляет: включить обратно можно в любой момент.
+Services	Службы
+Starts	Запуск
+Show the file	Показать файл
+Copy command	Копировать команду
+Remove this entry...	Убрать эту запись...
+Nothing starts with Windows.	С Windows ничего не запускается.
+Remove this startup entry? The program itself stays installed, and you can bring the entry back from the Quarantine page.	Убрать эту запись из автозагрузки? Программа останется, а запись можно вернуть на странице «Карантин».
+ (startup)	 (автозагрузка)
+What you cleaned waits here and can be put back. Its space is only freed when you empty it.	То, что вы очистили, ждёт здесь и может быть возвращено. Место освобождается только при очистке карантина.
+Space used by the quarantine	Место, занятое карантином
+Journal	Журнал
+Empty all	Очистить всё
+The quarantine is empty.\n\nAfter each uninstall, the app looks for leftovers. Those you clean come here first, in case one was still useful.	Карантин пуст.\n\nПосле каждого удаления приложение ищет остатки. Очищенное сначала попадает сюда — на случай, если что-то ещё пригодится.
+for {0} days	уже {0} дн.
+on drive {0}, which is not connected	на диске {0}, который не подключён
+some files are gone	некоторые файлы исчезли
+Registry backup	Копия реестра
+Put back	Вернуть
+Empty	Очистить
+The journal is empty.	Журнал пуст.
+Putting {0} back...	Возврат {0}...
+{0} is back in place.	{0}: снова на своём месте.
+Not everything was put back	Не всё удалось вернуть
+These items stay in quarantine:	Эти элементы остаются в карантине:
+Empty the quarantine?	Очистить карантин?
+{0} will be deleted for good, along with the registry backups. This cannot be undone.	{0} будет удалено навсегда вместе с копиями реестра. Отменить это нельзя.
+Emptying the quarantine... 	Очистка карантина... 
+Some files could not be deleted	Некоторые файлы удалить не удалось
+They stay in quarantine:	Они остаются в карантине:
+Notes what an installer adds, so that it can all be found again on the day you uninstall.	Записывает, что добавляет установщик, чтобы всё найти, когда вы решите удалить программу.
+Watching since {0}	Отслеживание с {0}
+Before you install a program	Перед установкой программы
+Install your program now, start it once if you can, then come back and click Finish. You may close this app or restart the computer meanwhile.	Установите программу, по возможности запустите её один раз, затем вернитесь и нажмите «Готово». Тем временем можно закрыть это приложение или перезагрузить компьютер.
+Click Start watching, install the program, then click Finish. The app compares folders, registry, services, tasks and shortcuts before and after.	Нажмите «Начать», установите программу, затем нажмите «Готово». Приложение сравнит папки, реестр, службы, задачи и ярлыки до и после.
+Finish	Готово
+Start watching	Начать
+No monitored program yet.\n\nPrograms already installed do not need this: their leftovers are searched anyway. Monitoring only makes the search more precise.	Отслеживаемых программ пока нет.\n\nУже установленным это не нужно: их остатки ищутся в любом случае. Отслеживание лишь делает поиск точнее.
+Monitored programs	Отслеживаемые программы
+Details	Подробно
+Forget	Забыть
+Forget {0}?	Забыть {0}?
+The program stays installed, but the list of what it added is lost: its leftovers will be found less precisely. This cannot be undone.	Программа останется, но список добавленного ею будет утрачен: остатки найдутся менее точно. Отменить это нельзя.
+Taking note of the current state...	Запись текущего состояния...
+Comparing...	Сравнение...
+Nothing new was found since the start.	С начала отслеживания ничего нового не найдено.
+Stop watching	Прекратить
+Keep watching	Продолжать отслеживание
+Name of the installed program:	Имя установленной программы:
+Save	Сохранить
+Every change applies and is saved at once.	Каждое изменение сразу применяется и сохраняется.
+Theme	Тема
+Language	Язык
+System follows the language of Windows (English if it is not available).	«Системный» следует языку Windows (английский, если язык недоступен).
+Interface size	Размер интерфейса
+Appearance	Внешний вид
+Look for leftovers after each uninstall	Искать остатки после каждого удаления
+Folders, shortcuts, registry, services and tasks. You always choose what is removed.	Папки, ярлыки, реестр, службы и задачи. Вы всегда сами выбираете, что удалить.
+Create a restore point before uninstalling	Создавать точку восстановления перед удалением
+Needs System Protection to be on in Windows, which allows one point per 24 hours.	Нужна включённая защита системы Windows; она разрешает одну точку в 24 часа.
+Uninstall without questions when possible	Удалять без вопросов, если возможно
+Handy for several programs at once. They will not ask whether to keep your settings.	Удобно для нескольких программ сразу. Они не спросят, сохранить ли ваши настройки.
+Uninstalling	Удаление
+Blocked programs	Заблокированные программы
+Always start as administrator	Всегда запускать от имени администратора
+Off: the app opens without asking anything, and Windows asks for your permission the first time an action needs it.	Выключено: приложение открывается без вопросов, а Windows попросит разрешение, когда оно впервые понадобится.
+Restart as administrator now	Перезапустить от имени администратора
+Also shows the size of folders that Windows hides from ordinary programs.	Также показывает размер папок, которые Windows скрывает от обычных программ.
+Restart	Перезапустить
+Administrator rights	Права администратора
+Check for new versions automatically	Автоматически искать новые версии
+An anonymous request to GitHub, twice a day at most. Nothing is installed without your click.	Анонимный запрос к GitHub, не чаще двух раз в день. Ничего не устанавливается без вашего нажатия.
+Versions	Версии
+See what is new, update, or go back to an earlier version.	Узнать, что нового, обновить или вернуться к прежней версии.
+Open	Открыть
+Journal and backups	Журнал и резервные копии
+Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	Бесплатно, с открытым кодом (MIT). Без рекламы и телеметрии. Интернет нужен только для поиска новых версий.
+About	О программе
+Block Microsoft Edge	Заблокировать Microsoft Edge
+Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge больше не сможет открыться или вернуться с обновлением Windows. WebView2, нужный другим приложениям, не затрагивается.
+Windows will not install it again by itself.	Windows не установит его снова сама.
+Stop Windows from adding suggested apps	Запретить Windows добавлять рекомендуемые приложения
+Games and apps that Windows installs without asking, for this account.	Игры и приложения, которые Windows ставит без спроса, для этой учётной записи.
+Block another program	Заблокировать другую программу
+Right-click it in the list of programs, then Block.	Щёлкните её правой кнопкой мыши в списке программ, затем «Заблокировать».
+See the list	Показать список
+Light	Светлая
+Dark	Тёмная
+unreadable line|unreadable lines	нечитаемая строка|нечитаемые строки|нечитаемых строк
+item added|items added	элемент добавлен|элемента добавлено|элементов добавлено
+new item found.|new items found.	новый элемент найден.|новых элемента найдено.|новых элементов найдено.
+{0} to find on {1}	Не хватает {0} на {1}
+There is already enough room on {0}	На {0} уже достаточно места
+{0} free now. How much do you need?	Сейчас свободно {0}. Сколько вам нужно?
+The first list below is enough.	Первого списка ниже достаточно.
+Start here: what Windows recreates, and what you already set aside	Начните отсюда: то, что Windows создаст заново, и то, что вы уже отложили
+nothing to clean	чистить нечего
+{0} from the last {1} days stay.	{0} за последние {1} дн. останется.
+Clean...	Очистить...
+What you already cleaned. Emptying it is final.	То, что вы уже очистили. Очистка карантина необратима.
+Then the big programs, starting with those you use the least	Затем большие программы, начиная с тех, которыми вы пользуетесь реже всего
+Last use unknown	Дата использования неизвестна
+Last used on 	Последнее использование: 
+With the first list and the programs down to here, you would get the missing {0}.	С первым списком и программами до этого места вы получите недостающие {0}.
+Tick these programs	Отметить эти программы
+ You can also move a program to {0} ({1} free) and keep using it.	 Программу также можно переместить на {0} (свободно {1}) и пользоваться ею дальше.
+Windows only knows the last use of programs opened from the desktop, the Start menu or Steam.	Windows знает дату использования только для программ, открытых с рабочего стола, из меню «Пуск» или Steam.
+Clean: {0}?	Очистить: {0}?
+{0} untouched for {1} days will be deleted for good, without going through quarantine. Files in use stay.	{0} без изменений за {1} дн. будет удалено навсегда, минуя карантин. Используемые файлы останутся.
+Stop	Остановить
+item in use was left.|items in use were left.	используемый элемент оставлен.|используемых элемента оставлено.|используемых элементов оставлено.
+{0} was not found	{0}: не найдено
+Windows only makes one restore point per 24 hours, and there is already a recent one.	Windows создаёт только одну точку восстановления в 24 часа, и недавняя уже есть.
+this app no longer declares it	приложение больше его не объявляет
+set by your organization	задано вашей организацией
+Clear	Стереть
+... and 	... и ещё 
+ more	 шт.
+the address is not on GitHub	адрес не принадлежит GitHub
+no connection to GitHub	нет соединения с GitHub
+nothing is published yet	пока ничего не опубликовано
+GitHub asks to wait a little: try again in an hour	GitHub просит немного подождать: повторите через час
+GitHub answered with error {0}	GitHub ответил ошибкой {0}
+too many redirections	слишком много перенаправлений
+the answer is too big	ответ слишком большой
+the answer cannot be read	ответ не читается
+this version has no file to download	у этой версии нет файла для загрузки
+this version has no checksum: it cannot be verified	у этой версии нет контрольной суммы: проверить её нельзя
+the file is not the one that was published	это не тот файл, который был опубликован
+the file is not a program	файл не является программой
+the file announces another version	файл сообщает другую версию
+the file does not have the published size	размер файла не совпадает с опубликованным
+Version {0} of Exile is available: click its number at the bottom left.	Доступна версия Exile {0}: нажмите на её номер слева внизу.
+Check now	Проверить сейчас
+Asking GitHub...	Запрос к GitHub...
+Version {0} is available.	Доступна версия {0}.
+You have the latest version.	У вас последняя версия.
+Could not look for versions: 	Не удалось найти версии: 
+Exile cannot be replaced in {0}. Move Exile.exe to a folder of yours, such as Documents, then try again.	Exile нельзя заменить в {0}. Переместите Exile.exe в свою папку, например «Документы», и повторите попытку.
+This version will be downloaded again and will replace the current one.	Эта версия будет загружена снова и заменит текущую.
+Exile downloads it, checks it, then restarts. Your settings and the quarantine are kept.	Exile загрузит её, проверит и перезапустится. Настройки и карантин сохранятся.
+Exile will go back to this older version, then restart. Your settings and the quarantine are kept.	Exile вернётся к этой более старой версии и перезапустится. Настройки и карантин сохранятся.
+Not installed	Не установлено
+Your current version was not changed: 	Текущая версия не изменилась: 
+Reinstall	Переустановить
+Update now	Обновить
+Go back to it	Вернуться к ней
+What is new	Что нового
+Current version	Текущая версия
+Latest	Последняя
+no file	нет файла
+No notes for this version.	Нет заметок к этой версии.
+All versions	Все версии
+What is new in Exile {0}	Что нового в Exile {0}

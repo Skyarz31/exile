@@ -1,4 +1,4 @@
-﻿// SZ Uninstaller - recherche des restes d'un programme désinstallé + nettoyage sécurisé. Compatible C# 5.
+﻿// Exile - recherche des restes d'un programme désinstallé + nettoyage sécurisé. Compatible C# 5.
 //
 // PRINCIPES DE SÉCURITÉ (voir aussi Cleaner) :
 //  - Aucun élément n'est proposé tant que le programme est encore installé.
@@ -19,7 +19,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Win32;
 
-namespace SZ
+namespace Exile
 {
     enum ResKind { Folder, File, Shortcut, RegKey, RegValue, Service, Task }
     enum Conf { Safe = 0, Probable = 1, Doubtful = 2 }
@@ -33,7 +33,10 @@ namespace SZ
         public string SubPath = "";
         public long Size;
         public Conf Confidence;
+        public bool AsLink;               // le dossier est un lien : il ne pèse rien, sa destination n'est pas concernée
         public string Reason = "";        // clé de traduction (rInstallDir, rExactName...)
+        public string Note = "";          // précision affichée après la raison (contenu du dossier, autre version installée...)
+        public string Program = "";       // désinstallation de plusieurs programmes : à qui appartient ce reste
         public bool Selected;
         public bool IsFile { get { return Kind == ResKind.Folder || Kind == ResKind.File || Kind == ResKind.Shortcut; } }
     }
@@ -41,7 +44,15 @@ namespace SZ
     // Ce qu'on sait du programme : de quoi reconnaître ses restes.
     class AppProfile
     {
-        public string Name = "", Publisher = "", Location = "", KeyName = "", StoreFamily = "";
+        public string Name = "", Publisher = "", Location = "", RealLocation = "", KeyName = "", StoreFamily = "";
+        public bool LocationGuessed;      // emplacement deviné d'après le nom : jamais "Sûr"
+        public bool LocationOdd;          // le nom du dossier n'a rien à voir avec le programme ("Mes jeux") : jamais "Sûr" non plus
+        public Conf LocConf { get { return LocationGuessed || LocationOdd ? Conf.Probable : Conf.Safe; } }   // vaut aussi pour ce qui pointe vers ce dossier
+        public string Nested = "";        // jeu Steam rangé dans le dossier de Steam lui-même
+        public string OwnEntry = "";      // sa propre entrée de désinstallation ("HKLM\SOFTWARE\...")
+        public bool Twin;                 // une autre entrée au même nom est encore installée, au même endroit ou à un endroit inconnu : rien n'est pré-coché
+        public readonly HashSet<string> Shared = new HashSet<string>();     // noms qui sont AUSSI ceux de l'éditeur d'un autre programme installé
+        public readonly HashSet<string> OtherEntries = new HashSet<string>(StringComparer.OrdinalIgnoreCase);   // entrées de désinstallation des autres programmes
         public readonly HashSet<string> NameKeys = new HashSet<string>();
         public readonly HashSet<string> PubKeys = new HashSet<string>();
         public readonly List<string> OtherRoots = new List<string>();      // dossiers d'AUTRES programmes installés
@@ -57,6 +68,15 @@ namespace SZ
             return s;
         }
 
+        public static string PubKey(string publisher)
+        {
+            string pub = Regex.Replace(publisher ?? "", @"[^\w\s]", " ");
+            foreach (string w in CorpWords) pub = Regex.Replace(pub, @"\b" + w + @"\b", " ", RegexOptions.IgnoreCase);
+            return IconResolver.Norm(pub);
+        }
+
+        static string FolderOf(Prog o) { return (!string.IsNullOrEmpty(o.Folder) ? o.Folder : o.Location ?? "").Trim().Trim('"').TrimEnd('\\'); }
+
         static void AddKey(HashSet<string> set, string s)
         {
             string n = IconResolver.Norm(s);
@@ -69,41 +89,105 @@ namespace SZ
             AddKey(NameKeys, Name);
             AddKey(NameKeys, StripNoise(Name));
             if (KeyName.Length >= 4 && !Regex.IsMatch(KeyName, @"^\{?[0-9a-fA-F-]{32,36}\}?$")) AddKey(NameKeys, KeyName);
+            // Vrais noms du programme, avant d'y ajouter ceux de ses exécutables : eux seuls disent si une autre entrée est le MÊME programme.
+            var ownNames = new HashSet<string>(NameKeys);
+            List<Prog> everyone = all.ToList();
+            var othersNames = new HashSet<string>(everyone.Where(o => o != self && !ownNames.Contains(IconResolver.Norm(o.Name))).SelectMany(o => new[] { IconResolver.Norm(o.Name), IconResolver.Norm(StripNoise(o.Name)) }));
+            // Le nom d'un exécutable n'identifie le programme que s'il est rangé chez lui et ne porte pas le nom d'un autre : un jeu Steam
+            // se désinstalle avec "steam.exe", et sans ce contrôle Steam lui-même passerait pour un reste du jeu.
+            Action<string> addExe = f =>
+            {
+                string n = Sys.BaseOf(f);
+                if (Regex.IsMatch(n, "unins|update|setup|install", RegexOptions.IgnoreCase)) return;   // outil d'installation : le même nom partout
+                if (Location.Length > 3 && !f.StartsWith(Location + "\\", StringComparison.OrdinalIgnoreCase)) return;
+                if (!othersNames.Contains(IconResolver.Norm(n))) AddKey(NameKeys, n);
+            };
             if (self != null)
             {
                 string up; int ui;
-                foreach (string f in new[] { self.IconPath })
-                    if (!string.IsNullOrEmpty(f)) AddKey(NameKeys, Path.GetFileNameWithoutExtension(f));
+                if (!string.IsNullOrEmpty(self.IconPath)) addExe(self.IconPath);
                 Programs.ParseIcon("", self.Uninstall, out up, out ui);
                 if (!string.IsNullOrEmpty(up))
-                {
-                    string b = Path.GetFileNameWithoutExtension(up).ToLowerInvariant();
-                    if (!(b.Contains("unins") || b.Contains("update") || b.Contains("setup") || b.Contains("install"))) AddKey(NameKeys, b);
-                }
+                    addExe(up);
             }
-            string pub = Regex.Replace(Publisher ?? "", @"[^\w\s]", " ");
-            foreach (string w in CorpWords) pub = Regex.Replace(pub, @"\b" + w + @"\b", " ", RegexOptions.IgnoreCase);
-            AddKey(PubKeys, pub);
+            AddKey(PubKeys, PubKey(Publisher));
 
             // autres programmes installés : leurs dossiers et leurs noms ne doivent jamais être touchés
-            foreach (Prog o in all)
+            var stripped = new List<string>();
+            bool twin = false;
+            foreach (Prog o in everyone)
             {
                 if (o == self) continue;
-                if (o.KeyName.Length > 0 && o.KeyName == KeyName && o.SourceKey == (self == null ? "" : self.SourceKey)) continue;
-                string on = IconResolver.Norm(o.Name);
-                if (NameKeys.Contains(on)) continue;   // même programme listé deux fois (vues 32/64 bits)
+                string on = IconResolver.Norm(o.Name), his = FolderOf(o);
+                bool apart = Location.Length > 3 && his.Length > 3 && !his.Equals(Location, StringComparison.OrdinalIgnoreCase);
+                if (ownNames.Contains(on))
+                {
+                    // Le même nom ne suffit pas à dire que c'est le même programme : deux versions s'appellent souvent pareil.
+                    if (self == null || o.IsFolder || (o.KeyName.Length > 0 && o.KeyName == KeyName && !apart)) continue;   // même programme listé deux fois (vues 32/64 bits)
+                    if (self.IsStore != o.IsStore)
+                    {
+                        // La même appli existe en deux versions, Store et classique. Celle du Store n'a que son paquet : tout ce qui porte
+                        // le nom (raccourcis, registre, démarrage) sert encore à la version classique.
+                        if (self.IsStore) twin = true;
+                        else { if (his.Length > 3) OtherRoots.Add(his); continue; }
+                    }
+                    else if (apart) twin = true;   // deux installations distinctes : seuls son dossier et sa propre entrée sont à elle
+                    else { Twin = true; OtherEntries.Add(Programs.EntryPath(o)); continue; }
+                }
+                OtherEntries.Add(Programs.EntryPath(o));
+                string op = PubKey(o.Publisher);
+                if (o.Manifest.Length == 0 && NameKeys.Contains(op)) Shared.Add(op);   // "Foo" de l'éditeur "Foo" : le dossier "Foo" sert aussi à ses autres programmes
                 OtherNames.Add(on);
+                stripped.Add(IconResolver.Norm(StripNoise(o.Name)));
+                if (!string.IsNullOrEmpty(o.Folder) && o.Folder.Length > 3) OtherRoots.Add(o.Folder.TrimEnd('\\'));
                 if (!string.IsNullOrEmpty(o.Location) && o.Location.Length > 3) OtherRoots.Add(o.Location.TrimEnd('\\'));
+                // Dossier exact inconnu : on protège alors tout son dossier racine (plus large, donc plus prudent).
                 string r = null;
-                try { r = Programs.FindRoot(o); } catch { }
+                if (string.IsNullOrEmpty(o.Folder)) try { r = Programs.FindRoot(o); } catch { }
                 if (r != null) OtherRoots.Add(r.TrimEnd('\\'));
+            }
+            // "Python 3.11" et "Python 3.12" se réduisent tous deux à "python" : ce nom est PARTAGÉ, le dossier et la clé "Python"
+            // servent encore à l'autre version. Il ne peut donc pas identifier les restes de celle qu'on retire.
+            foreach (string s in stripped)
+                if (s.Length >= 3) { OtherNames.Add(s); if (NameKeys.Count > 1) NameKeys.Remove(s); }
+            var known = new HashSet<string>(NameKeys.Concat(ownNames).Concat(PubKeys)) { IconResolver.Norm(KeyName), PubKey(Publisher) };
+            if (twin) NameKeys.Clear();
+
+            if (Location.IndexOf("\\steamapps\\common\\", StringComparison.OrdinalIgnoreCase) > 0) Nested = Location;   // rangé DANS le dossier de Steam, mais bien à lui
+            // L'emplacement ne vaut que s'il est propre à ce programme (ni "C:\Program Files", ni un dossier qui en contient d'autres).
+            if (LeftoverScanner.IsProtectedPath(Location) || LeftoverScanner.IsSharedPath(this, Location)) Location = "";
+            if (Location.Length > 0)
+            {
+                string real = Locator.RealPath(Location).TrimEnd('\\');
+                if (!real.Equals(Location, StringComparison.OrdinalIgnoreCase)) RealLocation = real;   // programme déplacé : lien + vraies données
+                LocationOdd = !(self != null && (self.Manifest.Length > 0 || self.IsStore)) && Nested.Length == 0 && !Fits(known);   // Store, Epic, Steam : le lanceur connaît le dossier exact
             }
         }
 
-        public static AppProfile From(Prog p, IEnumerable<Prog> all)
+        // Le dossier (ou l'un de ses deux parents) porte-t-il le nom du programme, de son éditeur ou de son entrée ? Un petit jeu peut
+        // déclarer "D:\Mes jeux" : ce dossier contient peut-être tout autre chose, il ne doit pas être coché d'avance.
+        bool Fits(HashSet<string> known)
         {
-            var a = new AppProfile { Name = p.Name, Publisher = p.Publisher, Location = (p.Location ?? "").TrimEnd('\\'), KeyName = p.KeyName, StoreFamily = p.StoreFamily };
+            foreach (string seg in Location.Substring(3).Split('\\').Reverse().Take(3))
+            {
+                string n = IconResolver.Norm(seg);
+                if (n.Length < 2 || LeftoverScanner.IsGenericName(n)) continue;
+                if (known.Any(k => k.Length >= 3 && (n.Contains(k) || k.StartsWith(n, StringComparison.Ordinal) || (n.Length >= 4 && k.Contains(n))))) return true;
+            }
+            return false;
+        }
+
+        // 'all' : les programmes encore installés. 'before' : le profil pris avant la désinstallation, quand le lien d'un programme
+        // déplacé existait encore (après, on ne saurait plus où étaient ses vrais fichiers).
+        public static AppProfile From(Prog p, IEnumerable<Prog> all, AppProfile before = null)
+        {
+            var a = new AppProfile { Name = p.Name, Publisher = p.Publisher, KeyName = p.KeyName, StoreFamily = p.StoreFamily };
+            // Folder est l'emplacement vérifié par Locator ; Location n'est que ce que le programme déclare.
+            a.Location = (!string.IsNullOrEmpty(p.Folder) ? p.Folder : p.Location ?? "").Trim().Trim('"').TrimEnd('\\');
+            a.LocationGuessed = p.FolderGuessed;
+            a.OwnEntry = Programs.EntryPath(p);
             a.Build(all, p);
+            if (before != null && a.RealLocation.Length == 0 && before.RealLocation.Length > 3 && !LeftoverScanner.IsProtectedPath(before.RealLocation) && !LeftoverScanner.IsSharedPath(a, before.RealLocation)) a.RealLocation = before.RealLocation;
             return a;
         }
 
@@ -125,7 +209,7 @@ namespace SZ
         static readonly HashSet<string> GenericWords = new HashSet<string> {
             "app", "apps", "setup", "install", "installer", "update", "updater", "service", "services", "tools", "tool", "driver", "drivers",
             "launcher", "client", "data", "common", "shared", "runtime", "framework", "sdk", "game", "games", "server", "desktop", "program",
-            "programs", "files", "system", "user", "users", "office", "player", "browser", "manager" };
+            "programs", "files", "uninstall", "uninstaller", "system", "user", "users", "office", "player", "browser", "manager" };
 
         public static bool IsGenericName(string norm) { return ProtectedNames.Contains(norm) || GenericWords.Contains(norm); }
 
@@ -143,11 +227,30 @@ namespace SZ
             return p.Length <= 3 || Programs.IsBroadDir(p) || UnderWindows(p);
         }
 
+        // Le texte (ligne de commande, tâche...) désigne-t-il un fichier DANS ce dossier ? Une simple recherche de texte
+        // confondrait "C:\Program Files\Foo" avec "C:\Program Files\FooBar\x.exe".
+        public static bool Mentions(string text, string folder)
+        {
+            if (string.IsNullOrEmpty(text) || folder.Length <= 3) return false;
+            int i = 0;
+            while ((i = text.IndexOf(folder, i, StringComparison.OrdinalIgnoreCase)) >= 0)
+            {
+                int end = i + folder.Length;
+                if (end >= text.Length || text[end] == '\\' || text[end] == '"' || text[end] == '<') return true;
+                i = end;
+            }
+            return false;
+        }
+
+        static bool InLocation(AppProfile a, string text) { return Mentions(text, a.Location) || Mentions(text, a.RealLocation); }
+
         // ---- Appartenance du nom d'un élément au programme
         static Conf? MatchName(AppProfile a, string childNorm)
         {
             if (childNorm.Length < 3 || ProtectedNames.Contains(childNorm) || a.OtherNames.Contains(childNorm)) return null;
             if (a.NameKeys.Contains(childNorm)) return Conf.Safe;
+            // ressemble autant ou plus à un AUTRE programme installé : on ne le propose pas
+            if (a.OtherNames.Any(o => o.Length >= 5 && childNorm.Length >= 5 && (childNorm.Contains(o) || o.StartsWith(childNorm, StringComparison.Ordinal)))) return null;
             foreach (string key in a.NameKeys)
             {
                 if (key.Length >= 5 && childNorm.Length >= 5 && childNorm.Contains(key)) return Conf.Probable;
@@ -156,19 +259,59 @@ namespace SZ
             return null;
         }
 
-        static bool IsSharedPath(AppProfile a, string path)
+        public static bool IsSharedPath(AppProfile a, string path)
         {
             string p = path.TrimEnd('\\');
+            bool own = a.Nested.Length > 0 && (p + "\\").StartsWith(a.Nested + "\\", StringComparison.OrdinalIgnoreCase);
             foreach (string o in a.OtherRoots)
-                if (o.Equals(p, StringComparison.OrdinalIgnoreCase) || o.StartsWith(p + "\\", StringComparison.OrdinalIgnoreCase) || p.StartsWith(o + "\\", StringComparison.OrdinalIgnoreCase))
+                if (o.Equals(p, StringComparison.OrdinalIgnoreCase) || o.StartsWith(p + "\\", StringComparison.OrdinalIgnoreCase) || (!own && p.StartsWith(o + "\\", StringComparison.OrdinalIgnoreCase)))
                     return true;
             return false;
         }
 
-        static void AddFile(AppProfile a, List<Residue> res, string path, ResKind kind, Conf conf, string reason)
+        // Les premiers éléments d'un dossier, pour juger sans avoir à l'ouvrir.
+        static string Preview(string dir)
+        {
+            List<FsItem> l = Fs.List(dir);
+            return l.Count == 0 ? L.T("empty", "vide") : L.T("contains ", "contient ") + string.Join(", ", l.OrderByDescending(i => i.IsDir).Take(6).Select(i => i.Name).ToArray()) + (l.Count > 6 ? "... (" + l.Count + ")" : "");
+        }
+
+        static void AddFile(AppProfile a, List<Residue> res, string path, ResKind kind, Conf conf, string reason, string note = "")
         {
             if (IsProtectedPath(path) || IsSharedPath(a, path)) return;
-            res.Add(new Residue { Kind = kind, Path = path.TrimEnd('\\'), Confidence = conf, Reason = reason, Selected = conf == Conf.Safe });
+            bool link = kind == ResKind.Folder && Fs.IsLink(path);
+            res.Add(new Residue { Kind = kind, Path = path.TrimEnd('\\'), Confidence = conf, Reason = reason, Note = note, Selected = conf == Conf.Safe, AsLink = link });
+        }
+
+        public static void AddTrace(AppProfile a, List<Residue> res, ResKind kind, RegistryHive hive, string path, string valueName)
+        {
+            string last = path.Substring(path.LastIndexOf('\\') + 1);
+            string norm = IconResolver.Norm(kind == ResKind.Shortcut ? Path.GetFileNameWithoutExtension(last) : last);
+            Conf? c = a.Shared.Contains(norm) ? null : MatchName(a, norm);
+            Conf conf = c.HasValue && c.Value == Conf.Safe ? Conf.Safe : Conf.Probable;   // un autre logiciel a pu écrire pendant la surveillance
+            if (kind == ResKind.RegKey || kind == ResKind.RegValue) AddReg(a, res, hive, path, valueName, conf, "rTrace");
+            else if (kind == ResKind.Folder || kind == ResKind.File || kind == ResKind.Shortcut) AddFile(a, res, path, kind, conf, "rTrace");
+            else if (kind == ResKind.Service)
+            {
+                string image = ImageOf(path);
+                if (image.Length > 0 && !InWindows(image) && !InOther(a, image)) AddService(res, path, conf, "rTrace");
+            }
+            else if (kind == ResKind.Task && !path.StartsWith("\\Microsoft\\", StringComparison.OrdinalIgnoreCase) && !path.Contains("\"") && !a.OtherNames.Contains(IconResolver.Norm(last)) && File.Exists(Env(Environment.SpecialFolder.System) + "\\Tasks" + path))
+                res.Add(new Residue { Kind = ResKind.Task, Path = path, Confidence = conf, Reason = "rTrace", Selected = conf == Conf.Safe });
+        }
+
+        // Programme lancé par un service, sans guillemets ni préfixe "\??\".
+        internal static string ImageOf(string service)
+        {
+            string s = Environment.ExpandEnvironmentVariables(ReadStr(RegistryHive.LocalMachine, SvcRoot + "\\" + service, "ImagePath")).Trim().TrimStart('"');
+            return s.StartsWith(@"\??\") ? s.Substring(4) : s;
+        }
+        internal static bool InWindows(string image) { return UnderWindows(image) || image.IndexOf(@"\windows\", StringComparison.OrdinalIgnoreCase) >= 0 || image.StartsWith("\\SystemRoot", StringComparison.OrdinalIgnoreCase) || image.StartsWith("system32", StringComparison.OrdinalIgnoreCase); }
+        static bool InOther(AppProfile a, string text) { return a.OtherRoots.Any(o => o.Length > 3 && Mentions(text, o)); }
+        static void AddService(List<Residue> res, string svc, Conf conf, string reason)
+        {
+            if (svc.Contains("\"")) return;
+            res.Add(new Residue { Kind = ResKind.Service, Path = svc, Hive = RegistryHive.LocalMachine, SubPath = SvcRoot + "\\" + svc, Confidence = conf, Reason = reason, Selected = conf == Conf.Safe });
         }
 
         static void AddReg(AppProfile a, List<Residue> res, RegistryHive hive, string sub, string valueName, Conf conf, string reason)
@@ -176,8 +319,9 @@ namespace SZ
             string[] seg = sub.Split('\\');
             if (seg.Length < 2) return;
             if (ProtectedNames.Contains(IconResolver.Norm(seg[seg.Length - 1])) && valueName.Length == 0) return;
-            if (a.OtherNames.Contains(IconResolver.Norm(seg[seg.Length - 1]))) return;
             string hv = hive == RegistryHive.LocalMachine ? "HKLM" : "HKCU";
+            if (a.OtherEntries.Contains(hv + "\\" + sub)) return;   // entrée d'un autre programme installé
+            if (reason != "rUninstallKey" && a.OtherNames.Contains(IconResolver.Norm(seg[seg.Length - 1]))) return;
             res.Add(new Residue { Kind = valueName.Length > 0 ? ResKind.RegValue : ResKind.RegKey, Hive = hive, SubPath = sub, ValueName = valueName,
                 Path = hv + "\\" + sub, Confidence = conf, Reason = reason, Selected = conf == Conf.Safe });
         }
@@ -186,7 +330,9 @@ namespace SZ
         static void ScanFiles(AppProfile a, List<Residue> res, CancellationToken ct)
         {
             if (a.Location.Length > 3 && Directory.Exists(a.Location) && !IsProtectedPath(a.Location))
-                AddFile(a, res, a.Location, ResKind.Folder, Conf.Safe, "rInstallDir");
+                AddFile(a, res, a.Location, ResKind.Folder, a.LocConf, a.LocationGuessed ? "rGuessedDir" : a.LocationOdd ? "rOddDir" : "rInstallDir", a.LocConf == Conf.Safe ? "" : Preview(a.Location));
+            if (a.RealLocation.Length > 3 && Directory.Exists(a.RealLocation) && !IsProtectedPath(a.RealLocation))
+                AddFile(a, res, a.RealLocation, ResKind.Folder, a.LocConf, "rMovedDir", a.LocConf == Conf.Safe ? "" : Preview(a.RealLocation));
 
             string local = Env(Environment.SpecialFolder.LocalApplicationData);
             string profile = Env(Environment.SpecialFolder.UserProfile);
@@ -201,7 +347,10 @@ namespace SZ
             add(Path.Combine(profile, @"AppData\LocalLow"), Conf.Safe);
             add(Path.GetTempPath(), Conf.Probable);
             add(Env(Environment.SpecialFolder.MyDocuments), Conf.Doubtful);                 // sauvegardes de jeux, etc. : jamais "Sûr"
+            add(Path.Combine(Env(Environment.SpecialFolder.MyDocuments), "My Games"), Conf.Doubtful);
             add(Path.Combine(profile, "Saved Games"), Conf.Doubtful);
+            add(Env(Environment.SpecialFolder.CommonDocuments), Conf.Doubtful);
+            foreach (string pf in new[] { "Program Files", "Program Files (x86)", "ProgramData" }) add(Path.Combine(local, "VirtualStore", pf), Conf.Safe);
 
             foreach (var root in roots)
             {
@@ -213,14 +362,14 @@ namespace SZ
                     string name = Path.GetFileName(e);
                     bool isDir = Directory.Exists(e);
                     string n = IconResolver.Norm(isDir ? name : Path.GetFileNameWithoutExtension(name));
-                    Conf? c = MatchName(a, n);
+                    Conf? c = a.Shared.Contains(n) ? null : MatchName(a, n);
                     if (c.HasValue)
                     {
                         Conf conf = (Conf)Math.Max((int)c.Value, (int)root.Value);
                         AddFile(a, res, e, isDir ? ResKind.Folder : ResKind.File, conf,
                             root.Value == Conf.Doubtful ? "rUserData" : c.Value == Conf.Safe ? "rExactName" : c.Value == Conf.Probable ? "rContainsName" : "rFuzzyName");
                     }
-                    else if (isDir && a.PubKeys.Contains(n) && !ProtectedNames.Contains(n))
+                    else if (isDir && (a.PubKeys.Contains(n) || a.Shared.Contains(n)) && !ProtectedNames.Contains(n))
                     {
                         // Dossier de l'éditeur : on ne le propose JAMAIS entier (il peut servir à d'autres programmes) ;
                         // on regarde dedans, et on ne propose le dossier que s'il est vide.
@@ -248,7 +397,7 @@ namespace SZ
         }
 
         // ---- Raccourcis (menu Démarrer, bureau)
-        static string LnkTarget(string lnk)
+        public static string LnkTarget(string lnk)
         {
             try
             {
@@ -272,7 +421,8 @@ namespace SZ
                 {
                     foreach (string d in Directory.GetDirectories(root))     // dossiers du menu Démarrer au nom du programme
                     {
-                        Conf? c = MatchName(a, IconResolver.Norm(Path.GetFileName(d)));
+                        string dn = IconResolver.Norm(Path.GetFileName(d));
+                        Conf? c = a.Shared.Contains(dn) ? null : MatchName(a, dn);
                         if (c.HasValue && c.Value != Conf.Doubtful) AddFile(a, res, d, ResKind.Folder, c.Value, "rStartFolder");
                     }
                 }
@@ -297,8 +447,8 @@ namespace SZ
             if (a.Location.Length > 3)
             {
                 string target = LnkTarget(lnk);
-                if (target.Length > 0 && target.StartsWith(a.Location + "\\", StringComparison.OrdinalIgnoreCase))
-                    AddFile(a, res, lnk, ResKind.Shortcut, Conf.Safe, "rShortcutTarget");
+                if (InLocation(a, target))
+                    AddFile(a, res, lnk, ResKind.Shortcut, a.LocConf, "rShortcutTarget");
             }
         }
 
@@ -353,9 +503,9 @@ namespace SZ
                 {
                     string full = ur[1] + "\\" + sub;
                     string dn = ReadStr(h, full, "DisplayName");
-                    bool byKey = a.KeyName.Length > 0 && sub.Equals(a.KeyName, StringComparison.OrdinalIgnoreCase);
-                    bool byName = dn.Length > 0 && a.NameKeys.Contains(IconResolver.Norm(dn));
-                    if (byKey || byName) AddReg(a, res, h, full, "", Conf.Safe, "rUninstallKey");
+                    // Sa propre entrée, reconnue à son chemin exact ; ou une autre qui porte son nom et n'est à aucun programme installé.
+                    bool own = a.OwnEntry.Equals(ur[0] + "\\" + full, StringComparison.OrdinalIgnoreCase);
+                    if (own || (dn.Length > 0 && a.NameKeys.Contains(IconResolver.Norm(dn)))) AddReg(a, res, h, full, "", Conf.Safe, "rUninstallKey");
                 }
             }
 
@@ -369,9 +519,9 @@ namespace SZ
                 {
                     string n = IconResolver.Norm(child);
                     string childPath = sr[1] + "\\" + child;
-                    Conf? c = MatchName(a, n);
+                    Conf? c = a.Shared.Contains(n) ? null : MatchName(a, n);
                     if (c.HasValue) { AddReg(a, res, h, childPath, "", c.Value, c.Value == Conf.Safe ? "rExactName" : c.Value == Conf.Probable ? "rContainsName" : "rFuzzyName"); continue; }
-                    if (a.PubKeys.Contains(n) && !ProtectedNames.Contains(n))
+                    if ((a.PubKeys.Contains(n) || a.Shared.Contains(n)) && !ProtectedNames.Contains(n))
                     {
                         // clé de l'éditeur : jamais entière (partagée) ; seulement ce qui porte le nom du programme, ou la clé si elle est vide
                         if (KeyIsEmpty(h, childPath)) AddReg(a, res, h, childPath, "", Conf.Doubtful, "rEmptyPublisher");
@@ -402,9 +552,9 @@ namespace SZ
                         {
                             string data = Convert.ToString(k.GetValue(vn));
                             if (vn.Length == 0) continue;
-                            if (a.Location.Length > 3 && data.IndexOf(a.Location, StringComparison.OrdinalIgnoreCase) >= 0)
-                                AddReg(a, res, h, rk[1], vn, Conf.Safe, "rRunEntry");
-                            else
+                            if (InLocation(a, data))
+                                AddReg(a, res, h, rk[1], vn, a.LocConf, "rRunEntry");
+                            else if (!InOther(a, data))
                             {
                                 Conf? c = MatchName(a, IconResolver.Norm(vn));
                                 if (c.HasValue && c.Value != Conf.Doubtful) AddReg(a, res, h, rk[1], vn, Conf.Probable, "rRunEntry");
@@ -417,35 +567,27 @@ namespace SZ
 
             // 4. App Paths dont l'exécutable est dans le dossier du programme
             if (a.Location.Length > 3)
-                foreach (string ap in new[] { @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths", @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths" })
-                    foreach (string sub in Subkeys(RegistryHive.LocalMachine, ap))
-                    {
-                        string def = ReadStr(RegistryHive.LocalMachine, ap + "\\" + sub, "");
-                        if (def.IndexOf(a.Location, StringComparison.OrdinalIgnoreCase) >= 0)
-                            AddReg(a, res, RegistryHive.LocalMachine, ap + "\\" + sub, "", Conf.Safe, "rAppPath");
-                    }
+                foreach (RegistryHive h in new[] { RegistryHive.LocalMachine, RegistryHive.CurrentUser })
+                    foreach (string ap in new[] { @"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths", @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\App Paths" })
+                        foreach (string sub in Subkeys(h, ap))
+                            if (InLocation(a, ReadStr(h, ap + "\\" + sub, "")))
+                                AddReg(a, res, h, ap + "\\" + sub, "", a.LocConf, "rAppPath");
         }
 
         // ---- Services
+        internal const string SvcRoot = @"SYSTEM\CurrentControlSet\Services";
+        internal static List<string> Services() { return Subkeys(RegistryHive.LocalMachine, SvcRoot); }
+
         static void ScanServices(AppProfile a, List<Residue> res)
         {
-            const string svcRoot = @"SYSTEM\CurrentControlSet\Services";
-            foreach (string svc in Subkeys(RegistryHive.LocalMachine, svcRoot))
+            foreach (string svc in Services())
             {
-                string image = ReadStr(RegistryHive.LocalMachine, svcRoot + "\\" + svc, "ImagePath");
+                string image = ImageOf(svc);
                 if (image.Length == 0) continue;
-                string imgExp = Environment.ExpandEnvironmentVariables(image).Trim('"');
-                bool inLoc = a.Location.Length > 3 && imgExp.IndexOf(a.Location, StringComparison.OrdinalIgnoreCase) >= 0;
-                Conf? c = null; string reason = "";
-                if (inLoc) { c = Conf.Safe; reason = "rService"; }
-                else if (!UnderWindows(imgExp.TrimStart('\\', '?')) && imgExp.IndexOf(@"\windows\", StringComparison.OrdinalIgnoreCase) < 0)
-                {
-                    Conf? nm = MatchName(a, IconResolver.Norm(svc));
-                    if (nm.HasValue && nm.Value != Conf.Doubtful) { c = Conf.Probable; reason = "rServiceName"; }
-                }
-                if (!c.HasValue || svc.Contains("\"")) continue;
-                res.Add(new Residue { Kind = ResKind.Service, Path = svc, Hive = RegistryHive.LocalMachine, SubPath = svcRoot + "\\" + svc,
-                    Confidence = c.Value, Reason = reason, Selected = c.Value == Conf.Safe });
+                if (InLocation(a, image)) { AddService(res, svc, a.LocConf, "rService"); continue; }
+                if (InWindows(image) || InOther(a, image)) continue;
+                Conf? nm = MatchName(a, IconResolver.Norm(svc));
+                if (nm.HasValue && nm.Value != Conf.Doubtful) AddService(res, svc, Conf.Probable, "rServiceName");
             }
         }
 
@@ -464,7 +606,7 @@ namespace SZ
                 Conf? c = null; string reason = "";
                 try
                 {
-                    if (a.Location.Length > 3 && File.ReadAllText(f).IndexOf(a.Location, StringComparison.OrdinalIgnoreCase) >= 0) { c = Conf.Safe; reason = "rTask"; }
+                    if (a.Location.Length > 3 && InLocation(a, File.ReadAllText(f))) { c = a.LocConf; reason = "rTask"; }
                 }
                 catch { }
                 if (!c.HasValue)
@@ -486,6 +628,7 @@ namespace SZ
             ScanRegistry(a, res, ct);
             ScanServices(a, res);
             ScanTasks(a, res, ct);
+            Monitor.AddTraces(a, res);   // ce qu'une installation surveillée avait créé
 
             // doublons, et éléments contenus dans un dossier déjà proposé
             var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -495,12 +638,24 @@ namespace SZ
             var folders = unique.Where(r => r.Kind == ResKind.Folder).Select(r => r.Path).ToList();
             unique = unique.Where(r => !r.IsFile || !folders.Any(f => r.Path.StartsWith(f + "\\", StringComparison.OrdinalIgnoreCase))).ToList();
 
+            // une clé contenue dans une autre déjà proposée partira avec elle
+            var keys = unique.Where(r => r.Kind == ResKind.RegKey).Select(r => r.Path).ToList();
+            unique = unique.Where(r => (r.Kind != ResKind.RegKey && r.Kind != ResKind.RegValue) || !keys.Any(k => (r.Kind == ResKind.RegValue && r.Path.Equals(k, StringComparison.OrdinalIgnoreCase)) || r.Path.StartsWith(k + "\\", StringComparison.OrdinalIgnoreCase))).ToList();
+
+            foreach (Residue r in unique)
+            {
+                r.Program = a.Name;
+                if (!a.Twin || r.Reason == "rUninstallKey" || r.Confidence != Conf.Safe) continue;
+                r.Confidence = Conf.Probable; r.Selected = false;
+                r.Note = (r.Note.Length > 0 ? r.Note + " - " : "") + L.T("another entry with the same name is still installed", "une autre entrée au même nom est encore installée");
+            }
+
             // tailles (en parallèle)
             try
             {
                 Parallel.ForEach(unique.Where(r => r.IsFile), new ParallelOptions { CancellationToken = ct, MaxDegreeOfParallelism = 4 }, r =>
                 {
-                    try { r.Size = r.Kind == ResKind.Folder ? Disk.DirSize(r.Path, ct) : new FileInfo(r.Path).Length; } catch { }
+                    r.Size = r.AsLink ? 0 : Disk.SizeOf(r.Path, ct);
                 });
             }
             catch (OperationCanceledException) { }
@@ -511,332 +666,11 @@ namespace SZ
         public static bool StillInstalled(AppProfile a, IEnumerable<Prog> currentList)
         {
             foreach (Prog p in Programs.Registry(false))
-            {
-                if (a.KeyName.Length > 0 && p.KeyName.Equals(a.KeyName, StringComparison.OrdinalIgnoreCase) && IconResolver.Norm(p.Name) == IconResolver.Norm(a.Name)) return true;
-                if (a.NameKeys.Contains(IconResolver.Norm(p.Name))) return true;
-            }
+                if (a.OwnEntry.Length > 0 ? Programs.EntryPath(p).Equals(a.OwnEntry, StringComparison.OrdinalIgnoreCase) : a.NameKeys.Contains(IconResolver.Norm(p.Name))) return true;
+            if (a.OwnEntry.Length > 0) return false;
             foreach (Prog p in currentList)
                 if (p.IsStore && a.NameKeys.Contains(IconResolver.Norm(p.Name)) && Directory.Exists(p.Location ?? "")) return true;
             return false;
-        }
-    }
-
-    // =====================================================================================================
-    // Nettoyage : quarantaine, sauvegarde .reg, simulation, journal
-    // =====================================================================================================
-    class CleanResult
-    {
-        public int Ok, Simulated;
-        public long QuarantinedBytes, DeletedBytes;
-        public string BatchId = "";
-        public readonly List<string> Errors = new List<string>();
-        public readonly List<Residue> Done = new List<Residue>();
-    }
-
-    static class Cleaner
-    {
-        public static string DataDir { get { return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "SZ-Data"); } }
-        public static string BatchesDir { get { return Path.Combine(DataDir, "batches"); } }
-
-        static readonly object logLock = new object();
-        public static void Log(string action, string target)
-        {
-            try
-            {
-                lock (logLock)
-                {
-                    Directory.CreateDirectory(DataDir);
-                    File.AppendAllText(Path.Combine(DataDir, "journal.log"),
-                        DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + " | " + action + " | " + target + "\r\n", Encoding.UTF8);
-                }
-            }
-            catch { }
-        }
-
-        public static int Exec(string exe, string args, out string output)
-        {
-            output = "";
-            try
-            {
-                var psi = new ProcessStartInfo(exe, args);
-                psi.UseShellExecute = false; psi.CreateNoWindow = true;
-                psi.RedirectStandardOutput = true; psi.RedirectStandardError = true;
-                using (Process pr = Process.Start(psi))
-                {
-                    string so = pr.StandardOutput.ReadToEnd(), se = pr.StandardError.ReadToEnd();
-                    pr.WaitForExit(60000);
-                    output = so + se;
-                    return pr.ExitCode;
-                }
-            }
-            catch (Exception ex) { output = ex.Message; return -1; }
-        }
-
-        static void ClearAttributes(string path)
-        {
-            try
-            {
-                if (File.Exists(path)) { File.SetAttributes(path, FileAttributes.Normal); return; }
-                foreach (FileSystemInfo e in new DirectoryInfo(path).EnumerateFileSystemInfos("*", SearchOption.AllDirectories))
-                    try { e.Attributes = FileAttributes.Normal; } catch { }
-            }
-            catch { }
-        }
-
-        public static void DeleteTree(string path)
-        {
-            ClearAttributes(path);
-            if (File.Exists(path)) File.Delete(path); else Directory.Delete(path, true);
-        }
-
-        static bool RegExport(string fullKey, string file)
-        {
-            if (fullKey.Contains("\"")) return false;
-            string o;
-            int rc = Exec("reg.exe", "export \"" + fullKey + "\" \"" + file + "\" /y /reg:64", out o);
-            return rc == 0 && File.Exists(file);
-        }
-
-        static string HiveName(RegistryHive h) { return h == RegistryHive.LocalMachine ? "HKLM" : "HKCU"; }
-
-        public static CleanResult Run(List<Residue> items, string programName, bool simulate, bool permanent, Action<string> progress)
-        {
-            var result = new CleanResult();
-            result.BatchId = DateTime.Now.ToString("yyyyMMdd-HHmmss");
-            string batchDir = Path.Combine(BatchesDir, result.BatchId);
-            var manifest = new List<string>();
-            manifest.Add("#" + programName + "|" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
-            if (!simulate) Directory.CreateDirectory(batchDir);
-            Log(simulate ? "SIMULATION START" : "CLEAN START", programName + " (" + items.Count + " items, " + (permanent ? "permanent" : "quarantine") + ")");
-
-            int idx = 0;
-            foreach (Residue r in items)
-            {
-                idx++;
-                if (progress != null) progress(r.Path);
-                try
-                {
-                    // contrôle de dernière minute : on ne touche jamais aux chemins protégés
-                    if (r.IsFile && LeftoverScanner.IsProtectedPath(r.Path)) { result.Errors.Add(r.Path + ": protected path"); continue; }
-                    if (simulate) { Log("SIMULATION", r.Kind + " " + r.Path + (r.ValueName.Length > 0 ? " [" + r.ValueName + "]" : "")); result.Simulated++; continue; }
-
-                    switch (r.Kind)
-                    {
-                        case ResKind.Folder:
-                        case ResKind.File:
-                        case ResKind.Shortcut:
-                            if (!File.Exists(r.Path) && !Directory.Exists(r.Path)) { result.Done.Add(r); result.Ok++; break; }   // déjà parti
-                            if (permanent)
-                            {
-                                DeleteTree(r.Path);
-                                result.DeletedBytes += r.Size;
-                                Log("DELETE", r.Path);
-                            }
-                            else
-                            {
-                                string vol = Path.GetPathRoot(r.Path);
-                                string qroot = Path.Combine(vol, "SZ-Quarantine", result.BatchId);   // même volume => simple renommage, aucun espace consommé
-                                Directory.CreateDirectory(qroot);
-                                try { File.SetAttributes(Path.Combine(vol, "SZ-Quarantine"), FileAttributes.Hidden); } catch { }
-                                string dest = Path.Combine(qroot, idx + "_" + Path.GetFileName(r.Path));
-                                if (Directory.Exists(r.Path)) Directory.Move(r.Path, dest); else File.Move(r.Path, dest);
-                                manifest.Add("F|" + r.Path + "|" + dest);
-                                result.QuarantinedBytes += r.Size;
-                                Log("QUARANTINE", r.Path + " -> " + dest);
-                            }
-                            break;
-
-                        case ResKind.RegKey:
-                        case ResKind.RegValue:
-                        {
-                            string full = HiveName(r.Hive) + "\\" + r.SubPath;
-                            string rf = Path.Combine(batchDir, "reg_" + idx + ".reg");
-                            if (!RegExport(full, rf)) { result.Errors.Add(r.Path + ": backup failed, not deleted"); break; }   // pas de sauvegarde = pas de suppression
-                            manifest.Add("R|" + rf);
-                            using (RegistryKey bk = RegistryKey.OpenBaseKey(r.Hive, RegistryView.Registry64))
-                            {
-                                if (r.Kind == ResKind.RegKey) bk.DeleteSubKeyTree(r.SubPath, false);
-                                else using (RegistryKey k = bk.OpenSubKey(r.SubPath, true)) { if (k != null) k.DeleteValue(r.ValueName, false); }
-                            }
-                            Log("REG DELETE", full + (r.ValueName.Length > 0 ? " [" + r.ValueName + "]" : "") + " (backup " + rf + ")");
-                            break;
-                        }
-
-                        case ResKind.Service:
-                        {
-                            string o;
-                            string rf = Path.Combine(batchDir, "svc_" + idx + ".reg");
-                            if (!RegExport("HKLM\\" + r.SubPath, rf)) { result.Errors.Add(r.Path + ": backup failed, not deleted"); break; }
-                            manifest.Add("R|" + rf);
-                            Exec("sc.exe", "stop \"" + r.Path + "\"", out o);
-                            int rc = Exec("sc.exe", "delete \"" + r.Path + "\"", out o);
-                            if (rc != 0) { result.Errors.Add(r.Path + ": sc delete -> " + o.Trim()); break; }
-                            Log("SERVICE DELETE", r.Path + " (backup " + rf + ")");
-                            break;
-                        }
-
-                        case ResKind.Task:
-                        {
-                            string xml;
-                            int rq = Exec("schtasks.exe", "/Query /TN \"" + r.Path + "\" /XML", out xml);
-                            string xf = Path.Combine(batchDir, "task_" + idx + ".xml");
-                            if (rq != 0) { result.Errors.Add(r.Path + ": task export failed, not deleted"); break; }
-                            File.WriteAllText(xf, xml, Encoding.Unicode);
-                            manifest.Add("T|" + r.Path + "|" + xf);
-                            string o;
-                            int rc = Exec("schtasks.exe", "/Delete /TN \"" + r.Path + "\" /F", out o);
-                            if (rc != 0) { result.Errors.Add(r.Path + ": schtasks -> " + o.Trim()); break; }
-                            Log("TASK DELETE", r.Path + " (backup " + xf + ")");
-                            break;
-                        }
-                    }
-                    if (result.Errors.Count == 0 || !result.Errors[result.Errors.Count - 1].StartsWith(r.Path)) { result.Done.Add(r); result.Ok++; }
-                }
-                catch (Exception ex)
-                {
-                    result.Errors.Add(r.Path + ": " + ex.Message);
-                    Log("ERROR", r.Path + ": " + ex.Message);
-                }
-            }
-
-            if (!simulate)
-            {
-                try { File.WriteAllLines(Path.Combine(batchDir, "manifest.txt"), manifest.ToArray(), Encoding.UTF8); } catch { }
-                Log("CLEAN END", programName + " ok=" + result.Ok + " errors=" + result.Errors.Count);
-            }
-            return result;
-        }
-    }
-
-    // =====================================================================================================
-    // Quarantaine : liste, restauration, suppression définitive
-    // =====================================================================================================
-    class QBatch
-    {
-        public string Id = "", Dir = "", Program = "", Date = "";
-        public List<string> Lines = new List<string>();
-        public int Count { get { return Lines.Count; } }
-        public long Size;   // taille des fichiers en quarantaine
-    }
-
-    static class Quarantine
-    {
-        public static List<QBatch> List()
-        {
-            var list = new List<QBatch>();
-            if (!Directory.Exists(Cleaner.BatchesDir)) return list;
-            foreach (string d in Directory.GetDirectories(Cleaner.BatchesDir))
-            {
-                string mf = Path.Combine(d, "manifest.txt");
-                if (!File.Exists(mf)) continue;
-                var b = new QBatch { Id = Path.GetFileName(d), Dir = d };
-                try
-                {
-                    foreach (string line in File.ReadAllLines(mf, Encoding.UTF8))
-                    {
-                        if (line.StartsWith("#")) { string[] h = line.Substring(1).Split('|'); b.Program = h[0]; if (h.Length > 1) b.Date = h[1]; }
-                        else if (line.Length > 2) b.Lines.Add(line);
-                    }
-                }
-                catch { continue; }
-                foreach (string l in b.Lines)
-                {
-                    string[] f = l.Split('|');
-                    if (f[0] == "F" && f.Length >= 3)
-                        try { b.Size += Directory.Exists(f[2]) ? Disk.DirSize(f[2], CancellationToken.None) : new FileInfo(f[2]).Length; } catch { }
-                }
-                list.Add(b);
-            }
-            return list.OrderByDescending(b => b.Id).ToList();
-        }
-
-        // Remet les éléments à leur place d'origine. Retourne les erreurs (liste vide = tout restauré).
-        public static List<string> Restore(QBatch b)
-        {
-            var errors = new List<string>();
-            var remaining = new List<string>();
-            foreach (string l in b.Lines)
-            {
-                string[] f = l.Split('|');
-                try
-                {
-                    if (f[0] == "F")
-                    {
-                        string orig = f[1], q = f[2];
-                        if (File.Exists(orig) || Directory.Exists(orig)) throw new IOException("target already exists");
-                        Directory.CreateDirectory(Path.GetDirectoryName(orig));
-                        if (Directory.Exists(q)) Directory.Move(q, orig); else File.Move(q, orig);
-                        Cleaner.Log("RESTORE", orig);
-                    }
-                    else if (f[0] == "R")
-                    {
-                        string o;
-                        if (Cleaner.Exec("reg.exe", "import \"" + f[1] + "\" /reg:64", out o) != 0) throw new IOException(o.Trim());
-                        Cleaner.Log("REG RESTORE", f[1]);
-                    }
-                    else if (f[0] == "T")
-                    {
-                        string o;
-                        if (Cleaner.Exec("schtasks.exe", "/Create /TN \"" + f[1] + "\" /XML \"" + f[2] + "\" /F", out o) != 0) throw new IOException(o.Trim());
-                        Cleaner.Log("TASK RESTORE", f[1]);
-                    }
-                }
-                catch (Exception ex) { errors.Add(f.Length > 1 ? f[1] + ": " + ex.Message : ex.Message); remaining.Add(l); }
-            }
-            try
-            {
-                if (remaining.Count == 0) Directory.Delete(b.Dir, true);
-                else File.WriteAllLines(Path.Combine(b.Dir, "manifest.txt"), new[] { "#" + b.Program + "|" + b.Date }.Concat(remaining).ToArray(), Encoding.UTF8);
-            }
-            catch { }
-            CleanEmptyQuarantineDirs(b);
-            return errors;
-        }
-
-        // Supprime DÉFINITIVEMENT le contenu de la quarantaine (c'est là que l'espace disque est vraiment libéré).
-        public static List<string> Purge(QBatch b)
-        {
-            var errors = new List<string>();
-            foreach (string l in b.Lines)
-            {
-                string[] f = l.Split('|');
-                if (f[0] != "F" || f.Length < 3) continue;
-                try
-                {
-                    if (Directory.Exists(f[2]) || File.Exists(f[2]))
-                    {
-                        // attributs en lecture seule éventuels
-                        if (File.Exists(f[2])) { File.SetAttributes(f[2], FileAttributes.Normal); File.Delete(f[2]); }
-                        else
-                        {
-                            foreach (FileSystemInfo e in new DirectoryInfo(f[2]).EnumerateFileSystemInfos("*", SearchOption.AllDirectories)) try { e.Attributes = FileAttributes.Normal; } catch { }
-                            Directory.Delete(f[2], true);
-                        }
-                    }
-                    Cleaner.Log("PURGE", f[2]);
-                }
-                catch (Exception ex) { errors.Add(f[2] + ": " + ex.Message); }
-            }
-            if (errors.Count == 0) { try { Directory.Delete(b.Dir, true); } catch { } }
-            CleanEmptyQuarantineDirs(b);
-            return errors;
-        }
-
-        static void CleanEmptyQuarantineDirs(QBatch b)
-        {
-            foreach (string l in b.Lines)
-            {
-                string[] f = l.Split('|');
-                if (f[0] != "F" || f.Length < 3) continue;
-                try
-                {
-                    string batchQ = Path.GetDirectoryName(f[2]);
-                    if (Directory.Exists(batchQ) && !Directory.EnumerateFileSystemEntries(batchQ).Any()) Directory.Delete(batchQ);
-                    string root = Path.GetDirectoryName(batchQ);
-                    if (Directory.Exists(root) && !Directory.EnumerateFileSystemEntries(root).Any()) Directory.Delete(root);
-                }
-                catch { }
-            }
         }
     }
 }

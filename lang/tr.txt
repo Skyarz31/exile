@@ -1,0 +1,494 @@
+Nothing was done: Windows needs your permission for this.	Hiçbir şey yapılmadı: Windows bunun için izninize ihtiyaç duyuyor.
+Windows gave its permission: you can go on.	Windows izin verdi: devam edebilirsiniz.
+another tool already controls how this program starts	bu programın nasıl başlayacağını zaten başka bir araç denetliyor
+Edge will no longer open, even if Windows installs it again. Links that Windows forces into Edge, and web apps installed with Edge, will do nothing. WebView2, which many other apps need, is left alone.	Windows yeniden yüklese bile Edge artık açılmayacak. Windows'un zorla Edge'de açtığı bağlantılar ve Edge ile yüklenen web uygulamaları çalışmayacak. Pek çok uygulamanın ihtiyaç duyduğu WebView2'ye dokunulmaz.
+Windows will no longer put this app back by itself during a big update. You can still get it from the Microsoft Store.	Windows büyük bir güncellemede bu uygulamayı artık kendiliğinden geri getirmeyecek. Yine de Microsoft Store'dan alabilirsiniz.
+This program will no longer open, even if it is installed again.	Bu program yeniden yüklense bile artık açılmayacak.
+This program will no longer open, even if it is installed again in the same folder.	Bu program aynı klasöre yeniden yüklense bile artık açılmayacak.
+Edge is the only browser on this computer. Install another one first, otherwise you could no longer open any web page.	Edge bu bilgisayardaki tek tarayıcı. Önce başka birini yükleyin, yoksa hiçbir web sayfasını açamazsınız.
+Edge is your default browser: choose another one in the Windows settings, otherwise links will no longer open.	Edge varsayılan tarayıcınız: Windows ayarlarından başka birini seçin, yoksa bağlantılar açılmaz.
+Block {0}?	{0} engellensin mi?
+Nothing is deleted, and you can unblock it at any time in Settings.	Hiçbir şey silinmez ve engeli Ayarlar'dan istediğiniz zaman kaldırabilirsiniz.
+Block	Engelle
+Not changed: 	Değiştirilmedi: 
+{0} is blocked.	{0} engellendi.
+{0} is no longer blocked.	{0} artık engelli değil.
+Graphics cache of games	Oyunların grafik önbelleği
+Shaders prepared by the graphics driver. A game rebuilds what it needs: its next start may just take longer.	Grafik sürücüsünün hazırladığı gölgelendiriciler. Oyun gerekeni yeniden oluşturur: yalnızca bir sonraki açılış daha uzun sürebilir.
+Temporary files	Geçici dosyalar
+Left by installers and programs. Anything a program is still working on is recent, and stays.	Yükleyicilerden ve programlardan kalanlar. Bir programın hâlâ kullandığı şeyler yenidir ve kalır.
+Crash reports	Çökme raporları
+Only useful to a developer looking into a crash.	Yalnızca bir çökmeyi inceleyen geliştiriciye yarar.
+ was not found in Windows	 Windows'ta bulunamadı
+protected path, left alone	korumalı yol, dokunulmadı
+in use: 	kullanımda: 
+in use: close the program and try again	kullanımda: programı kapatıp yeniden deneyin
+backup failed, not deleted	yedekleme başarısız, silinmedi
+Unknown program	Bilinmeyen program
+not inside this quarantine, left alone	bu karantinanın dışında, dokunulmadı
+drive {0} is not connected	{0} sürücüsü bağlı değil
+its original place is unknown: open the quarantine folder to take it back yourself	asıl yeri bilinmiyor: kendiniz almak için karantina klasörünü açın
+no longer in quarantine	artık karantinada değil
+something already exists at the original place	asıl yerinde zaten bir şey var
+line of its list is damaged and was kept as is|lines of its list are damaged and were kept as is	liste satırı bozuk ve olduğu gibi bırakıldı|liste satırı bozuk ve olduğu gibi bırakıldı
+less than a minute left	bir dakikadan az kaldı
+about {0} min left	yaklaşık {0} dk kaldı
+about {0} h {1:00} left	yaklaşık {0} sa {1:00} kaldı
+For every account	Tüm hesaplar için
+For this account only	Yalnızca bu hesap için
+Microsoft Store	Microsoft Store
+Safe	Güvenli
+Probable	Olası
+Doubtful	Şüpheli
+Folder	Klasör
+File	Dosya
+Shortcut	Kısayol
+Registry key	Kayıt defteri anahtarı
+Registry value	Kayıt defteri değeri
+Service	Hizmet
+Scheduled task	Zamanlanmış görev
+Install folder still present	Kurulum klasörü hâlâ duruyor
+Name matches the program	Adı programla aynı
+Name contains the program name	Adı programın adını içeriyor
+Name looks similar	Benzer ad
+Your data (saves, documents)	Verileriniz (kayıtlar, belgeler)
+Empty publisher folder/key	Boş yayımcı klasörü/anahtarı
+Store app data	Store uygulaması verileri
+Start menu folder	Başlat menüsü klasörü
+Shortcut named after the program	Programın adını taşıyan kısayol
+Shortcut points into the install folder	Kurulum klasörüne giden kısayol
+Uninstall entry left behind	Geride kalan kaldırma kaydı
+Starts with Windows	Windows ile başlar
+App Paths entry to the install folder	Kurulum klasörüne giden App Paths kaydı
+Service runs from the install folder	Kurulum klasöründen çalışan hizmet
+Service named after the program	Programın adını taşıyan hizmet
+Task runs from the install folder	Kurulum klasöründen çalışan görev
+Task named after the program	Programın adını taşıyan görev
+Epic Games	Epic Games
+Orphan folder	Sahipsiz klasör
+Copying files...	Dosyalar kopyalanıyor...
+Checking the copy...	Kopya denetleniyor...
+Cancelled. The copy was removed, the original did not move.	İptal edildi. Kopya kaldırıldı, asıl dosyalar yerinde kaldı.
+Folder found by its name: check that it is the right one	Klasör adından bulundu: doğru klasör olduğunu denetleyin
+Declared as its folder, but its name is unrelated: check what is inside	Klasörü olarak bildirilmiş ama adı ilgisiz: içinde ne olduğuna bakın
+This folder is a system or shared folder: it can't be moved safely.	Bu bir sistem klasörü veya paylaşılan klasör: güvenle taşınamaz.
+{0} is already a link (already moved). Nothing to do.	{0} zaten bir bağlantı (önceden taşınmış). Yapılacak bir şey yok.
+This folder contains links to other folders: moving it could break them. Cancelled.	Bu klasörde başka klasörlere bağlantılar var: taşımak onları bozabilir. İptal edildi.
+The destination can't be inside the folder being moved.	Hedef, taşınan klasörün içinde olamaz.
+The destination already exists and is not empty.	Hedef zaten var ve boş değil.
+The destination drive is not available (network drives are not supported).	Hedef sürücü kullanılamıyor (ağ sürücüleri desteklenmez).
+{0} already exists (left by an earlier move). Remove it first.	{0} zaten var (önceki bir taşımadan kalmış). Önce onu kaldırın.
+Could not take over the old folder: is the program running? Close it and try again. Nothing was changed.	Eski klasör devralınamadı: program çalışıyor mu? Kapatıp yeniden deneyin. Hiçbir şey değiştirilmedi.
+The copy failed (code {0}). Nothing was changed.	Kopyalama başarısız (kod {0}). Hiçbir şey değiştirilmedi.
+The copy is not identical to the original. Cancelled, nothing was changed.	Kopya aslıyla aynı değil. İptal edildi, hiçbir şey değiştirilmedi.
+Could not create the link ({0}). Everything was put back.	Bağlantı oluşturulamadı ({0}). Her şey yerine kondu.
+Moved, but the old copy could not be deleted ({0}: {1}). You can delete it yourself.	Taşındı ama eski kopya silinemedi ({0}: {1}). Kendiniz silebilirsiniz.
+Files of a program you moved to another folder	Başka klasöre taşıdığınız bir programın dosyaları
+Created during the monitored installation	İzlenen kurulum sırasında oluşturuldu
+empty	boş
+contains 	içeriği: 
+another entry with the same name is still installed	aynı adlı başka bir kayıt hâlâ yüklü
+Something went wrong: 	Bir sorun oluştu: 
+Details are in the journal.	Ayrıntılar günlükte.
+An operation is still running. Wait for it to finish before closing.	Bir işlem hâlâ sürüyor. Kapatmadan önce bitmesini bekleyin.
+Programs	Programlar
+Disk space	Disk alanı
+Startup	Başlangıç
+Quarantine	Karantina
+Install monitor	Kurulum izleme
+Settings	Ayarlar
+Versions and updates	Sürümler ve güncellemeler
+Version {0} is available. Click to see what is new.	{0} sürümü hazır. Yenilikleri görmek için tıklayın.
+The list could not be read completely: 	Liste tam okunamadı: 
+{0} of {1} ({2} %)	{0} / {1} (% {2})
+Windows does not allow this app to be uninstalled.	Windows bu uygulamanın kaldırılmasına izin vermiyor.
+A Windows service runs from this folder ({0}): it belongs to a program that is still in use, often the anti-cheat of a game. Removing it can stop that game from starting.	Bu klasörden bir Windows hizmeti çalışıyor ({0}): hâlâ kullanılan bir programa, çoğu zaman bir oyunun hile korumasına aittir. Kaldırmak oyunun açılmasını engelleyebilir.
+Continue anyway	Yine de devam et
+Its uninstaller no longer exists on this computer. You can still remove the program by force: its files, shortcuts and registry entries are listed, and you choose what goes.	Kaldırıcısı artık bu bilgisayarda yok. Programı yine de zorla kaldırabilirsiniz: dosyaları, kısayolları ve kayıt defteri girdileri listelenir, neyin gideceğini siz seçersiniz.
+Force removal	Zorla kaldır
+Use this only if its own uninstaller is missing or broken. It will not be run: the app lists what belongs to the program and you choose what goes. Nothing is removed before you confirm that list.	Yalnızca kendi kaldırıcısı yoksa veya bozuksa kullanın. Kaldırıcı çalıştırılmaz: uygulama programa ait olanları listeler, neyin gideceğini siz seçersiniz. Listeyi onaylamadan hiçbir şey kaldırılmaz.
+List its files	Öğelerini listele
+Preparing...	Hazırlanıyor...
+Creating a restore point (up to a minute)...	Geri yükleme noktası oluşturuluyor (en çok bir dakika)...
+No restore point was created	Geri yükleme noktası oluşturulmadı
+Continue without it	Onsuz devam et
+Removing {0}...	{0} kaldırılıyor...
+Uninstalling {0}. Follow its own window if one opens.	{0} kaldırılıyor. Kendi penceresi açılırsa onu izleyin.
+I am done, continue	Bitirdim, devam et
+In the Epic library that opens, click the three dots of {0}, then Uninstall. This page continues by itself.	Açılan Epic kitaplığında {0} üzerindeki üç noktaya, sonra Kaldır'a tıklayın. Bu sayfa kendiliğinden devam eder.
+Checking {0}...	{0} denetleniyor...
+Looking for what {0} left behind...	{0} kalıntıları aranıyor...
+Not everything went well	Her şey yolunda gitmedi
+Here is what failed. Everything else was done normally.	Başarısız olanlar bunlar. Geri kalan her şey normal yapıldı.
+{0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.	{0} hâlâ yüklü: kaldırma iptal edildi veya bitmedi. Kalıntıları aranmadı.
+These programs are still installed (cancelled or unfinished):	Bu programlar hâlâ yüklü (iptal edildi veya bitmedi):
+Still installed	Hâlâ yüklü
+You can block it instead: it will no longer open.	Bunun yerine engelleyebilirsiniz: artık açılmaz.
+Block...	Engelle...
+Leave it	Böyle bırak
+Force removal...	Zorla kaldır...
+ free	 boş
+{0}: moved to quarantine. Empty it to free the space.	{0}: karantinaya taşındı. Yer açmak için karantinayı boşaltın.
+{0}: removed, nothing left behind.	{0}: kaldırıldı, geride bir şey kalmadı.
+Nothing found that clearly belongs to this program.	Açıkça bu programa ait bir şey bulunamadı.
+Programs are running	Programlar çalışıyor
+These programs are running from the files to handle. Save your work in them, then close them to continue.	Bu programlar işlenecek dosyalardan çalışıyor. Çalışmanızı kaydedin, sonra devam etmek için onları kapatın.
+Close them	Onları kapat
+Checking the folder...	Klasör denetleniyor...
+its folder is unknown	klasörü bilinmiyor
+shares its folder with another program of the selection	klasörünü seçimdeki başka bir programla paylaşıyor
+Some cannot be moved:	Bazıları taşınamıyor:
+Move the others	Diğerlerini taşı
+None can be moved:	Hiçbiri taşınamıyor:
+Choose the folder that will contain {0}	{0} için hedef klasörü seçin
+Measuring the folder...	Klasör ölçülüyor...
+Not enough room on {0}: {1} needed, {2} free.	{0} üzerinde yeterli yer yok: {1} gerekli, {2} boş.
+From:  	Kaynak: 
+To:  	Hedef: 
+Size:  	Boyut: 
+Free afterwards:  	Sonrasında boş: 
+Move {0}?	{0} taşınsın mı?
+The program keeps working: a link stays at the old place, so Windows and the shortcuts still find it. The original is only deleted once the copy has been checked, and you can cancel during the copy.	Program çalışmaya devam eder: eski yerinde bir bağlantı kalır, Windows ve kısayollar onu yine bulur. Asıl dosyalar ancak kopya denetlendikten sonra silinir ve kopyalama sırasında iptal edebilirsiniz.
+Move	Taşı
+{0} moved to {1}.	{0}, {1} konumuna taşındı.
+Move {0} back?	{0} geri taşınsın mı?
+Its files return to their original place and the link is removed.	Dosyaları asıl yerine döner ve bağlantı kaldırılır.
+Move back	Geri taşı
+{0} is back in {1}.	{0} yeniden {1} konumunda.
+Moving {0}. 	{0} taşınıyor. 
+Cancel	İptal
+Cancelling, the copy is being removed...	İptal ediliyor, kopya kaldırılıyor...
+Finishing...	Tamamlanıyor...
+Not moved	Taşınmadı
+These could not be moved:	Bunlar taşınamadı:
+Moved, with a remark	Taşındı, bir notla
+See this program	Bu programı gör
+Measuring...	Ölçülüyor...
+Move to quarantine?	Karantinaya taşınsın mı?
+It leaves its folder but can be put back from the Quarantine page. Its space is only freed when you empty the quarantine.	Klasöründen çıkar ama Karantina sayfasından geri konabilir. Yeri ancak karantinayı boşalttığınızda açılır.
+Move to quarantine	Karantinaya taşı
+{0} is in quarantine: empty it to free {1}.	{0} karantinada: {1} açmak için boşaltın.
+Windows needs this. The app does not touch it.	Windows'un buna ihtiyacı var. Uygulama dokunmaz.
+This is the quarantine: empty it from its own page.	Bu karantinanın kendisi: kendi sayfasından boşaltın.
+This belongs to {0}, which is installed. Uninstall or move the program instead: removing its files by hand would break it.	Bu, yüklü olan {0} programına ait. Bunun yerine programı kaldırın veya taşıyın: dosyalarını elle silmek onu bozar.
+Find leftovers	Kalıntı bul
+Name of the program you already uninstalled, as it was shown in the list:	Kaldırdığınız programın listede göründüğü adı:
+Search	Ara
+This name is too short or too common to search safely.	Bu ad güvenli bir arama için çok kısa veya çok yaygın.
+This program is still installed. Uninstall it from the Programs page first.	Bu program hâlâ yüklü. Önce Programlar sayfasından kaldırın.
+Nothing found for {0}.	{0} için bir şey bulunamadı.
+size unknown	boyut bilinmiyor
+Free on {0}	{0} üzerinde boş
+Quarantined folders keep using space until you empty the quarantine.	Karantinadaki klasörler, siz boşaltana kadar yer kaplar.
+About {0} will be freed (estimate).	Yaklaşık {0} açılacak (tahmin).
+Size unknown: the space gained cannot be estimated.	Boyut bilinmiyor: kazanılacak yer tahmin edilemiyor.
+Other programs are stored in its folder and may be removed with it: {0}.	Klasöründe başka programlar da var ve onunla birlikte silinebilir: {0}.
+Delete for good	Kalıcı olarak sil
+Frees the space at once, but the folder cannot be restored. Otherwise it goes to quarantine.	Yeri hemen açar ama klasör geri getirilemez. Aksi halde karantinaya gider.
+Create a restore point first	Önce geri yükleme noktası oluştur
+Lets you bring Windows settings back if something goes wrong. Takes up to a minute.	Bir sorun çıkarsa Windows ayarlarını geri getirmeyi sağlar. En çok bir dakika sürer.
+Without questions, when possible	Mümkünse soru sormadan
+Uses the silent mode the program declares. You will not be asked whether to keep your settings.	Programın sunduğu sessiz modu kullanır. Ayarlarınızı saklamak isteyip istemediğiniz sorulmaz.
+Keep it from coming back	Geri gelmesini engelle
+Command: 	Komut: 
+Remove	Kaldır
+Uninstall	Programı kaldır
+Remove this folder?	Bu klasör kaldırılsın mı?
+Uninstall?	Kaldırılsın mı?
+Safe: clearly belongs to this program	Güvenli: açıkça bu programa ait
+Probable: check before ticking	Olası: işaretlemeden önce denetleyin
+Doubtful: may be your own files or another program	Şüpheli: kendi dosyalarınız veya başka bir program olabilir
+Force removal of {0}	{0} zorla kaldırma
+Leftovers of {0}	{0} kalıntıları
+This is what belongs to the program. Ticked items will be removed.	Programa ait olanlar bunlar. İşaretli öğeler kaldırılacak.
+The program left these items behind. Only the safe ones are ticked: check the others yourself.	Program bu öğeleri geride bıraktı. Yalnızca güvenli olanlar işaretli: diğerlerini kendiniz denetleyin.
+Tick only the safe ones	Yalnızca güvenlileri işaretle
+Tick all	Tümünü işaretle
+Untick all	Tüm işaretleri kaldır
+Show in Explorer	Gezgin'de göster
+Copy path	Yolu kopyala
+Delete files for good	Dosyaları kalıcı olarak sil
+Frees the space at once, no way back. Otherwise files go to quarantine. Registry entries are always backed up.	Yeri hemen açar, geri dönüşü yoktur. Aksi halde dosyalar karantinaya gider. Kayıt defteri her zaman yedeklenir.
+Close	Kapat
+Simulate	Dene
+Shows on each line what would happen, without changing anything.	Hiçbir şeyi değiştirmeden her satırda ne olacağını gösterir.
+{0} of {1} ticked  •  {2}	{0} / {1} işaretli  •  {2}
+Clean	Temizle
+Delete for good?	Kalıcı olarak silinsin mi?
+These files cannot be restored afterwards.	Bu dosyalar sonradan geri getirilemez.
+Delete	Sil
+Would fail, 	Başarısız olurdu, 
+Would be backed up, then removed	Yedeklenir, sonra kaldırılırdı
+Would be deleted for good	Kalıcı olarak silinirdi
+Would go to quarantine	Karantinaya giderdi
+Simulation finished	Deneme bitti
+Nothing was changed. {0} would be removed: the result is now written on each line.	Hiçbir şey değiştirilmedi. {0} kaldırılırdı: sonuç artık her satırda yazıyor.
+Would fail, because a program is using them:	Bir program kullandığı için başarısız olurdu:
+Some items stayed in place	Bazı öğeler yerinde kaldı
+{0} handled. These could not be:	{0} işlendi. Bunlar işlenemedi:
+{0} freed.	{0} açıldı.
+{0} in quarantine: empty it to free the space.	{0} karantinada: yer açmak için boşaltın.
+program|programs	program|program
+program moved.|programs moved.	program taşındı.|program taşındı.
+item|items	öğe|öğe
+item handled. |items handled. 	öğe işlendi. |öğe işlendi. 
+Blocked	Engelli
+Broken	Bozuk
+Component?	Bileşen mi?
+Orphan	Sahipsiz
+Update	Güncelleme
+System	Sistem
+{0} free of {1}	{1} içinden {0} boş
+No installed program was found.	Yüklü program bulunamadı.
+Reading the list of installed programs...	Yüklü programların listesi okunuyor...
+looking for Store apps...	Store uygulamaları aranıyor...
+measuring {0} sizes...	{0} boyut ölçülüyor...
+Search (Ctrl+F)	Ara (Ctrl+F)
+More	Diğer
+Name	Ad
+Size	Boyut
+Installed	Yüklenme
+Last used	Son kullanım
+Drive	Sürücü
+All	Tümü
+Desktop	Masaüstü
+Orphans	Sahipsizler
+Show updates	Güncellemeleri göster
+Show system components	Sistem bileşenlerini göster
+Find leftovers of a program by its name...	Bir programın kalıntılarını adıyla bul...
+Export the list (CSV)...	Listeyi dışa aktar (CSV)...
+Refresh (F5)	Yenile (F5)
+The app runs with another account than yours ({0}). Store apps, startup entries and personal settings shown here are those of the administrator account.	Uygulama sizinkinden farklı bir hesapla çalışıyor ({0}). Burada gösterilen Store uygulamaları, başlangıç öğeleri ve kişisel ayarlar yönetici hesabınındır.
+{0} is back on this computer. It is still blocked: it cannot open.	{0} bu bilgisayara geri döndü. Hâlâ engelli: açılamaz.
+Uninstall again	Yeniden kaldır
+{0} are waiting in quarantine. That space is not free yet: empty the quarantine when you are sure you no longer need these files.	{0} karantinada bekliyor. Bu yer henüz boş değil: dosyalara artık ihtiyacınız olmadığından eminseniz karantinayı boşaltın.
+The oldest has been there for {0} days.	En eskisi {0} gündür orada.
+See	Gör
+Reading...	Okunuyor...
+No orphan folder: every program folder has its uninstaller.	Sahipsiz klasör yok: her program klasörünün kaldırıcısı var.
+No broken entry.	Bozuk kayıt yok.
+No program matches these filters.	Bu filtrelere uyan program yok.
+Show them	Onları göster
+Untick them	İşaretlerini kaldır
+Choose a program to see its details.\n\nTick several to uninstall them one after the other.	Ayrıntılarını görmek için bir program seçin.\n\nArka arkaya kaldırmak için birkaçını işaretleyin.
+Uninstall all {0}	{0} programı kaldır
+Move them...	Onları taşı...
+Clear selection	Seçimi temizle
+Blocked: once uninstalled, Windows will not install it again by itself.	Engelli: kaldırıldıktan sonra Windows onu kendiliğinden yeniden yüklemez.
+Blocked: this program can no longer open. You can unblock it by right-clicking it, or in Settings.	Engelli: bu program artık açılamaz. Engeli sağ tıklayarak veya Ayarlar'dan kaldırabilirsiniz.
+Its uninstaller is gone: Windows only kept this entry. You can remove it, with whatever is left of the program.	Kaldırıcısı yok olmuş: Windows yalnızca bu kaydı tutmuş. Programdan kalanlarla birlikte kaldırabilirsiniz.
+A Windows service runs from this folder ({0}). It is probably still useful, often the anti-cheat of a game: do not remove it.	Bu klasörden bir Windows hizmeti çalışıyor ({0}). Büyük olasılıkla hâlâ gerekli, çoğu zaman bir oyunun hile koruması: kaldırmayın.
+This folder sits with the installed programs of {0}: it may be one of their parts.	Bu klasör {0} yayımcısının yüklü programlarının yanında: onların bir parçası olabilir.
+This folder has no uninstaller. It may be a leftover, or a game managed by its own launcher.	Bu klasörün kaldırıcısı yok. Bir kalıntı veya kendi başlatıcısının yönettiği bir oyun olabilir.
+measuring...	ölçülüyor...
+no file left	dosya kalmamış
+unknown	bilinmiyor
+Version	Sürüm
+ (found by its name)	 (adından bulundu)
+Other programs in its folder (not counted)	Klasöründeki diğer programlar (sayılmadı)
+Moved to	Taşındığı yer
+Source	Kaynak
+Installed for	Kimin için yüklü
+Remove the folder	Klasörü kaldır
+Remove this entry	Bu kaydı kaldır
+Open folder	Klasörü aç
+Stuck? Force the removal	Takıldı mı? Zorla kaldır
+Open its folder	Klasörünü aç
+Move back to its original place	Asıl yerine geri taşı
+Move to another folder or drive...	Başka klasöre veya sürücüye taşı...
+Analyze its folder	Klasörünü çözümle
+Copy name	Adı kopyala
+Remove the folder...	Klasörü kaldır...
+Uninstall...	Kaldır...
+Unblock	Engeli kaldır
+Keep it from coming back...	Geri gelmesini engelle...
+Move {0} programs to another drive...	{0} programı başka sürücüye taşı...
+Uninstall {0} programs...	{0} programı kaldır...
+Publisher	Yayımcı
+Size (bytes)	Boyut (bayt)
+programs	programlar
+List exported: 	Liste dışa aktarıldı: 
+Point at a window	Pencere göster
+Find a program by its window: hold this button, drag it onto the window, release	Bir programı penceresinden bulun: bu düğmeyi basılı tutup pencerenin üzerine sürükleyin ve bırakın
+No installed program found for {0}	{0} için yüklü program bulunamadı
+ticked program is hidden by the search or a filter: |ticked programs are hidden by the search or a filter: 	işaretli program arama veya filtre yüzünden gizli: |işaretli program arama veya filtre yüzünden gizli: 
+program selected|programs selected	program seçili|program seçili
+More actions	Diğer eylemler
+What takes room, and where to start when a drive is full. Nothing is removed without asking you.	Neyin yer kapladığı ve sürücü dolduğunda nereden başlanacağı. Size sormadan hiçbir şey kaldırılmaz.
+Folders	Klasörler
+Biggest files	En büyük dosyalar
+Make room	Yer aç
+Analyze another folder...	Başka klasörü çözümle...
+Folder to analyze	Çözümlenecek klasör
+Open in Explorer	Gezgin'de aç
+Analyze again	Yeniden çözümle
+Look inside	İçine bak
+Move to quarantine...	Karantinaya taşı...
+Analyzing {0}\nA whole drive can take a minute.	{0} çözümleniyor\nTüm bir sürücü bir dakika sürebilir.
+This folder is empty, or Windows does not allow reading it.	Bu klasör boş veya Windows okunmasına izin vermiyor.
+Click a drive to see what fills it.	Neyin doldurduğunu görmek için bir sürücüye tıklayın.
+Reserved by Windows or not readable (restore points, protected folders...)	Windows'a ayrılmış veya okunamıyor (geri yükleme noktaları, korumalı klasörler...)
+Program not found	Program bulunamadı
+on	açık
+off	kapalı
+Startup folder	Başlangıç klasörü
+Every account	Tüm hesaplar
+This account	Bu hesap
+Stop starting this service with Windows? Its program can still start it when needed. Leave it on if it belongs to an antivirus, a driver or a device you use.	Bu hizmet artık Windows ile başlamasın mı? Programı gerektiğinde onu yine başlatabilir. Bir antivirüse, sürücüye veya kullandığınız bir aygıta aitse açık bırakın.
+Turn off	Devre dışı bırak
+Programs that start with Windows.	Windows ile başlayan programlar.
+{0} of {1} services start with Windows and run in the background. Those of Windows itself are not shown.	{1} hizmetten {0} tanesi Windows ile başlar ve arka planda çalışır. Windows'un kendi hizmetleri gösterilmez.
+{0} of {1} start with Windows. Turning one off deletes nothing: you can turn it back on at any time.	{1} öğeden {0} tanesi Windows ile başlar. Kapatmak hiçbir şeyi silmez: istediğiniz zaman yeniden açabilirsiniz.
+Services	Hizmetler
+Starts	Başlar
+Show the file	Dosyayı göster
+Copy command	Komutu kopyala
+Remove this entry...	Bu kaydı kaldır...
+Nothing starts with Windows.	Windows ile hiçbir şey başlamıyor.
+Remove this startup entry? The program itself stays installed, and you can bring the entry back from the Quarantine page.	Bu başlangıç kaydı kaldırılsın mı? Program yüklü kalır ve kaydı Karantina sayfasından geri getirebilirsiniz.
+ (startup)	 (başlangıç)
+What you cleaned waits here and can be put back. Its space is only freed when you empty it.	Temizledikleriniz burada bekler ve geri konabilir. Yeri ancak boşalttığınızda açılır.
+Space used by the quarantine	Karantinanın kapladığı yer
+Journal	Günlük
+Empty all	Tümünü boşalt
+The quarantine is empty.\n\nAfter each uninstall, the app looks for leftovers. Those you clean come here first, in case one was still useful.	Karantina boş.\n\nHer kaldırmadan sonra uygulama kalıntıları arar. Temizledikleriniz, hâlâ gerekli olabilir diye önce buraya gelir.
+for {0} days	{0} gündür
+on drive {0}, which is not connected	bağlı olmayan {0} sürücüsünde
+some files are gone	bazı dosyalar yok olmuş
+Registry backup	Kayıt defteri yedeği
+Put back	Geri koy
+Empty	Boşalt
+The journal is empty.	Günlük boş.
+Putting {0} back...	{0} geri konuyor...
+{0} is back in place.	{0} yerine döndü.
+Not everything was put back	Her şey geri konamadı
+These items stay in quarantine:	Bu öğeler karantinada kalıyor:
+Empty the quarantine?	Karantina boşaltılsın mı?
+{0} will be deleted for good, along with the registry backups. This cannot be undone.	{0}, kayıt defteri yedekleriyle birlikte kalıcı olarak silinecek. Geri alınamaz.
+Emptying the quarantine... 	Karantina boşaltılıyor... 
+Some files could not be deleted	Bazı dosyalar silinemedi
+They stay in quarantine:	Karantinada kalıyorlar:
+Notes what an installer adds, so that it can all be found again on the day you uninstall.	Kaldıracağınız gün hepsi bulunabilsin diye yükleyicinin eklediklerini not eder.
+Watching since {0}	{0} saatinden beri izleniyor
+Before you install a program	Bir program yüklemeden önce
+Install your program now, start it once if you can, then come back and click Finish. You may close this app or restart the computer meanwhile.	Programınızı şimdi yükleyin, mümkünse bir kez açın, sonra dönüp Bitir'e tıklayın. Bu arada uygulamayı kapatabilir veya bilgisayarı yeniden başlatabilirsiniz.
+Click Start watching, install the program, then click Finish. The app compares folders, registry, services, tasks and shortcuts before and after.	Başla'ya tıklayın, programı yükleyin, sonra Bitir'e tıklayın. Uygulama klasörleri, kayıt defterini, hizmetleri, görevleri ve kısayolları önce ve sonra karşılaştırır.
+Finish	Bitir
+Start watching	Başla
+No monitored program yet.\n\nPrograms already installed do not need this: their leftovers are searched anyway. Monitoring only makes the search more precise.	Henüz izlenen program yok.\n\nZaten yüklü programlar için gerekmez: kalıntıları yine de aranır. İzleme yalnızca aramayı daha kesin yapar.
+Monitored programs	İzlenen programlar
+Details	Ayrıntılar
+Forget	Unut
+Forget {0}?	{0} unutulsun mu?
+The program stays installed, but the list of what it added is lost: its leftovers will be found less precisely. This cannot be undone.	Program yüklü kalır ama eklediklerinin listesi kaybolur: kalıntıları daha az kesin bulunur. Geri alınamaz.
+Taking note of the current state...	Şimdiki durum not ediliyor...
+Comparing...	Karşılaştırılıyor...
+Nothing new was found since the start.	Başlangıçtan beri yeni bir şey bulunamadı.
+Stop watching	İzlemeyi durdur
+Keep watching	İzlemeye devam et
+Name of the installed program:	Yüklenen programın adı:
+Save	Kaydet
+Every change applies and is saved at once.	Her değişiklik hemen uygulanır ve kaydedilir.
+Theme	Tema
+Language	Dil
+System follows the language of Windows (English if it is not available).	Sistem, Windows'un dilini izler (yoksa İngilizce).
+Interface size	Arayüz boyutu
+Appearance	Görünüm
+Look for leftovers after each uninstall	Her kaldırmadan sonra kalıntıları ara
+Folders, shortcuts, registry, services and tasks. You always choose what is removed.	Klasörler, kısayollar, kayıt defteri, hizmetler ve görevler. Neyin kaldırılacağını hep siz seçersiniz.
+Create a restore point before uninstalling	Kaldırmadan önce geri yükleme noktası oluştur
+Needs System Protection to be on in Windows, which allows one point per 24 hours.	Windows'ta Sistem Koruması açık olmalıdır; 24 saatte bir nokta oluşturulabilir.
+Uninstall without questions when possible	Mümkünse soru sormadan kaldır
+Handy for several programs at once. They will not ask whether to keep your settings.	Birkaç program için birden kullanışlıdır. Ayarlarınızı saklamak isteyip istemediğiniz sorulmaz.
+Uninstalling	Kaldırma
+Blocked programs	Engellenen programlar
+Always start as administrator	Her zaman yönetici olarak başlat
+Off: the app opens without asking anything, and Windows asks for your permission the first time an action needs it.	Kapalı: uygulama hiçbir şey sormadan açılır ve Windows, bir eylem ilk kez gerektirdiğinde izninizi ister.
+Restart as administrator now	Şimdi yönetici olarak yeniden başlat
+Also shows the size of folders that Windows hides from ordinary programs.	Windows'un sıradan programlardan gizlediği klasörlerin boyutunu da gösterir.
+Restart	Yeniden başlat
+Administrator rights	Yönetici hakları
+Check for new versions automatically	Yeni sürümleri otomatik olarak ara
+An anonymous request to GitHub, twice a day at most. Nothing is installed without your click.	GitHub'a günde en çok iki kez anonim bir istek. Tıklamadan hiçbir şey yüklenmez.
+Versions	Sürümler
+See what is new, update, or go back to an earlier version.	Yenilikleri görün, güncelleyin veya önceki bir sürüme dönün.
+Open	Aç
+Journal and backups	Günlük ve yedekler
+Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	Ücretsiz ve açık kaynak (MIT). Reklam yok, telemetri yok. İnternet yalnızca yeni sürüm aramak için kullanılır.
+About	Hakkında
+Block Microsoft Edge	Microsoft Edge'i engelle
+Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge artık açılamaz ve bir Windows güncellemesiyle geri gelemez. Diğer uygulamaların ihtiyaç duyduğu WebView2'ye dokunulmaz.
+Windows will not install it again by itself.	Windows onu kendiliğinden yeniden yüklemez.
+Stop Windows from adding suggested apps	Windows'un önerilen uygulamaları eklemesini engelle
+Games and apps that Windows installs without asking, for this account.	Windows'un bu hesap için sormadan yüklediği oyunlar ve uygulamalar.
+Block another program	Başka bir programı engelle
+Right-click it in the list of programs, then Block.	Program listesinde sağ tıklayın, sonra Engelle'yi seçin.
+See the list	Listeyi gör
+Light	Açık
+Dark	Koyu
+unreadable line|unreadable lines	okunamayan satır|okunamayan satır
+item added|items added	öğe eklendi|öğe eklendi
+new item found.|new items found.	yeni öğe bulundu.|yeni öğe bulundu.
+{0} to find on {1}	{1} üzerinde {0} eksik
+There is already enough room on {0}	{0} üzerinde zaten yeterli yer var
+{0} free now. How much do you need?	Şu anda {0} boş. Ne kadara ihtiyacınız var?
+The first list below is enough.	Aşağıdaki ilk liste yeterli.
+Start here: what Windows recreates, and what you already set aside	Buradan başlayın: Windows'un yeniden oluşturdukları ve zaten ayırdıklarınız
+nothing to clean	temizlenecek bir şey yok
+{0} from the last {1} days stay.	Son {1} günün {0} kadarı kalır.
+Clean...	Temizle...
+What you already cleaned. Emptying it is final.	Zaten temizledikleriniz. Boşaltmanın geri dönüşü yok.
+Then the big programs, starting with those you use the least	Sonra büyük programlar, en az kullandıklarınızdan başlayarak
+Last use unknown	Son kullanım bilinmiyor
+Last used on 	Son kullanım: 
+With the first list and the programs down to here, you would get the missing {0}.	İlk liste ve buraya kadarki programlarla eksik olan {0} açılır.
+Tick these programs	Bu programları işaretle
+ You can also move a program to {0} ({1} free) and keep using it.	 Bir programı {0} sürücüsüne ({1} boş) taşıyıp kullanmaya devam da edebilirsiniz.
+Windows only knows the last use of programs opened from the desktop, the Start menu or Steam.	Windows son kullanımı yalnızca masaüstünden, Başlat menüsünden veya Steam'den açılan programlar için bilir.
+Clean: {0}?	Temizlensin mi: {0}?
+{0} untouched for {1} days will be deleted for good, without going through quarantine. Files in use stay.	{1} gündür değişmeyen {0} karantinaya uğramadan kalıcı olarak silinecek. Kullanımdaki dosyalar kalır.
+Stop	Durdur
+item in use was left.|items in use were left.	kullanımdaki öğe bırakıldı.|kullanımdaki öğe bırakıldı.
+{0} was not found	{0} bulunamadı
+Windows only makes one restore point per 24 hours, and there is already a recent one.	Windows 24 saatte yalnızca bir geri yükleme noktası oluşturur ve yakın tarihli bir tane zaten var.
+this app no longer declares it	bu uygulama artık bunu bildirmiyor
+set by your organization	kuruluşunuz tarafından ayarlandı
+Clear	Temizle
+... and 	... ve 
+ more	 tane daha
+the address is not on GitHub	adres GitHub'a ait değil
+no connection to GitHub	GitHub bağlantısı yok
+nothing is published yet	henüz bir şey yayımlanmadı
+GitHub asks to wait a little: try again in an hour	GitHub biraz beklemenizi istiyor: bir saat sonra yeniden deneyin
+GitHub answered with error {0}	GitHub {0} hatasıyla yanıt verdi
+too many redirections	çok fazla yönlendirme
+the answer is too big	yanıt çok büyük
+the answer cannot be read	yanıt okunamıyor
+this version has no file to download	bu sürümün indirilecek dosyası yok
+this version has no checksum: it cannot be verified	bu sürümün sağlama toplamı yok: doğrulanamaz
+the file is not the one that was published	dosya yayımlanan dosya değil
+the file is not a program	dosya bir program değil
+the file announces another version	dosya başka bir sürüm bildiriyor
+the file does not have the published size	dosya yayımlanan boyutta değil
+Version {0} of Exile is available: click its number at the bottom left.	Exile {0} sürümü hazır: sol alttaki numarasına tıklayın.
+Check now	Şimdi denetle
+Asking GitHub...	GitHub'a soruluyor...
+Version {0} is available.	{0} sürümü hazır.
+You have the latest version.	En son sürümü kullanıyorsunuz.
+Could not look for versions: 	Sürümler aranamadı: 
+Exile cannot be replaced in {0}. Move Exile.exe to a folder of yours, such as Documents, then try again.	Exile, {0} içinde değiştirilemiyor. Exile.exe dosyasını Belgeler gibi kendi klasörünüze taşıyıp yeniden deneyin.
+This version will be downloaded again and will replace the current one.	Bu sürüm yeniden indirilecek ve şimdikinin yerini alacak.
+Exile downloads it, checks it, then restarts. Your settings and the quarantine are kept.	Exile onu indirir, doğrular ve yeniden başlar. Ayarlarınız ve karantina korunur.
+Exile will go back to this older version, then restart. Your settings and the quarantine are kept.	Exile bu eski sürüme dönecek ve yeniden başlayacak. Ayarlarınız ve karantina korunur.
+Not installed	Yüklenmedi
+Your current version was not changed: 	Şimdiki sürümünüz değişmedi: 
+Reinstall	Yeniden yükle
+Update now	Güncelle
+Go back to it	Buna dön
+What is new	Yenilikler
+Current version	Şimdiki sürüm
+Latest	En yeni
+no file	dosya yok
+No notes for this version.	Bu sürüm için not yok.
+All versions	Tüm sürümler
+What is new in Exile {0}	Exile {0} yenilikleri

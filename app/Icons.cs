@@ -1,4 +1,4 @@
-// SZ Uninstaller - logos des programmes. Compatible C# 5.
+// Exile - logos des programmes. Compatible C# 5.
 //
 // POURQUOI cette chaîne de recherche : le registre ne contient un logo (DisplayIcon) que pour une
 // partie des programmes. Les paquets MSI (Epic, Elgato...), les installeurs Squirrel (Discord...) et
@@ -6,19 +6,21 @@
 // lui-même utilise pour retrouver une icône, et on ne tombe sur la pastille de lettre qu'en dernier recours.
 using System;
 using System.Collections.Generic;
-using System.Drawing;
-using System.Drawing.Drawing2D;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading;
-using System.Windows.Forms;
+using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Xml;
 using Microsoft.Win32;
 
-namespace SZ
+namespace Exile
 {
     // ---------------------------------------------------------------- où chercher un logo
     static class IconResolver
@@ -71,6 +73,9 @@ namespace SZ
         // ---- Raccourcis du menu Démarrer (presque toute application en a un)
         static Dictionary<string, string> startMenu;
         static readonly object startLock = new object();
+
+        // Après une installation ou une désinstallation, les raccourcis ont changé.
+        public static void Reset() { lock (startLock) startMenu = null; lock (appLock) appPaths = null; }
 
         static Dictionary<string, string> StartMenu()
         {
@@ -175,6 +180,7 @@ namespace SZ
         static IEnumerable<string> FindExes(Prog p, string extraLocation)
         {
             var dirs = new List<string>();
+            if (!string.IsNullOrEmpty(p.Folder)) dirs.Add(p.Folder);
             if (!string.IsNullOrEmpty(p.Location)) dirs.Add(p.Location);
             if (!string.IsNullOrEmpty(extraLocation)) dirs.Add(extraLocation);
             string up; int idx;
@@ -208,13 +214,24 @@ namespace SZ
                 catch { }
             }
             foreach (var kv in named.OrderByDescending(x => x.Key).Take(3)) yield return kv.Value;
+            // un .ico posé à la racine du programme est presque toujours son logo
+            foreach (string dir in dirs.Where(d => !string.IsNullOrEmpty(d) && !Programs.IsBroadDir(d)).Distinct())
+            {
+                string ico = null;
+                try { ico = Directory.Exists(dir) ? Directory.GetFiles(dir, "*.ico").OrderByDescending(f => new FileInfo(f).Length).FirstOrDefault() : null; } catch { }
+                if (ico != null) yield return ico;
+            }
             if (largest != null) yield return largest;   // dernier espoir : le plus gros exécutable du dossier du programme
         }
 
         // Toutes les sources possibles, de la plus fiable à la moins fiable (évaluées paresseusement).
         public static IEnumerable<KeyValuePair<string, int>> Candidates(Prog p)
         {
-            if (!string.IsNullOrEmpty(p.IconPath)) yield return KV(p.IconPath, p.IconIndex);   // 1. DisplayIcon
+            // Une icône prise dans "unins000.exe" est celle de l'outil d'installation, la même pour tous : gardée pour la fin.
+            string iconFile = "";
+            try { iconFile = Path.GetFileName(p.IconPath ?? ""); } catch { }
+            bool generic = Regex.IsMatch(iconFile, @"^(unins\w*|uninst\w*|setup)\.exe$", RegexOptions.IgnoreCase);
+            if (iconFile.Length > 0 && !generic) yield return KV(p.IconPath, p.IconIndex);   // 1. DisplayIcon
 
             string msiLocation = "";
             string code = ProductCode(p);
@@ -233,6 +250,7 @@ namespace SZ
 
             foreach (string f in FindExes(p, msiLocation)) yield return KV(f, 0);             // 5. exécutable du dossier
 
+            if (generic) yield return KV(p.IconPath, p.IconIndex);
             string uexe; int ui;                                                              // 6. exe du désinstalleur
             Programs.ParseIcon("", p.Uninstall, out uexe, out ui);
             if (!string.IsNullOrEmpty(uexe)) yield return KV(uexe, 0);
@@ -242,8 +260,8 @@ namespace SZ
     // ---------------------------------------------------------------- chargement + dessin
     static class ProgIcons
     {
-        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
-        static extern uint ExtractIconEx(string file, int index, IntPtr[] large, IntPtr[] small, uint count);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode, EntryPoint = "PrivateExtractIconsW")]
+        static extern uint PrivateExtractIcons(string file, int index, int cx, int cy, IntPtr[] icons, IntPtr ids, uint count, uint flags);
         [DllImport("user32.dll")]
         static extern bool DestroyIcon(IntPtr h);
 
@@ -257,49 +275,48 @@ namespace SZ
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         static extern IntPtr SHGetFileInfo(string path, uint attrs, ref SHFILEINFO fi, uint size, uint flags);
 
-        // Appelé (depuis un thread de fond) quand un logo vient d'être chargé : l'interface se redessine.
-        public static event Action Changed;
-
-        static Bitmap FromHandle(IntPtr h)
+        static ImageSource FromHandle(IntPtr h)
         {
-            try { using (Icon ic = Icon.FromHandle(h)) return ic.ToBitmap(); }
+            try
+            {
+                BitmapSource b = Imaging.CreateBitmapSourceFromHIcon(h, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+                b.Freeze();   // figée : utilisable depuis n'importe quel thread
+                return b;
+            }
             finally { DestroyIcon(h); }
         }
 
-        // Image d'un fichier : .ico, .exe/.dll (ressource d'icône) ou raccourci .lnk (icône résolue par l'Explorateur).
-        static Bitmap BitmapFromFile(string path, int index)
+        // Image d'un fichier : .ico, .exe/.dll (ressource d'icône) ou tout autre fichier (icône donnée par l'Explorateur).
+        public static ImageSource FromFile(string path, int index)
         {
             try
             {
                 if (string.IsNullOrEmpty(path) || !File.Exists(path)) return null;
                 string ext = Path.GetExtension(path).ToLowerInvariant();
-                if (ext == ".ico") using (var ic = new Icon(path, 32, 32)) return ic.ToBitmap();
-                if (ext == ".lnk")
+                if (ext == ".ico" || ext == ".exe" || ext == ".dll" || ext == ".icl" || ext == ".cpl")
                 {
-                    var fi = new SHFILEINFO();
-                    SHGetFileInfo(path, 0, ref fi, (uint)Marshal.SizeOf(typeof(SHFILEINFO)), 0x100);   // SHGFI_ICON (grande)
-                    return fi.hIcon == IntPtr.Zero ? null : FromHandle(fi.hIcon);
-                }
-                for (int attempt = 0; attempt < 2; attempt++)
-                {
-                    var large = new IntPtr[1]; var small = new IntPtr[1];
-                    uint n = ExtractIconEx(path, attempt == 0 ? index : 0, large, small, 1);
-                    if (n >= 1 && (large[0] != IntPtr.Zero || small[0] != IntPtr.Zero))
+                    foreach (int i in index == 0 ? new[] { 0 } : new[] { index, 0 })
                     {
-                        IntPtr keep = large[0] != IntPtr.Zero ? large[0] : small[0];
-                        IntPtr drop = large[0] != IntPtr.Zero ? small[0] : IntPtr.Zero;
-                        if (drop != IntPtr.Zero) DestroyIcon(drop);
-                        return FromHandle(keep);
+                        var h = new IntPtr[1];
+                        uint n = PrivateExtractIcons(path, i, 48, 48, h, IntPtr.Zero, 1, 0);   // 48 px : net même à 150 %
+                        if (n >= 1 && n != 0xFFFFFFFF && h[0] != IntPtr.Zero) return FromHandle(h[0]);
                     }
-                    if (index == 0) break;   // inutile de réessayer avec le même index
+                    return null;
                 }
+                return Shell(path);
             }
-            catch { }
-            return null;
+            catch { return null; }
+        }
+
+        public static ImageSource Shell(string path)
+        {
+            var fi = new SHFILEINFO();
+            SHGetFileInfo(path, 0, ref fi, (uint)Marshal.SizeOf(typeof(SHFILEINFO)), 0x100);   // SHGFI_ICON (grande)
+            return fi.hIcon == IntPtr.Zero ? null : FromHandle(fi.hIcon);
         }
 
         // ---- Applis du Store : le logo est référencé dans AppxManifest.xml (plusieurs variantes de taille).
-        static Bitmap LoadStoreLogo(Prog p)
+        static ImageSource LoadStoreLogo(Prog p)
         {
             try
             {
@@ -338,119 +355,98 @@ namespace SZ
                     if (s > bestScore) { bestScore = s; best = f; }
                 }
                 if (best == null) return null;
-                using (var img = Image.FromFile(best)) return new Bitmap(img);   // copie : libère le fichier
+                var img = new BitmapImage();
+                img.BeginInit();
+                img.CacheOption = BitmapCacheOption.OnLoad;   // tout charger maintenant : le fichier n'est pas verrouillé
+                img.DecodePixelWidth = 64;
+                img.UriSource = new Uri(best);
+                img.EndInit();
+                img.Freeze();
+                return img;
             }
             catch { return null; }
         }
 
-        static Bitmap Load(Prog p)
+        static ImageSource Load(Prog p)
         {
+            if (p.IsSystem) return Gear();
             if (p.IsStore)
             {
-                Bitmap b = LoadStoreLogo(p);
+                ImageSource b = LoadStoreLogo(p);
                 if (b != null) return b;
             }
             foreach (var c in IconResolver.Candidates(p))
             {
-                Bitmap b = BitmapFromFile(c.Key, c.Value);
+                ImageSource b = FromFile(c.Key, c.Value);
                 if (b != null) return b;
             }
-            return null;
+            // Pas de logo : Microsoft => logo Microsoft ; sinon une pastille colorée avec l'initiale.
+            return p.Publisher.IndexOf("Microsoft", StringComparison.OrdinalIgnoreCase) >= 0 ? MicrosoftLogo() : Letter(p.Name);
         }
 
         // Charge le logo en arrière-plan (jamais sur le thread d'interface : certaines recherches parcourent des dossiers).
-        static void Request(Prog p)
+        public static void Request(Prog p, Action done)
         {
             lock (p)
             {
-                if (p.IconTried || p.IconQueued) return;
+                if (p.Icon != null || p.IconQueued) return;
                 p.IconQueued = true;
             }
             ThreadPool.QueueUserWorkItem(delegate
             {
-                Bitmap b = null;
+                ImageSource b = null;
                 try { b = Load(p); } catch { }
-                lock (p) { p.IconImage = b; p.IconTried = true; p.IconQueued = false; }
-                Action h = Changed;
-                if (h != null) h();
+                if (b == null) b = Letter(p.Name);
+                lock (p) { p.Icon = b; p.IconQueued = false; }
+                done();
             });
         }
 
-        // ---- Icônes dessinées : roue crantée (composants système), logo Microsoft, pastille de repli.
-        static void DrawGear(Graphics g, Rectangle r)
+        // ---- Icônes dessinées (vectorielles, donc nettes à toutes les tailles)
+        static ImageSource Image(Drawing d) { var i = new DrawingImage(d); i.Freeze(); return i; }
+        static Brush Rgb(byte r, byte g, byte b) { return new SolidColorBrush(Color.FromRgb(r, g, b)); }
+
+        static ImageSource gear, ms;
+        static ImageSource Gear()
         {
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            float cx = r.X + r.Width / 2f, cy = r.Y + r.Height / 2f;
-            float ro = r.Width / 2f, ri = ro * 0.74f, hole = ro * 0.32f;
-            var pts = new List<PointF>();
-            double[] da = { -0.24, -0.14, 0.14, 0.24 };
-            float[] rr = { ri, ro, ro, ri };
+            if (gear != null) return gear;
+            var fig = new PathFigure { IsClosed = true };
+            double[] da = { -0.24, -0.14, 0.14, 0.24 }, rr = { 0.74, 1, 1, 0.74 };
             for (int i = 0; i < 8; i++)
-            {
-                double a = i * Math.PI * 2 / 8;
                 for (int k = 0; k < 4; k++)
-                    pts.Add(new PointF(cx + (float)(rr[k] * Math.Cos(a + da[k])), cy + (float)(rr[k] * Math.Sin(a + da[k]))));
-            }
-            using (var path = new GraphicsPath(FillMode.Alternate))
-            using (var br = new SolidBrush(Color.FromArgb(170, 178, 196)))
-            {
-                path.AddPolygon(pts.ToArray());
-                path.AddEllipse(cx - hole, cy - hole, hole * 2, hole * 2);   // trou central
-                g.FillPath(br, path);
-            }
+                {
+                    double t = i * Math.PI / 4 + da[k];
+                    var pt = new Point(12 + 11 * rr[k] * Math.Cos(t), 12 + 11 * rr[k] * Math.Sin(t));
+                    if (i == 0 && k == 0) fig.StartPoint = pt; else fig.Segments.Add(new LineSegment(pt, true));
+                }
+            var g = new GeometryGroup { FillRule = FillRule.EvenOdd };
+            g.Children.Add(new PathGeometry(new[] { fig }));
+            g.Children.Add(new EllipseGeometry(new Point(12, 12), 3.6, 3.6));   // trou central
+            return gear = Image(new GeometryDrawing(Rgb(142, 150, 170), null, g));
         }
 
-        static void DrawMicrosoft(Graphics g, Rectangle r)
+        static ImageSource MicrosoftLogo()
         {
-            g.SmoothingMode = SmoothingMode.None;
-            int gap = Math.Max(1, r.Width / 10);
-            int s = (r.Width - gap) / 2;
-            Color[] cols = { Color.FromArgb(242, 80, 34), Color.FromArgb(127, 186, 0), Color.FromArgb(0, 164, 239), Color.FromArgb(255, 185, 0) };
-            for (int i = 0; i < 4; i++)
-                using (var br = new SolidBrush(cols[i]))
-                    g.FillRectangle(br, r.X + (i % 2) * (s + gap), r.Y + (i / 2) * (s + gap), s, s);
+            if (ms != null) return ms;
+            var d = new DrawingGroup();
+            Brush[] cols = { Rgb(242, 80, 34), Rgb(127, 186, 0), Rgb(0, 164, 239), Rgb(255, 185, 0) };
+            for (int i = 0; i < 4; i++) d.Children.Add(new GeometryDrawing(cols[i], null, new RectangleGeometry(new Rect(1 + (i % 2) * 11.5, 1 + (i / 2) * 11.5, 10.5, 10.5))));
+            return ms = Image(d);
         }
 
-        static readonly Font LetterFont = new Font("Segoe UI Semibold", 8.5f);
-
-        static Color ColorFromHue(int hue)
-        {
-            double h = hue / 60.0, s = 0.45, v = 0.62;
-            int i = (int)Math.Floor(h) % 6; double f = h - Math.Floor(h);
-            double pp = v * (1 - s), q = v * (1 - s * f), t = v * (1 - s * (1 - f));
-            double r, gg, b;
-            switch (i) { case 0: r = v; gg = t; b = pp; break; case 1: r = q; gg = v; b = pp; break; case 2: r = pp; gg = v; b = t; break;
-                         case 3: r = pp; gg = q; b = v; break; case 4: r = t; gg = pp; b = v; break; default: r = v; gg = pp; b = q; break; }
-            return Color.FromArgb((int)(r * 255), (int)(gg * 255), (int)(b * 255));
-        }
-
-        static void DrawTile(Graphics g, Prog p, Rectangle r)
+        public static ImageSource Letter(string name)
         {
             int h = 0;
-            foreach (char c in p.Name) h = unchecked(h * 31 + c);
-            g.SmoothingMode = SmoothingMode.AntiAlias;
-            Ui.FillRound(g, r, Ui.S(5), ColorFromHue(Math.Abs(h) % 360));
-            string letter = p.Name.Length > 0 ? char.ToUpperInvariant(p.Name[0]).ToString() : "?";
-            TextRenderer.DrawText(g, letter, LetterFont, r, Color.White,
-                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPadding | TextFormatFlags.NoPrefix);
-        }
-
-        public static void Draw(Graphics g, Prog p, Rectangle r)
-        {
-            if (p.IsSystem) { DrawGear(g, r); return; }
-            Request(p);   // sans effet si déjà chargé / en cours
-            Bitmap img;
-            bool tried;
-            lock (p) { img = p.IconImage; tried = p.IconTried; }
-            if (img != null)
-            {
-                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                g.DrawImage(img, r);
-                return;
-            }
-            // Pas (encore) de logo : Microsoft => logo Microsoft ; sinon pastille. Pendant le chargement, pastille neutre.
-            if (tried && p.Publisher.IndexOf("Microsoft", StringComparison.OrdinalIgnoreCase) >= 0) { DrawMicrosoft(g, r); return; }
-            DrawTile(g, p, r);
+            foreach (char c in name) h = unchecked(h * 31 + c);
+            byte[][] tones = { new byte[]{57,95,206}, new byte[]{196,92,120}, new byte[]{46,138,110}, new byte[]{176,112,40}, new byte[]{124,92,190}, new byte[]{40,132,160}, new byte[]{190,84,70}, new byte[]{96,110,140} };
+            byte[] t = tones[(h & 0x7fffffff) % tones.Length];
+            char first = name.FirstOrDefault(char.IsLetterOrDigit);
+            var text = new FormattedText(first == 0 ? "?" : char.ToUpperInvariant(first).ToString(), CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                new Typeface(new FontFamily("Segoe UI"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal), 14, Brushes.White, 1.0);
+            var d = new DrawingGroup();
+            d.Children.Add(new GeometryDrawing(Rgb(t[0], t[1], t[2]), null, new RectangleGeometry(new Rect(0, 0, 24, 24), 6, 6)));
+            d.Children.Add(new GeometryDrawing(Brushes.White, null, text.BuildGeometry(new Point(12 - text.Width / 2, 12 - text.Height / 2))));
+            return Image(d);
         }
     }
 }

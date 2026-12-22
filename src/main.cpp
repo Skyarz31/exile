@@ -1,4 +1,4 @@
-// Point d'entrée de SZ Uninstaller - étape 1 : lister les programmes installés.
+// Point d'entrée de Exile - étape 1 : lister les programmes installés.
 #include <windows.h>
 
 #include <exception>
@@ -24,7 +24,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
 
         sz::GraphicsWindow window;
         if (!window.create(instance, sz::str::fromUtf8(sz::i18n::tr(sz::i18n::Key::AppTitle)).c_str(), 1100, 700)) {
-            MessageBoxW(nullptr, L"Unable to create the window / Direct3D 11 device.", L"SZ Uninstaller",
+            MessageBoxW(nullptr, L"Unable to create the window / Direct3D 11 device.", L"Exile",
                         MB_ICONERROR | MB_OK);
             return 1;
         }
@@ -39,7 +39,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int) {
         return 0;
     } catch (const std::exception& e) {
         const std::wstring message = sz::str::fromUtf8(e.what());
-        MessageBoxW(nullptr, message.c_str(), L"SZ Uninstaller - fatal error", MB_ICONERROR | MB_OK);
+        MessageBoxW(nullptr, message.c_str(), L"Exile - fatal error", MB_ICONERROR | MB_OK);
         return 2;
     }
 }

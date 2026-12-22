@@ -9,8 +9,8 @@
 // Pour AJOUTER UNE LANGUE : ajoute une colonne ici + une entrée dans Lang et kLanguages (cpp).
 // Les textes sont en UTF-8 (le projet est compilé avec /utf-8).
 // ---------------------------------------------------------------------------------------------
-#define SZ_STRING_TABLE(X)                                                                            \
-    X(AppTitle, "SZ Uninstaller", "SZ Uninstaller")                                                   \
+#define EX_STRING_TABLE(X)                                                                            \
+    X(AppTitle, "Exile", "Exile")                                                   \
     X(Refresh, "Refresh", "Actualiser")                                                               \
     X(SearchHint, "Search by name or publisher...", "Rechercher par nom ou éditeur...")               \
     X(ShowUpdates, "Show updates", "Afficher les mises à jour")                                       \
@@ -45,9 +45,9 @@
 namespace sz::i18n {
 
 enum class Key {
-#define SZ_X(key, en, fr) key,
-    SZ_STRING_TABLE(SZ_X)
-#undef SZ_X
+#define EX_X(key, en, fr) key,
+    EX_STRING_TABLE(EX_X)
+#undef EX_X
     Count_
 };
 

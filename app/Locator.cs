@@ -1,4 +1,4 @@
-﻿// SZ Uninstaller - trouver OÙ un programme est réellement installé (dossier + disque), quel que soit l'installeur ou le lanceur.
+﻿// Exile - trouver OÙ un programme est réellement installé (dossier + disque), quel que soit l'installeur ou le lanceur.
 // Compatible C# 5.
 //
 // Problème : le registre dit rarement où est le programme. On le devine alors à partir du désinstalleur ou de l'icône, et c'est
@@ -18,7 +18,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace SZ
+namespace Exile
 {
     static class Locator
     {
@@ -106,8 +106,8 @@ namespace SZ
                     uint n = GetFinalPathNameByHandle(h, sb, 1024, 0);
                     if (n == 0 || n > 1024) return path;
                     string s = sb.ToString();
-                    if (s.StartsWith(@"\\?\UNC\")) return path;
-                    return s.StartsWith(@"\\?\") ? s.Substring(4) : s;
+                    if (s.StartsWith(@"\\?\")) s = s.Substring(4);
+                    return s.Length > 2 && s[1] == ':' ? s : path;   // partage réseau, volume sans lettre : on garde le chemin de départ
                 }
                 finally { CloseHandle(h); }
             }
@@ -137,6 +137,7 @@ namespace SZ
             foreach (Prog p in list)
             {
                 if (p.IsStore) { p.Folder = Directory.Exists(p.Location ?? "") ? p.Location : ""; continue; }
+                try {   // une entrée illisible ne doit pas empêcher d'afficher les autres
                 string folder = "";
                 string loc = CleanDir(p.Location);
                 if (Usable(loc, true)) folder = loc;
@@ -151,10 +152,17 @@ namespace SZ
                     {
                         if (shared(e)) continue;                       // exécutable partagé : ce n'est pas "chez" ce programme
                         string d = CleanDir(Programs.DirOf(e));
+                        // le désinstalleur est souvent rangé dans un sous-dossier ("...\Foo\uninstall") : le programme est au-dessus
+                        if (Regex.IsMatch(Sys.NameOf(d), @"^_?(un)?install(er|ation)?$|^unins\d*$|^setup$", RegexOptions.IgnoreCase))
+                        {
+                            string up = CleanDir(Programs.DirOf(d));
+                            if (Usable(up, false)) d = up;
+                        }
                         if (Usable(d, false)) { folder = d; break; }
                     }
                 p.Folder = folder;
                 if (folder.Length == 0) unresolved.Add(p);
+                } catch (Exception ex) { Cleaner.Log("ERROR", "locate " + p.Name + ": " + ex.Message); }
             }
 
             // 3) pas d'indice fiable : on cherche un dossier au nom du programme là où l'on installe d'habitude
@@ -233,7 +241,7 @@ namespace SZ
                         Math.Min(c.Norm.Length, k2.Length) * 10 >= Math.Max(c.Norm.Length, k2.Length) * 6).ToList();
                     if (near.Count == 1) hit = near[0];
                 }
-                if (hit != null) { p.Folder = hit.Path; taken.Add(hit.Path); }
+                if (hit != null) { p.Folder = hit.Path; p.FolderGuessed = true; taken.Add(hit.Path); }
             }
         }
     }

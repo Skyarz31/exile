@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(SZUninstaller VERSION 0.1.0 LANGUAGES CXX)
+project(Exile VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -12,7 +12,7 @@ set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 # Dear ImGui (avec les backends Win32 + DirectX 11) installé par vcpkg (voir vcpkg.json)
 find_package(imgui CONFIG REQUIRED)
 
-add_executable(SZUninstaller WIN32
+add_executable(Exile WIN32
     src/main.cpp
     src/core/StringUtil.cpp
     src/core/RegistryKey.cpp
@@ -27,23 +27,23 @@ add_executable(SZUninstaller WIN32
     resources/app.manifest
 )
 
-target_include_directories(SZUninstaller PRIVATE src)
+target_include_directories(Exile PRIVATE src)
 
-target_compile_definitions(SZUninstaller PRIVATE
+target_compile_definitions(Exile PRIVATE
     UNICODE _UNICODE          # API Win32 en version "W" (UTF-16) partout
     WIN32_LEAN_AND_MEAN       # n'inclut pas les en-têtes Windows rarement utiles
     NOMINMAX                  # évite les macros min/max qui cassent std::min/std::max
 )
 
 if(MSVC)
-    target_compile_options(SZUninstaller PRIVATE
+    target_compile_options(Exile PRIVATE
         /W4 /permissive- /utf-8 /EHsc /Zc:__cplusplus)
     # Le manifeste fourni contient déjà requestedExecutionLevel. Sans ceci, l'éditeur de liens
     # en ajoute un second (asInvoker) et la fusion échoue (erreur c1010001).
-    target_link_options(SZUninstaller PRIVATE /MANIFESTUAC:NO)
+    target_link_options(Exile PRIVATE /MANIFESTUAC:NO)
 endif()
 
-target_link_libraries(SZUninstaller PRIVATE
+target_link_libraries(Exile PRIVATE
     imgui::imgui
     d3d11 dxgi
     WindowsApp   # C++/WinRT : applications du Store (MSIX)

@@ -1,5 +1,5 @@
 <#
-  SZ Uninstaller - analyse de l'espace disque (LECTURE SEULE, aucune installation requise).
+  Exile - analyse de l'espace disque (LECTURE SEULE, aucune installation requise).
   Affiche les plus gros éléments directement sous -Path. Relance-le sur un sous-dossier pour descendre.
 
   Exemples :

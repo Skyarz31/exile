@@ -1,0 +1,494 @@
+Nothing was done: Windows needs your permission for this.	Es wurde nichts gemacht: Windows braucht dafür deine Erlaubnis.
+Windows gave its permission: you can go on.	Windows hat zugestimmt: Du kannst weitermachen.
+another tool already controls how this program starts	ein anderes Werkzeug steuert bereits den Start dieses Programms
+Edge will no longer open, even if Windows installs it again. Links that Windows forces into Edge, and web apps installed with Edge, will do nothing. WebView2, which many other apps need, is left alone.	Edge lässt sich nicht mehr öffnen, auch wenn Windows es neu installiert. Links, die Windows in Edge erzwingt, und mit Edge installierte Web-Apps tun dann nichts. WebView2, das viele andere Apps brauchen, bleibt unberührt.
+Windows will no longer put this app back by itself during a big update. You can still get it from the Microsoft Store.	Windows bringt diese App bei einem großen Update nicht mehr von selbst zurück. Du kannst sie weiterhin aus dem Microsoft Store holen.
+This program will no longer open, even if it is installed again.	Dieses Programm lässt sich nicht mehr öffnen, auch wenn es neu installiert wird.
+This program will no longer open, even if it is installed again in the same folder.	Dieses Programm lässt sich nicht mehr öffnen, auch wenn es im selben Ordner neu installiert wird.
+Edge is the only browser on this computer. Install another one first, otherwise you could no longer open any web page.	Edge ist der einzige Browser auf diesem Computer. Installiere zuerst einen anderen, sonst könntest du keine Webseite mehr öffnen.
+Edge is your default browser: choose another one in the Windows settings, otherwise links will no longer open.	Edge ist dein Standardbrowser: Wähle in den Windows-Einstellungen einen anderen, sonst öffnen sich Links nicht mehr.
+Block {0}?	{0} sperren?
+Nothing is deleted, and you can unblock it at any time in Settings.	Es wird nichts gelöscht, und du kannst die Sperre jederzeit in den Einstellungen aufheben.
+Block	Sperren
+Not changed: 	Nicht geändert: 
+{0} is blocked.	{0} ist gesperrt.
+{0} is no longer blocked.	{0} ist nicht mehr gesperrt.
+Graphics cache of games	Grafik-Cache der Spiele
+Shaders prepared by the graphics driver. A game rebuilds what it needs: its next start may just take longer.	Vom Grafiktreiber vorbereitete Shader. Ein Spiel erstellt neu, was es braucht: Der nächste Start kann nur länger dauern.
+Temporary files	Temporäre Dateien
+Left by installers and programs. Anything a program is still working on is recent, and stays.	Von Installern und Programmen hinterlassen. Woran ein Programm noch arbeitet, ist aktuell und bleibt.
+Crash reports	Absturzberichte
+Only useful to a developer looking into a crash.	Nur für Entwickler nützlich, die einen Absturz untersuchen.
+ was not found in Windows	 wurde in Windows nicht gefunden
+protected path, left alone	geschützter Pfad, nicht angerührt
+in use: 	in Verwendung: 
+in use: close the program and try again	in Verwendung: Schließe das Programm und versuche es erneut
+backup failed, not deleted	Sicherung fehlgeschlagen, nicht gelöscht
+Unknown program	Unbekanntes Programm
+not inside this quarantine, left alone	nicht in dieser Quarantäne, nicht angerührt
+drive {0} is not connected	Laufwerk {0} ist nicht angeschlossen
+its original place is unknown: open the quarantine folder to take it back yourself	der ursprüngliche Ort ist unbekannt: Öffne den Quarantäneordner, um es selbst zurückzuholen
+no longer in quarantine	nicht mehr in der Quarantäne
+something already exists at the original place	am ursprünglichen Ort gibt es bereits etwas
+line of its list is damaged and was kept as is|lines of its list are damaged and were kept as is	Zeile der Liste ist beschädigt und wurde unverändert behalten|Zeilen der Liste sind beschädigt und wurden unverändert behalten
+less than a minute left	noch weniger als eine Minute
+about {0} min left	noch etwa {0} Min.
+about {0} h {1:00} left	noch etwa {0} Std. {1:00}
+For every account	Für alle Konten
+For this account only	Nur für dieses Konto
+Microsoft Store	Microsoft Store
+Safe	Sicher
+Probable	Wahrscheinlich
+Doubtful	Zweifelhaft
+Folder	Ordner
+File	Datei
+Shortcut	Verknüpfung
+Registry key	Registry-Schlüssel
+Registry value	Registry-Wert
+Service	Dienst
+Scheduled task	Geplante Aufgabe
+Install folder still present	Installationsordner noch vorhanden
+Name matches the program	Name stimmt mit dem Programm überein
+Name contains the program name	Name enthält den Programmnamen
+Name looks similar	Ähnlicher Name
+Your data (saves, documents)	Deine Daten (Spielstände, Dokumente)
+Empty publisher folder/key	Leerer Ordner/Schlüssel des Herstellers
+Store app data	Daten der Store-App
+Start menu folder	Ordner im Startmenü
+Shortcut named after the program	Verknüpfung mit dem Namen des Programms
+Shortcut points into the install folder	Verknüpfung in den Installationsordner
+Uninstall entry left behind	Zurückgebliebener Deinstallationseintrag
+Starts with Windows	Startet mit Windows
+App Paths entry to the install folder	App-Paths-Eintrag zum Installationsordner
+Service runs from the install folder	Dienst läuft aus dem Installationsordner
+Service named after the program	Dienst mit dem Namen des Programms
+Task runs from the install folder	Aufgabe läuft aus dem Installationsordner
+Task named after the program	Aufgabe mit dem Namen des Programms
+Epic Games	Epic Games
+Orphan folder	Verwaister Ordner
+Copying files...	Dateien werden kopiert...
+Checking the copy...	Kopie wird geprüft...
+Cancelled. The copy was removed, the original did not move.	Abgebrochen. Die Kopie wurde entfernt, das Original blieb, wo es war.
+Folder found by its name: check that it is the right one	Ordner anhand des Namens gefunden: Prüfe, ob es der richtige ist
+Declared as its folder, but its name is unrelated: check what is inside	Als sein Ordner angegeben, aber der Name passt nicht: Prüfe, was darin ist
+This folder is a system or shared folder: it can't be moved safely.	Das ist ein System- oder gemeinsamer Ordner: Er kann nicht sicher verschoben werden.
+{0} is already a link (already moved). Nothing to do.	{0} ist bereits ein Link (schon verschoben). Nichts zu tun.
+This folder contains links to other folders: moving it could break them. Cancelled.	Dieser Ordner enthält Links zu anderen Ordnern: Verschieben könnte sie zerstören. Abgebrochen.
+The destination can't be inside the folder being moved.	Das Ziel darf nicht im verschobenen Ordner liegen.
+The destination already exists and is not empty.	Das Ziel existiert bereits und ist nicht leer.
+The destination drive is not available (network drives are not supported).	Das Ziellaufwerk ist nicht verfügbar (Netzlaufwerke werden nicht unterstützt).
+{0} already exists (left by an earlier move). Remove it first.	{0} existiert bereits (von einem früheren Verschieben). Entferne es zuerst.
+Could not take over the old folder: is the program running? Close it and try again. Nothing was changed.	Der alte Ordner konnte nicht übernommen werden: Läuft das Programm? Schließe es und versuche es erneut. Es wurde nichts geändert.
+The copy failed (code {0}). Nothing was changed.	Das Kopieren ist fehlgeschlagen (Code {0}). Es wurde nichts geändert.
+The copy is not identical to the original. Cancelled, nothing was changed.	Die Kopie ist nicht identisch mit dem Original. Abgebrochen, es wurde nichts geändert.
+Could not create the link ({0}). Everything was put back.	Der Link konnte nicht erstellt werden ({0}). Alles wurde zurückgesetzt.
+Moved, but the old copy could not be deleted ({0}: {1}). You can delete it yourself.	Verschoben, aber die alte Kopie konnte nicht gelöscht werden ({0}: {1}). Du kannst sie selbst löschen.
+Files of a program you moved to another folder	Dateien eines Programms, das du in einen anderen Ordner verschoben hast
+Created during the monitored installation	Während der überwachten Installation erstellt
+empty	leer
+contains 	enthält 
+another entry with the same name is still installed	ein anderer Eintrag mit demselben Namen ist noch installiert
+Something went wrong: 	Etwas ist schiefgelaufen: 
+Details are in the journal.	Einzelheiten stehen im Protokoll.
+An operation is still running. Wait for it to finish before closing.	Ein Vorgang läuft noch. Warte, bis er fertig ist, bevor du schließt.
+Programs	Programme
+Disk space	Speicherplatz
+Startup	Autostart
+Quarantine	Quarantäne
+Install monitor	Überwachung
+Settings	Einstellungen
+Versions and updates	Versionen und Updates
+Version {0} is available. Click to see what is new.	Version {0} ist verfügbar. Klicke, um die Neuerungen zu sehen.
+The list could not be read completely: 	Die Liste konnte nicht vollständig gelesen werden: 
+{0} of {1} ({2} %)	{0} von {1} ({2} %)
+Windows does not allow this app to be uninstalled.	Windows erlaubt nicht, diese App zu deinstallieren.
+A Windows service runs from this folder ({0}): it belongs to a program that is still in use, often the anti-cheat of a game. Removing it can stop that game from starting.	Ein Windows-Dienst läuft aus diesem Ordner ({0}): Er gehört zu einem Programm, das noch genutzt wird, oft zum Anti-Cheat eines Spiels. Ohne ihn startet dieses Spiel vielleicht nicht mehr.
+Continue anyway	Trotzdem fortfahren
+Its uninstaller no longer exists on this computer. You can still remove the program by force: its files, shortcuts and registry entries are listed, and you choose what goes.	Sein Deinstallationsprogramm existiert auf diesem Computer nicht mehr. Du kannst das Programm trotzdem zwangsweise entfernen: Dateien, Verknüpfungen und Registrierungseinträge werden aufgelistet, und du wählst, was verschwindet.
+Force removal	Entfernen erzwingen
+Use this only if its own uninstaller is missing or broken. It will not be run: the app lists what belongs to the program and you choose what goes. Nothing is removed before you confirm that list.	Nur verwenden, wenn das eigene Deinstallationsprogramm fehlt oder defekt ist. Es wird nicht ausgeführt: Die App listet auf, was zum Programm gehört, und du wählst, was verschwindet. Vor deiner Bestätigung wird nichts entfernt.
+List its files	Elemente auflisten
+Preparing...	Vorbereitung...
+Creating a restore point (up to a minute)...	Wiederherstellungspunkt wird erstellt (bis zu einer Minute)...
+No restore point was created	Es wurde kein Wiederherstellungspunkt erstellt
+Continue without it	Ohne fortfahren
+Removing {0}...	{0} wird entfernt...
+Uninstalling {0}. Follow its own window if one opens.	{0} wird deinstalliert. Folge seinem eigenen Fenster, falls sich eins öffnet.
+I am done, continue	Ich bin fertig, weiter
+In the Epic library that opens, click the three dots of {0}, then Uninstall. This page continues by itself.	Klicke in der Epic-Bibliothek, die sich öffnet, auf die drei Punkte von {0} und dann auf Deinstallieren. Hier geht es von selbst weiter.
+Checking {0}...	{0} wird geprüft...
+Looking for what {0} left behind...	Suche nach Resten von {0}...
+Not everything went well	Nicht alles hat geklappt
+Here is what failed. Everything else was done normally.	Das ist fehlgeschlagen. Alles andere wurde normal erledigt.
+{0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.	{0} ist noch installiert: Die Deinstallation wurde abgebrochen oder nicht beendet. Nach Resten wurde nicht gesucht.
+These programs are still installed (cancelled or unfinished):	Diese Programme sind noch installiert (abgebrochen oder nicht beendet):
+Still installed	Noch installiert
+You can block it instead: it will no longer open.	Du kannst es stattdessen sperren: Es lässt sich dann nicht mehr öffnen.
+Block...	Sperren...
+Leave it	So lassen
+Force removal...	Entfernen erzwingen...
+ free	 frei
+{0}: moved to quarantine. Empty it to free the space.	{0}: in Quarantäne verschoben. Leere sie, um den Platz freizugeben.
+{0}: removed, nothing left behind.	{0}: entfernt, keine Reste.
+Nothing found that clearly belongs to this program.	Nichts gefunden, das eindeutig zu diesem Programm gehört.
+Programs are running	Programme sind geöffnet
+These programs are running from the files to handle. Save your work in them, then close them to continue.	Diese Programme laufen aus den betroffenen Dateien. Speichere deine Arbeit und schließe sie, um fortzufahren.
+Close them	Schließen
+Checking the folder...	Ordner wird geprüft...
+its folder is unknown	sein Ordner ist unbekannt
+shares its folder with another program of the selection	teilt sich den Ordner mit einem anderen Programm der Auswahl
+Some cannot be moved:	Einige können nicht verschoben werden:
+Move the others	Die anderen verschieben
+None can be moved:	Keines kann verschoben werden:
+Choose the folder that will contain {0}	Wähle den Ordner, der {0} enthalten soll
+Measuring the folder...	Ordner wird gemessen...
+Not enough room on {0}: {1} needed, {2} free.	Nicht genug Platz auf {0}: {1} nötig, {2} frei.
+From:  	Von: 
+To:  	Nach: 
+Size:  	Größe: 
+Free afterwards:  	Danach frei: 
+Move {0}?	{0} verschieben?
+The program keeps working: a link stays at the old place, so Windows and the shortcuts still find it. The original is only deleted once the copy has been checked, and you can cancel during the copy.	Das Programm funktioniert weiter: Am alten Ort bleibt ein Link, so finden es Windows und die Verknüpfungen weiterhin. Das Original wird erst gelöscht, wenn die Kopie geprüft ist, und du kannst während des Kopierens abbrechen.
+Move	Verschieben
+{0} moved to {1}.	{0} nach {1} verschoben.
+Move {0} back?	{0} zurückholen?
+Its files return to their original place and the link is removed.	Die Dateien kehren an ihren ursprünglichen Ort zurück und der Link wird entfernt.
+Move back	Zurückholen
+{0} is back in {1}.	{0} ist wieder in {1}.
+Moving {0}. 	{0} wird verschoben. 
+Cancel	Abbrechen
+Cancelling, the copy is being removed...	Abbruch, die Kopie wird entfernt...
+Finishing...	Wird abgeschlossen...
+Not moved	Nicht verschoben
+These could not be moved:	Diese konnten nicht verschoben werden:
+Moved, with a remark	Verschoben, mit einer Anmerkung
+See this program	Dieses Programm zeigen
+Measuring...	Wird gemessen...
+Move to quarantine?	In die Quarantäne verschieben?
+It leaves its folder but can be put back from the Quarantine page. Its space is only freed when you empty the quarantine.	Es verlässt seinen Ordner, kann aber auf der Seite Quarantäne zurückgeholt werden. Der Platz wird erst frei, wenn du die Quarantäne leerst.
+Move to quarantine	In Quarantäne
+{0} is in quarantine: empty it to free {1}.	{0} ist in Quarantäne: Leere sie, um {1} freizugeben.
+Windows needs this. The app does not touch it.	Windows braucht das. Die App rührt es nicht an.
+This is the quarantine: empty it from its own page.	Das ist die Quarantäne: Leere sie auf ihrer eigenen Seite.
+This belongs to {0}, which is installed. Uninstall or move the program instead: removing its files by hand would break it.	Das gehört zu {0}, das installiert ist. Deinstalliere oder verschiebe das Programm: Dateien von Hand zu entfernen würde es beschädigen.
+Find leftovers	Reste suchen
+Name of the program you already uninstalled, as it was shown in the list:	Name des bereits deinstallierten Programms, wie er in der Liste stand:
+Search	Suchen
+This name is too short or too common to search safely.	Dieser Name ist zu kurz oder zu häufig für eine sichere Suche.
+This program is still installed. Uninstall it from the Programs page first.	Dieses Programm ist noch installiert. Deinstalliere es zuerst auf der Seite Programme.
+Nothing found for {0}.	Nichts gefunden für {0}.
+size unknown	Größe unbekannt
+Free on {0}	Frei auf {0}
+Quarantined folders keep using space until you empty the quarantine.	Ordner in Quarantäne belegen Platz, bis du sie leerst.
+About {0} will be freed (estimate).	Etwa {0} werden frei (Schätzung).
+Size unknown: the space gained cannot be estimated.	Größe unbekannt: Der gewonnene Platz lässt sich nicht schätzen.
+Other programs are stored in its folder and may be removed with it: {0}.	Andere Programme liegen in seinem Ordner und könnten mit entfernt werden: {0}.
+Delete for good	Endgültig löschen
+Frees the space at once, but the folder cannot be restored. Otherwise it goes to quarantine.	Gibt den Platz sofort frei, aber der Ordner ist nicht wiederherstellbar. Sonst kommt er in die Quarantäne.
+Create a restore point first	Zuerst einen Wiederherstellungspunkt erstellen
+Lets you bring Windows settings back if something goes wrong. Takes up to a minute.	Damit lassen sich Windows-Einstellungen bei Problemen zurückholen. Dauert bis zu einer Minute.
+Without questions, when possible	Ohne Fragen, wenn möglich
+Uses the silent mode the program declares. You will not be asked whether to keep your settings.	Nutzt den stillen Modus des Programms. Du wirst nicht gefragt, ob du deine Einstellungen behalten willst.
+Keep it from coming back	Rückkehr verhindern
+Command: 	Befehl: 
+Remove	Entfernen
+Uninstall	Deinstallieren
+Remove this folder?	Diesen Ordner entfernen?
+Uninstall?	Deinstallieren?
+Safe: clearly belongs to this program	Sicher: gehört eindeutig zu diesem Programm
+Probable: check before ticking	Wahrscheinlich: vor dem Ankreuzen prüfen
+Doubtful: may be your own files or another program	Zweifelhaft: können deine eigenen Dateien oder ein anderes Programm sein
+Force removal of {0}	{0} zwangsweise entfernen
+Leftovers of {0}	Reste von {0}
+This is what belongs to the program. Ticked items will be removed.	Das gehört zum Programm. Angekreuzte Elemente werden entfernt.
+The program left these items behind. Only the safe ones are ticked: check the others yourself.	Das Programm hat dies hinterlassen. Nur Sicheres ist angekreuzt: Prüfe den Rest selbst.
+Tick only the safe ones	Nur sichere ankreuzen
+Tick all	Alle ankreuzen
+Untick all	Keine ankreuzen
+Show in Explorer	Im Explorer zeigen
+Copy path	Pfad kopieren
+Delete files for good	Dateien endgültig löschen
+Frees the space at once, no way back. Otherwise files go to quarantine. Registry entries are always backed up.	Gibt den Platz sofort frei, ohne Rückweg. Sonst kommen die Dateien in die Quarantäne. Registrierungseinträge werden immer gesichert.
+Close	Schließen
+Simulate	Simulieren
+Shows on each line what would happen, without changing anything.	Zeigt in jeder Zeile, was passieren würde, ohne etwas zu ändern.
+{0} of {1} ticked  •  {2}	{0} von {1} angekreuzt  •  {2}
+Clean	Bereinigen
+Delete for good?	Endgültig löschen?
+These files cannot be restored afterwards.	Diese Dateien können danach nicht wiederhergestellt werden.
+Delete	Löschen
+Would fail, 	Würde fehlschlagen, 
+Would be backed up, then removed	Würde gesichert, dann entfernt
+Would be deleted for good	Würde endgültig gelöscht
+Would go to quarantine	Käme in die Quarantäne
+Simulation finished	Simulation beendet
+Nothing was changed. {0} would be removed: the result is now written on each line.	Es wurde nichts geändert. {0} würden entfernt: Das Ergebnis steht jetzt in jeder Zeile.
+Would fail, because a program is using them:	Würden fehlschlagen, weil ein Programm sie benutzt:
+Some items stayed in place	Einige Elemente blieben zurück
+{0} handled. These could not be:	{0} erledigt. Diese nicht:
+{0} freed.	{0} freigegeben.
+{0} in quarantine: empty it to free the space.	{0} in Quarantäne: Leere sie, um den Platz freizugeben.
+program|programs	Programm|Programme
+program moved.|programs moved.	Programm verschoben.|Programme verschoben.
+item|items	Element|Elemente
+item handled. |items handled. 	Element erledigt. |Elemente erledigt. 
+Blocked	Gesperrt
+Broken	Defekt
+Component?	Komponente?
+Orphan	Verwaist
+Update	Update
+System	System
+{0} free of {1}	{0} frei von {1}
+No installed program was found.	Kein installiertes Programm gefunden.
+Reading the list of installed programs...	Liste der installierten Programme wird gelesen...
+looking for Store apps...	Suche nach Store-Apps...
+measuring {0} sizes...	{0} Größen werden gemessen...
+Search (Ctrl+F)	Suchen (Strg+F)
+More	Mehr
+Name	Name
+Size	Größe
+Installed	Installiert
+Last used	Zuletzt benutzt
+Drive	Laufwerk
+All	Alle
+Desktop	Desktop
+Orphans	Verwaiste
+Show updates	Updates anzeigen
+Show system components	Systemkomponenten anzeigen
+Find leftovers of a program by its name...	Reste eines Programms nach Namen suchen...
+Export the list (CSV)...	Liste exportieren (CSV)...
+Refresh (F5)	Aktualisieren (F5)
+The app runs with another account than yours ({0}). Store apps, startup entries and personal settings shown here are those of the administrator account.	Die App läuft mit einem anderen Konto als deinem ({0}). Store-Apps, Autostart und persönliche Einstellungen gehören hier zum Administratorkonto.
+{0} is back on this computer. It is still blocked: it cannot open.	{0} ist auf diesem Computer zurück. Es ist weiterhin gesperrt und kann nicht geöffnet werden.
+Uninstall again	Erneut deinstallieren
+{0} are waiting in quarantine. That space is not free yet: empty the quarantine when you are sure you no longer need these files.	{0} warten in der Quarantäne. Dieser Platz ist noch nicht frei: Leere sie, wenn du sicher bist, dass du die Dateien nicht mehr brauchst.
+The oldest has been there for {0} days.	Das Älteste liegt dort seit {0} Tagen.
+See	Ansehen
+Reading...	Wird gelesen...
+No orphan folder: every program folder has its uninstaller.	Kein verwaister Ordner: Jeder Programmordner hat sein Deinstallationsprogramm.
+No broken entry.	Kein defekter Eintrag.
+No program matches these filters.	Kein Programm passt zu diesen Filtern.
+Show them	Anzeigen
+Untick them	Abwählen
+Choose a program to see its details.\n\nTick several to uninstall them one after the other.	Wähle ein Programm, um seine Details zu sehen.\n\nKreuze mehrere an, um sie nacheinander zu deinstallieren.
+Uninstall all {0}	Alle {0} deinstallieren
+Move them...	Verschieben...
+Clear selection	Auswahl aufheben
+Blocked: once uninstalled, Windows will not install it again by itself.	Gesperrt: Nach der Deinstallation installiert Windows sie nicht mehr von selbst.
+Blocked: this program can no longer open. You can unblock it by right-clicking it, or in Settings.	Gesperrt: Dieses Programm kann nicht mehr geöffnet werden. Entsperren per Rechtsklick oder in den Einstellungen.
+Its uninstaller is gone: Windows only kept this entry. You can remove it, with whatever is left of the program.	Das Deinstallationsprogramm ist weg: Windows hat nur diesen Eintrag behalten. Du kannst ihn mit den Resten des Programms entfernen.
+A Windows service runs from this folder ({0}). It is probably still useful, often the anti-cheat of a game: do not remove it.	Ein Windows-Dienst läuft aus diesem Ordner ({0}). Er wird wohl noch gebraucht, oft vom Anti-Cheat eines Spiels: nicht entfernen.
+This folder sits with the installed programs of {0}: it may be one of their parts.	Dieser Ordner liegt bei den installierten Programmen von {0}: Er könnte zu ihnen gehören.
+This folder has no uninstaller. It may be a leftover, or a game managed by its own launcher.	Dieser Ordner hat kein Deinstallationsprogramm. Vielleicht ein Rest oder ein Spiel, das sein eigener Launcher verwaltet.
+measuring...	wird gemessen...
+no file left	keine Datei mehr
+unknown	unbekannt
+Version	Version
+ (found by its name)	 (anhand des Namens gefunden)
+Other programs in its folder (not counted)	Andere Programme in seinem Ordner (nicht mitgezählt)
+Moved to	Verschoben nach
+Source	Quelle
+Installed for	Installiert für
+Remove the folder	Ordner entfernen
+Remove this entry	Diesen Eintrag entfernen
+Open folder	Ordner öffnen
+Stuck? Force the removal	Es klemmt? Entfernen erzwingen
+Open its folder	Seinen Ordner öffnen
+Move back to its original place	An den ursprünglichen Ort zurückholen
+Move to another folder or drive...	In anderen Ordner oder auf anderes Laufwerk verschieben...
+Analyze its folder	Seinen Ordner analysieren
+Copy name	Namen kopieren
+Remove the folder...	Ordner entfernen...
+Uninstall...	Deinstallieren...
+Unblock	Entsperren
+Keep it from coming back...	Rückkehr verhindern...
+Move {0} programs to another drive...	{0} Programme auf ein anderes Laufwerk verschieben...
+Uninstall {0} programs...	{0} Programme deinstallieren...
+Publisher	Hersteller
+Size (bytes)	Größe (Bytes)
+programs	programme
+List exported: 	Liste exportiert: 
+Point at a window	Auf ein Fenster zielen
+Find a program by its window: hold this button, drag it onto the window, release	Ein Programm über sein Fenster finden: Taste gedrückt halten, auf das Fenster ziehen, loslassen
+No installed program found for {0}	Kein installiertes Programm für {0} gefunden
+ticked program is hidden by the search or a filter: |ticked programs are hidden by the search or a filter: 	angekreuztes Programm ist durch die Suche oder einen Filter verborgen: |angekreuzte Programme sind durch die Suche oder einen Filter verborgen: 
+program selected|programs selected	Programm ausgewählt|Programme ausgewählt
+More actions	Weitere Aktionen
+What takes room, and where to start when a drive is full. Nothing is removed without asking you.	Was Platz braucht und wo du anfängst, wenn ein Laufwerk voll ist. Nichts wird ohne Nachfrage entfernt.
+Folders	Ordner
+Biggest files	Größte Dateien
+Make room	Platz schaffen
+Analyze another folder...	Anderen Ordner analysieren...
+Folder to analyze	Zu analysierender Ordner
+Open in Explorer	Im Explorer öffnen
+Analyze again	Erneut analysieren
+Look inside	Hineinsehen
+Move to quarantine...	In Quarantäne verschieben...
+Analyzing {0}\nA whole drive can take a minute.	{0} wird analysiert\nEin ganzes Laufwerk kann eine Minute dauern.
+This folder is empty, or Windows does not allow reading it.	Dieser Ordner ist leer, oder Windows erlaubt das Lesen nicht.
+Click a drive to see what fills it.	Klicke auf ein Laufwerk, um zu sehen, was es füllt.
+Reserved by Windows or not readable (restore points, protected folders...)	Von Windows reserviert oder nicht lesbar (Wiederherstellungspunkte, geschützte Ordner...)
+Program not found	Programm nicht gefunden
+on	ein
+off	aus
+Startup folder	Autostart-Ordner
+Every account	Alle Konten
+This account	Dieses Konto
+Stop starting this service with Windows? Its program can still start it when needed. Leave it on if it belongs to an antivirus, a driver or a device you use.	Diesen Dienst nicht mehr mit Windows starten? Sein Programm kann ihn bei Bedarf weiterhin starten. Lass ihn an, wenn er zu einem Virenschutz, einem Treiber oder einem Gerät gehört, das du nutzt.
+Turn off	Ausschalten
+Programs that start with Windows.	Programme, die mit Windows starten.
+{0} of {1} services start with Windows and run in the background. Those of Windows itself are not shown.	{0} von {1} Diensten starten mit Windows und laufen im Hintergrund. Die von Windows selbst werden nicht gezeigt.
+{0} of {1} start with Windows. Turning one off deletes nothing: you can turn it back on at any time.	{0} von {1} starten mit Windows. Ausschalten löscht nichts: Du kannst sie jederzeit wieder einschalten.
+Services	Dienste
+Starts	Start
+Show the file	Datei anzeigen
+Copy command	Befehl kopieren
+Remove this entry...	Diesen Eintrag entfernen...
+Nothing starts with Windows.	Nichts startet mit Windows.
+Remove this startup entry? The program itself stays installed, and you can bring the entry back from the Quarantine page.	Diesen Autostart-Eintrag entfernen? Das Programm bleibt installiert, und du kannst den Eintrag auf der Seite Quarantäne zurückholen.
+ (startup)	 (Autostart)
+What you cleaned waits here and can be put back. Its space is only freed when you empty it.	Was du bereinigt hast, wartet hier und kann zurückgeholt werden. Der Platz wird erst beim Leeren frei.
+Space used by the quarantine	Von der Quarantäne belegter Platz
+Journal	Protokoll
+Empty all	Alles leeren
+The quarantine is empty.\n\nAfter each uninstall, the app looks for leftovers. Those you clean come here first, in case one was still useful.	Die Quarantäne ist leer.\n\nNach jeder Deinstallation sucht die App nach Resten. Was du bereinigst, kommt zuerst hierher, falls etwas davon noch gebraucht wurde.
+for {0} days	seit {0} Tagen
+on drive {0}, which is not connected	auf Laufwerk {0}, das nicht angeschlossen ist
+some files are gone	einige Dateien fehlen
+Registry backup	Sicherung der Registrierung
+Put back	Zurückholen
+Empty	Leeren
+The journal is empty.	Das Protokoll ist leer.
+Putting {0} back...	{0} wird zurückgeholt...
+{0} is back in place.	{0} ist wieder an seinem Platz.
+Not everything was put back	Nicht alles wurde zurückgeholt
+These items stay in quarantine:	Diese Elemente bleiben in Quarantäne:
+Empty the quarantine?	Quarantäne leeren?
+{0} will be deleted for good, along with the registry backups. This cannot be undone.	{0} werden endgültig gelöscht, samt den Sicherungen der Registrierung. Das lässt sich nicht rückgängig machen.
+Emptying the quarantine... 	Quarantäne wird geleert... 
+Some files could not be deleted	Einige Dateien konnten nicht gelöscht werden
+They stay in quarantine:	Sie bleiben in Quarantäne:
+Notes what an installer adds, so that it can all be found again on the day you uninstall.	Notiert, was ein Installer hinzufügt, damit sich bei der Deinstallation alles wiederfindet.
+Watching since {0}	Überwachung seit {0}
+Before you install a program	Bevor du ein Programm installierst
+Install your program now, start it once if you can, then come back and click Finish. You may close this app or restart the computer meanwhile.	Installiere jetzt dein Programm, starte es möglichst einmal, komm dann zurück und klicke auf Fertig. Du kannst diese App inzwischen schließen oder den Computer neu starten.
+Click Start watching, install the program, then click Finish. The app compares folders, registry, services, tasks and shortcuts before and after.	Klicke auf Starten, installiere das Programm und klicke dann auf Fertig. Die App vergleicht Ordner, Registrierung, Dienste, Aufgaben und Verknüpfungen vorher und nachher.
+Finish	Fertig
+Start watching	Starten
+No monitored program yet.\n\nPrograms already installed do not need this: their leftovers are searched anyway. Monitoring only makes the search more precise.	Noch kein überwachtes Programm.\n\nBereits installierte Programme brauchen das nicht: Ihre Reste werden ohnehin gesucht. Die Überwachung macht die Suche nur genauer.
+Monitored programs	Überwachte Programme
+Details	Details
+Forget	Vergessen
+Forget {0}?	{0} vergessen?
+The program stays installed, but the list of what it added is lost: its leftovers will be found less precisely. This cannot be undone.	Das Programm bleibt installiert, aber die Liste seiner Änderungen geht verloren: Reste werden dann weniger genau gefunden. Das lässt sich nicht rückgängig machen.
+Taking note of the current state...	Aktueller Zustand wird erfasst...
+Comparing...	Wird verglichen...
+Nothing new was found since the start.	Seit dem Start wurde nichts Neues gefunden.
+Stop watching	Überwachung beenden
+Keep watching	Weiter überwachen
+Name of the installed program:	Name des installierten Programms:
+Save	Speichern
+Every change applies and is saved at once.	Jede Änderung gilt sofort und wird gespeichert.
+Theme	Design
+Language	Sprache
+System follows the language of Windows (English if it is not available).	System folgt der Sprache von Windows (Englisch, falls nicht verfügbar).
+Interface size	Größe der Oberfläche
+Appearance	Darstellung
+Look for leftovers after each uninstall	Nach jeder Deinstallation nach Resten suchen
+Folders, shortcuts, registry, services and tasks. You always choose what is removed.	Ordner, Verknüpfungen, Registrierung, Dienste und Aufgaben. Du wählst immer, was entfernt wird.
+Create a restore point before uninstalling	Vor dem Deinstallieren einen Wiederherstellungspunkt erstellen
+Needs System Protection to be on in Windows, which allows one point per 24 hours.	Der Computerschutz muss in Windows aktiviert sein; er erlaubt einen Punkt pro 24 Stunden.
+Uninstall without questions when possible	Möglichst ohne Fragen deinstallieren
+Handy for several programs at once. They will not ask whether to keep your settings.	Praktisch für mehrere Programme auf einmal. Sie fragen nicht, ob du deine Einstellungen behalten willst.
+Uninstalling	Deinstallation
+Blocked programs	Gesperrte Programme
+Always start as administrator	Immer als Administrator starten
+Off: the app opens without asking anything, and Windows asks for your permission the first time an action needs it.	Aus: Die App öffnet sich ohne Nachfrage, und Windows bittet um Erlaubnis, sobald eine Aktion sie braucht.
+Restart as administrator now	Jetzt als Administrator neu starten
+Also shows the size of folders that Windows hides from ordinary programs.	Zeigt auch die Größe von Ordnern, die Windows vor gewöhnlichen Programmen verbirgt.
+Restart	Neu starten
+Administrator rights	Administratorrechte
+Check for new versions automatically	Automatisch nach neuen Versionen suchen
+An anonymous request to GitHub, twice a day at most. Nothing is installed without your click.	Eine anonyme Anfrage an GitHub, höchstens zweimal am Tag. Nichts wird ohne deinen Klick installiert.
+Versions	Versionen
+See what is new, update, or go back to an earlier version.	Neuerungen ansehen, aktualisieren oder zu einer früheren Version zurückkehren.
+Open	Öffnen
+Journal and backups	Protokoll und Sicherungen
+Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	Kostenlos und Open Source (MIT). Keine Werbung, keine Telemetrie. Das Internet wird nur für die Suche nach neuen Versionen genutzt.
+About	Info
+Block Microsoft Edge	Microsoft Edge sperren
+Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge kann sich nicht mehr öffnen und auch nicht mit einem Windows-Update zurückkehren. WebView2, das andere Apps brauchen, bleibt unberührt.
+Windows will not install it again by itself.	Windows installiert sie nicht mehr von selbst.
+Stop Windows from adding suggested apps	Windows daran hindern, vorgeschlagene Apps hinzuzufügen
+Games and apps that Windows installs without asking, for this account.	Spiele und Apps, die Windows ungefragt installiert, für dieses Konto.
+Block another program	Ein anderes Programm sperren
+Right-click it in the list of programs, then Block.	Rechtsklick in der Programmliste, dann Sperren.
+See the list	Liste ansehen
+Light	Hell
+Dark	Dunkel
+unreadable line|unreadable lines	unlesbare Zeile|unlesbare Zeilen
+item added|items added	Element hinzugefügt|Elemente hinzugefügt
+new item found.|new items found.	neues Element gefunden.|neue Elemente gefunden.
+{0} to find on {1}	Es fehlen {0} auf {1}
+There is already enough room on {0}	Auf {0} ist schon genug Platz
+{0} free now. How much do you need?	{0} sind jetzt frei. Wie viel brauchst du?
+The first list below is enough.	Die erste Liste unten reicht.
+Start here: what Windows recreates, and what you already set aside	Hier anfangen: was Windows neu erstellt und was du schon aussortiert hast
+nothing to clean	nichts zu bereinigen
+{0} from the last {1} days stay.	{0} der letzten {1} Tage bleiben.
+Clean...	Bereinigen...
+What you already cleaned. Emptying it is final.	Was du schon bereinigt hast. Das Leeren ist endgültig.
+Then the big programs, starting with those you use the least	Dann die großen Programme, zuerst die am wenigsten benutzten
+Last use unknown	Letzte Nutzung unbekannt
+Last used on 	Zuletzt benutzt am 
+With the first list and the programs down to here, you would get the missing {0}.	Mit der ersten Liste und den Programmen bis hier hättest du die fehlenden {0}.
+Tick these programs	Diese Programme ankreuzen
+ You can also move a program to {0} ({1} free) and keep using it.	 Du kannst ein Programm auch nach {0} ({1} frei) verschieben und weiter nutzen.
+Windows only knows the last use of programs opened from the desktop, the Start menu or Steam.	Windows kennt die letzte Nutzung nur von Programmen, die über Desktop, Startmenü oder Steam geöffnet wurden.
+Clean: {0}?	Bereinigen: {0}?
+{0} untouched for {1} days will be deleted for good, without going through quarantine. Files in use stay.	{0}, seit {1} Tagen unverändert, werden endgültig gelöscht, ohne Quarantäne. Benutzte Dateien bleiben.
+Stop	Stopp
+item in use was left.|items in use were left.	benutztes Element blieb erhalten.|benutzte Elemente blieben erhalten.
+{0} was not found	{0} wurde nicht gefunden
+Windows only makes one restore point per 24 hours, and there is already a recent one.	Windows erstellt nur einen Wiederherstellungspunkt pro 24 Stunden, und es gibt bereits einen aktuellen.
+this app no longer declares it	diese App gibt es nicht mehr an
+set by your organization	von deiner Organisation festgelegt
+Clear	Löschen
+... and 	... und 
+ more	 weitere
+the address is not on GitHub	die Adresse gehört nicht zu GitHub
+no connection to GitHub	keine Verbindung zu GitHub
+nothing is published yet	noch nichts veröffentlicht
+GitHub asks to wait a little: try again in an hour	GitHub bittet um etwas Geduld: Versuche es in einer Stunde erneut
+GitHub answered with error {0}	GitHub antwortete mit Fehler {0}
+too many redirections	zu viele Weiterleitungen
+the answer is too big	die Antwort ist zu groß
+the answer cannot be read	die Antwort ist nicht lesbar
+this version has no file to download	diese Version hat keine Datei zum Herunterladen
+this version has no checksum: it cannot be verified	diese Version hat keine Prüfsumme: Sie kann nicht geprüft werden
+the file is not the one that was published	die Datei ist nicht die veröffentlichte
+the file is not a program	die Datei ist kein Programm
+the file announces another version	die Datei nennt eine andere Version
+the file does not have the published size	die Datei hat nicht die veröffentlichte Größe
+Version {0} of Exile is available: click its number at the bottom left.	Version {0} von Exile ist verfügbar: Klicke unten links auf ihre Nummer.
+Check now	Jetzt suchen
+Asking GitHub...	GitHub wird gefragt...
+Version {0} is available.	Version {0} ist verfügbar.
+You have the latest version.	Du hast die neueste Version.
+Could not look for versions: 	Suche nach Versionen nicht möglich: 
+Exile cannot be replaced in {0}. Move Exile.exe to a folder of yours, such as Documents, then try again.	Exile kann in {0} nicht ersetzt werden. Verschiebe Exile.exe in einen eigenen Ordner, etwa Dokumente, und versuche es erneut.
+This version will be downloaded again and will replace the current one.	Diese Version wird erneut heruntergeladen und ersetzt die aktuelle.
+Exile downloads it, checks it, then restarts. Your settings and the quarantine are kept.	Exile lädt sie herunter, prüft sie und startet neu. Deine Einstellungen und die Quarantäne bleiben erhalten.
+Exile will go back to this older version, then restart. Your settings and the quarantine are kept.	Exile kehrt zu dieser älteren Version zurück und startet neu. Deine Einstellungen und die Quarantäne bleiben erhalten.
+Not installed	Nicht installiert
+Your current version was not changed: 	Deine aktuelle Version wurde nicht geändert: 
+Reinstall	Neu installieren
+Update now	Aktualisieren
+Go back to it	Zurückkehren
+What is new	Neuerungen
+Current version	Aktuelle Version
+Latest	Neueste
+no file	keine Datei
+No notes for this version.	Keine Hinweise zu dieser Version.
+All versions	Alle Versionen
+What is new in Exile {0}	Neu in Exile {0}

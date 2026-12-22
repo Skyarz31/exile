@@ -1,13 +1,18 @@
 build/
 dist/
+/Exile.exe
+/Exile.exe.old
+/Exile.exe.download
 /SZUninstaller.exe
 /SZUninstaller.old.exe
 vcpkg_installed/
 .vs/
 *.user
 settings.ini
+.claude/
 
 # Données d'exécution (journal, manifestes de quarantaine : contiennent des chemins personnels)
+Exile-Data/
 SZ-Data/
 # Documents de travail internes
 admin/

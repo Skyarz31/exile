@@ -11,7 +11,7 @@ extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg
 
 namespace sz {
 namespace {
-constexpr wchar_t kClassName[] = L"SZUninstallerWindow";
+constexpr wchar_t kClassName[] = L"ExileWindow";
 }
 
 GraphicsWindow::~GraphicsWindow() {

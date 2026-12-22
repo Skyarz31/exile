@@ -13,14 +13,14 @@ using Table = std::array<const char*, kKeyCount>;
 
 // Deux tableaux générés par la même table de macros => même ordre garanti.
 const Table kEnglish = {
-#define SZ_X(key, en, fr) en,
-    SZ_STRING_TABLE(SZ_X)
-#undef SZ_X
+#define EX_X(key, en, fr) en,
+    EX_STRING_TABLE(EX_X)
+#undef EX_X
 };
 const Table kFrench = {
-#define SZ_X(key, en, fr) fr,
-    SZ_STRING_TABLE(SZ_X)
-#undef SZ_X
+#define EX_X(key, en, fr) fr,
+    EX_STRING_TABLE(EX_X)
+#undef EX_X
 };
 
 const LanguageInfo kLanguages[] = {

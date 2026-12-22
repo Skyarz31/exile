@@ -1,0 +1,494 @@
+Nothing was done: Windows needs your permission for this.	未執行任何動作：Windows 需要你的許可。
+Windows gave its permission: you can go on.	Windows 已許可：你可以繼續。
+another tool already controls how this program starts	已有其他工具控制此程式的啟動方式
+Edge will no longer open, even if Windows installs it again. Links that Windows forces into Edge, and web apps installed with Edge, will do nothing. WebView2, which many other apps need, is left alone.	即使 Windows 重新安裝 Edge，它也不會再開啟。Windows 強制以 Edge 開啟的連結，以及透過 Edge 安裝的網頁應用程式將沒有反應。許多其他應用程式需要的 WebView2 不受影響。
+Windows will no longer put this app back by itself during a big update. You can still get it from the Microsoft Store.	大型更新時，Windows 不會再自行裝回此應用程式。你仍可從 Microsoft Store 取得它。
+This program will no longer open, even if it is installed again.	即使重新安裝，此程式也不會再開啟。
+This program will no longer open, even if it is installed again in the same folder.	即使重新安裝到同一資料夾，此程式也不會再開啟。
+Edge is the only browser on this computer. Install another one first, otherwise you could no longer open any web page.	Edge 是這台電腦上唯一的瀏覽器。請先安裝另一個，否則你將無法開啟任何網頁。
+Edge is your default browser: choose another one in the Windows settings, otherwise links will no longer open.	Edge 是你的預設瀏覽器：請在 Windows 設定中選擇另一個，否則連結將無法開啟。
+Block {0}?	封鎖 {0}？
+Nothing is deleted, and you can unblock it at any time in Settings.	不會刪除任何內容，你可以隨時在「設定」中解除封鎖。
+Block	封鎖
+Not changed: 	未變更：
+{0} is blocked.	已封鎖 {0}。
+{0} is no longer blocked.	已解除對 {0} 的封鎖。
+Graphics cache of games	遊戲圖形快取
+Shaders prepared by the graphics driver. A game rebuilds what it needs: its next start may just take longer.	顯示卡驅動程式準備的著色器。遊戲會重新產生所需內容：下次啟動可能只是稍慢一些。
+Temporary files	暫存檔
+Left by installers and programs. Anything a program is still working on is recent, and stays.	安裝程式和其他程式留下的檔案。程式仍在使用的內容較新，會保留。
+Crash reports	當機報告
+Only useful to a developer looking into a crash.	只對研究當機原因的開發者有用。
+ was not found in Windows	 在 Windows 中找不到
+protected path, left alone	受保護的路徑，未更動
+in use: 	使用中：
+in use: close the program and try again	使用中：請關閉程式後再試一次
+backup failed, not deleted	備份失敗，未刪除
+Unknown program	未知程式
+not inside this quarantine, left alone	不在此隔離區內，未更動
+drive {0} is not connected	磁碟機 {0} 未連接
+its original place is unknown: open the quarantine folder to take it back yourself	原位置不明：請開啟隔離區資料夾自行取回
+no longer in quarantine	已不在隔離區中
+something already exists at the original place	原位置已有其他內容
+line of its list is damaged and was kept as is|lines of its list are damaged and were kept as is	行清單內容已損壞，已原樣保留
+less than a minute left	剩餘不到一分鐘
+about {0} min left	剩餘約 {0} 分鐘
+about {0} h {1:00} left	剩餘約 {0} 小時 {1:00} 分
+For every account	供所有帳戶使用
+For this account only	僅供此帳戶使用
+Microsoft Store	Microsoft Store
+Safe	安全
+Probable	可能
+Doubtful	存疑
+Folder	資料夾
+File	檔案
+Shortcut	捷徑
+Registry key	登錄機碼
+Registry value	登錄值
+Service	服務
+Scheduled task	排定的工作
+Install folder still present	安裝資料夾仍然存在
+Name matches the program	名稱與程式相同
+Name contains the program name	名稱包含程式名稱
+Name looks similar	名稱相似
+Your data (saves, documents)	你的資料（存檔、文件）
+Empty publisher folder/key	空的發行者資料夾或機碼
+Store app data	市集應用程式資料
+Start menu folder	「開始」功能表資料夾
+Shortcut named after the program	與程式同名的捷徑
+Shortcut points into the install folder	指向安裝資料夾的捷徑
+Uninstall entry left behind	殘留的解除安裝項目
+Starts with Windows	隨 Windows 啟動
+App Paths entry to the install folder	指向安裝資料夾的 App Paths 項目
+Service runs from the install folder	從安裝資料夾執行的服務
+Service named after the program	與程式同名的服務
+Task runs from the install folder	從安裝資料夾執行的工作
+Task named after the program	與程式同名的工作
+Epic Games	Epic Games
+Orphan folder	孤立資料夾
+Copying files...	正在複製檔案...
+Checking the copy...	正在檢查複本...
+Cancelled. The copy was removed, the original did not move.	已取消。複本已移除，原始檔案未移動。
+Folder found by its name: check that it is the right one	依名稱找到的資料夾：請確認是否正確
+Declared as its folder, but its name is unrelated: check what is inside	登記為該程式的資料夾，但名稱不相關：請查看其中內容
+This folder is a system or shared folder: it can't be moved safely.	這是系統資料夾或共用資料夾：無法安全移動。
+{0} is already a link (already moved). Nothing to do.	{0} 已是連結（已移動過）。無需處理。
+This folder contains links to other folders: moving it could break them. Cancelled.	此資料夾包含指向其他資料夾的連結：移動可能會破壞它們。已取消。
+The destination can't be inside the folder being moved.	目的地不能位於要移動的資料夾內。
+The destination already exists and is not empty.	目的地已存在且不是空的。
+The destination drive is not available (network drives are not supported).	目的地磁碟機無法使用（不支援網路磁碟機）。
+{0} already exists (left by an earlier move). Remove it first.	{0} 已存在（先前移動的殘留）。請先將其移除。
+Could not take over the old folder: is the program running? Close it and try again. Nothing was changed.	無法接管舊資料夾：程式是否正在執行？請關閉後再試一次。未變更任何內容。
+The copy failed (code {0}). Nothing was changed.	複製失敗（代碼 {0}）。未變更任何內容。
+The copy is not identical to the original. Cancelled, nothing was changed.	複本與原始檔案不一致。已取消，未變更任何內容。
+Could not create the link ({0}). Everything was put back.	無法建立連結（{0}）。一切已恢復原狀。
+Moved, but the old copy could not be deleted ({0}: {1}). You can delete it yourself.	已移動，但無法刪除舊複本（{0}：{1}）。你可以自行刪除。
+Files of a program you moved to another folder	你已移到其他資料夾的程式的檔案
+Created during the monitored installation	在受監控的安裝期間建立
+empty	空白
+contains 	包含 
+another entry with the same name is still installed	另一個同名項目仍處於安裝狀態
+Something went wrong: 	發生問題：
+Details are in the journal.	詳細資訊請見記錄。
+An operation is still running. Wait for it to finish before closing.	仍有作業正在進行。請等候完成後再關閉。
+Programs	程式
+Disk space	磁碟空間
+Startup	啟動項目
+Quarantine	隔離區
+Install monitor	安裝監控
+Settings	設定
+Versions and updates	版本與更新
+Version {0} is available. Click to see what is new.	版本 {0} 已可使用。按一下查看新功能。
+The list could not be read completely: 	無法完整讀取清單：
+{0} of {1} ({2} %)	{0} / {1}（{2} %）
+Windows does not allow this app to be uninstalled.	Windows 不允許解除安裝此應用程式。
+A Windows service runs from this folder ({0}): it belongs to a program that is still in use, often the anti-cheat of a game. Removing it can stop that game from starting.	有一個 Windows 服務從此資料夾執行（{0}）：它屬於仍在使用的程式，通常是遊戲的反作弊元件。移除它可能導致該遊戲無法啟動。
+Continue anyway	仍要繼續
+Its uninstaller no longer exists on this computer. You can still remove the program by force: its files, shortcuts and registry entries are listed, and you choose what goes.	這台電腦上已沒有它的解除安裝程式。你仍可強制移除：將列出它的檔案、捷徑和登錄項目，由你選擇移除哪些。
+Force removal	強制移除
+Use this only if its own uninstaller is missing or broken. It will not be run: the app lists what belongs to the program and you choose what goes. Nothing is removed before you confirm that list.	僅在自帶的解除安裝程式遺失或損壞時使用。它不會被執行：應用程式會列出屬於該程式的內容，由你選擇移除哪些。在你確認清單之前不會移除任何內容。
+List its files	列出其項目
+Preparing...	正在準備...
+Creating a restore point (up to a minute)...	正在建立還原點（最多一分鐘）...
+No restore point was created	未建立還原點
+Continue without it	不建立並繼續
+Removing {0}...	正在移除 {0}...
+Uninstalling {0}. Follow its own window if one opens.	正在解除安裝 {0}。如果它開啟自己的視窗，請依指示操作。
+I am done, continue	我已完成，繼續
+In the Epic library that opens, click the three dots of {0}, then Uninstall. This page continues by itself.	在開啟的 Epic 收藏庫中，按一下 {0} 的三個點，再按「解除安裝」。此頁面會自動繼續。
+Checking {0}...	正在檢查 {0}...
+Looking for what {0} left behind...	正在尋找 {0} 的殘留...
+Not everything went well	部分動作未成功
+Here is what failed. Everything else was done normally.	以下是失敗的內容，其餘皆已正常完成。
+{0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.	{0} 仍處於安裝狀態：解除安裝已取消或未完成。未尋找其殘留。
+These programs are still installed (cancelled or unfinished):	下列程式仍處於安裝狀態（已取消或未完成）：
+Still installed	仍處於安裝狀態
+You can block it instead: it will no longer open.	你可以改為封鎖它：它將不會再開啟。
+Block...	封鎖...
+Leave it	保持不變
+Force removal...	強制移除...
+ free	 可用
+{0}: moved to quarantine. Empty it to free the space.	{0}：已移到隔離區。清空隔離區即可釋放空間。
+{0}: removed, nothing left behind.	{0}：已移除，沒有殘留。
+Nothing found that clearly belongs to this program.	找不到明確屬於此程式的內容。
+Programs are running	有程式正在執行
+These programs are running from the files to handle. Save your work in them, then close them to continue.	下列程式正從待處理的檔案中執行。請儲存其中的工作，然後關閉它們以繼續。
+Close them	關閉它們
+Checking the folder...	正在檢查資料夾...
+its folder is unknown	其資料夾不明
+shares its folder with another program of the selection	與所選的另一個程式共用資料夾
+Some cannot be moved:	有些無法移動：
+Move the others	移動其餘的
+None can be moved:	全部無法移動：
+Choose the folder that will contain {0}	選擇用來存放 {0} 的資料夾
+Measuring the folder...	正在測量資料夾...
+Not enough room on {0}: {1} needed, {2} free.	{0} 上空間不足：需要 {1}，可用 {2}。
+From:  	從：
+To:  	到：
+Size:  	大小：
+Free afterwards:  	之後可用：
+Move {0}?	移動 {0}？
+The program keeps working: a link stays at the old place, so Windows and the shortcuts still find it. The original is only deleted once the copy has been checked, and you can cancel during the copy.	程式會繼續正常運作：原位置會保留一個連結，因此 Windows 和捷徑仍能找到它。只有檢查複本無誤後才會刪除原始檔案，複製過程中可以取消。
+Move	移動
+{0} moved to {1}.	{0} 已移到 {1}。
+Move {0} back?	將 {0} 移回？
+Its files return to their original place and the link is removed.	其檔案將回到原位置，並移除連結。
+Move back	移回
+{0} is back in {1}.	{0} 已回到 {1}。
+Moving {0}. 	正在移動 {0}。
+Cancel	取消
+Cancelling, the copy is being removed...	正在取消，正在移除複本...
+Finishing...	正在完成...
+Not moved	未移動
+These could not be moved:	下列內容無法移動：
+Moved, with a remark	已移動，但有一點說明
+See this program	查看此程式
+Measuring...	正在測量...
+Move to quarantine?	移到隔離區？
+It leaves its folder but can be put back from the Quarantine page. Its space is only freed when you empty the quarantine.	它會離開原資料夾，但可以在「隔離區」頁面復原。只有清空隔離區後才會釋放空間。
+Move to quarantine	移到隔離區
+{0} is in quarantine: empty it to free {1}.	{0} 已在隔離區：清空即可釋放 {1}。
+Windows needs this. The app does not touch it.	Windows 需要它，應用程式不會更動。
+This is the quarantine: empty it from its own page.	這就是隔離區：請在其專用頁面清空。
+This belongs to {0}, which is installed. Uninstall or move the program instead: removing its files by hand would break it.	它屬於已安裝的 {0}。請改為解除安裝或移動該程式：手動移除其檔案會損壞它。
+Find leftovers	尋找殘留
+Name of the program you already uninstalled, as it was shown in the list:	你已解除安裝的程式名稱（依清單中的寫法）：
+Search	尋找
+This name is too short or too common to search safely.	此名稱太短或太常見，無法安全尋找。
+This program is still installed. Uninstall it from the Programs page first.	此程式仍處於安裝狀態。請先在「程式」頁面解除安裝它。
+Nothing found for {0}.	找不到 {0} 的任何內容。
+size unknown	大小不明
+Free on {0}	{0} 可用空間
+Quarantined folders keep using space until you empty the quarantine.	隔離區中的資料夾在清空之前仍會佔用空間。
+About {0} will be freed (estimate).	將釋放約 {0}（估計）。
+Size unknown: the space gained cannot be estimated.	大小不明：無法估計可獲得的空間。
+Other programs are stored in its folder and may be removed with it: {0}.	其資料夾中還存放著其他程式，可能會一併被移除：{0}。
+Delete for good	永久刪除
+Frees the space at once, but the folder cannot be restored. Otherwise it goes to quarantine.	立即釋放空間，但資料夾無法復原。否則會移到隔離區。
+Create a restore point first	先建立還原點
+Lets you bring Windows settings back if something goes wrong. Takes up to a minute.	發生問題時可復原 Windows 設定。最多需要一分鐘。
+Without questions, when possible	盡可能不詢問
+Uses the silent mode the program declares. You will not be asked whether to keep your settings.	使用程式自帶的無訊息模式。它不會詢問你是否保留設定。
+Keep it from coming back	防止它再回來
+Command: 	命令：
+Remove	移除
+Uninstall	解除安裝
+Remove this folder?	移除此資料夾？
+Uninstall?	要解除安裝嗎？
+Safe: clearly belongs to this program	安全：明確屬於此程式
+Probable: check before ticking	可能：勾選前請檢查
+Doubtful: may be your own files or another program	存疑：可能是你自己的檔案或其他程式
+Force removal of {0}	強制移除 {0}
+Leftovers of {0}	{0} 的殘留
+This is what belongs to the program. Ticked items will be removed.	以下是屬於該程式的內容。勾選的項目將被移除。
+The program left these items behind. Only the safe ones are ticked: check the others yourself.	該程式留下了這些項目。只勾選了安全的項目：其餘請自行檢查。
+Tick only the safe ones	僅勾選安全項目
+Tick all	全部勾選
+Untick all	全部取消勾選
+Show in Explorer	在檔案總管中顯示
+Copy path	複製路徑
+Delete files for good	永久刪除檔案
+Frees the space at once, no way back. Otherwise files go to quarantine. Registry entries are always backed up.	立即釋放空間，無法挽回。否則檔案會移到隔離區。登錄一律會備份。
+Close	關閉
+Simulate	模擬
+Shows on each line what would happen, without changing anything.	在每一行顯示將會發生什麼，但不做任何變更。
+{0} of {1} ticked  •  {2}	已勾選 {0} / {1}  •  {2}
+Clean	清理
+Delete for good?	永久刪除？
+These files cannot be restored afterwards.	這些檔案之後無法復原。
+Delete	刪除檔案
+Would fail, 	會失敗，
+Would be backed up, then removed	會先備份再移除
+Would be deleted for good	會被永久刪除
+Would go to quarantine	會移到隔離區
+Simulation finished	模擬完成
+Nothing was changed. {0} would be removed: the result is now written on each line.	未變更任何內容。將移除 {0}：結果已寫在每一行上。
+Would fail, because a program is using them:	會失敗，因為有程式正在使用：
+Some items stayed in place	有些項目未被處理
+{0} handled. These could not be:	已處理 {0}。下列內容無法處理：
+{0} freed.	已釋放 {0}。
+{0} in quarantine: empty it to free the space.	{0} 已在隔離區：清空即可釋放空間。
+program|programs	個程式
+program moved.|programs moved.	個程式已移動。
+item|items	個項目
+item handled. |items handled. 	個項目已處理。
+Blocked	已封鎖
+Broken	已損壞
+Component?	元件？
+Orphan	孤立
+Update	更新
+System	系統
+{0} free of {1}	{0} 可用，共 {1}
+No installed program was found.	找不到已安裝的程式。
+Reading the list of installed programs...	正在讀取已安裝程式清單...
+looking for Store apps...	正在尋找市集應用程式...
+measuring {0} sizes...	正在測量 {0} 個大小...
+Search (Ctrl+F)	搜尋 (Ctrl+F)
+More	更多
+Name	名稱
+Size	大小
+Installed	安裝日期
+Last used	上次使用
+Drive	磁碟機
+All	全部
+Desktop	桌面程式
+Orphans	孤立項目
+Show updates	顯示更新
+Show system components	顯示系統元件
+Find leftovers of a program by its name...	依名稱尋找程式殘留...
+Export the list (CSV)...	匯出清單 (CSV)...
+Refresh (F5)	重新整理 (F5)
+The app runs with another account than yours ({0}). Store apps, startup entries and personal settings shown here are those of the administrator account.	應用程式正以另一個帳戶（{0}）執行。此處顯示的市集應用程式、啟動項目和個人設定屬於系統管理員帳戶。
+{0} is back on this computer. It is still blocked: it cannot open.	{0} 又回到了這台電腦。它仍被封鎖：無法開啟。
+Uninstall again	再次解除安裝
+{0} are waiting in quarantine. That space is not free yet: empty the quarantine when you are sure you no longer need these files.	{0} 正在隔離區中等候。這部分空間尚未釋放：確定不再需要這些檔案後，請清空隔離區。
+The oldest has been there for {0} days.	最早的已存放 {0} 天。
+See	查看
+Reading...	正在讀取...
+No orphan folder: every program folder has its uninstaller.	沒有孤立資料夾：每個程式資料夾都有對應的解除安裝程式。
+No broken entry.	沒有損壞的項目。
+No program matches these filters.	沒有符合這些篩選條件的程式。
+Show them	顯示它們
+Untick them	取消勾選
+Choose a program to see its details.\n\nTick several to uninstall them one after the other.	選擇一個程式以查看詳細資訊。\n\n勾選多個可依序解除安裝。
+Uninstall all {0}	解除安裝全部 {0} 個
+Move them...	移動它們...
+Clear selection	清除選取
+Blocked: once uninstalled, Windows will not install it again by itself.	已封鎖：解除安裝後，Windows 不會自行重新安裝它。
+Blocked: this program can no longer open. You can unblock it by right-clicking it, or in Settings.	已封鎖：此程式無法再開啟。可按右鍵或在「設定」中解除封鎖。
+Its uninstaller is gone: Windows only kept this entry. You can remove it, with whatever is left of the program.	它的解除安裝程式已消失：Windows 只保留了此項目。你可以將其連同程式殘留一併移除。
+A Windows service runs from this folder ({0}). It is probably still useful, often the anti-cheat of a game: do not remove it.	有一個 Windows 服務從此資料夾執行（{0}）。它可能仍有用，通常是遊戲的反作弊元件：請勿移除。
+This folder sits with the installed programs of {0}: it may be one of their parts.	此資料夾與 {0} 的已安裝程式放在一起：可能是其元件之一。
+This folder has no uninstaller. It may be a leftover, or a game managed by its own launcher.	此資料夾沒有解除安裝程式。可能是殘留，也可能是由自己的啟動器管理的遊戲。
+measuring...	正在測量...
+no file left	沒有剩餘檔案
+unknown	不明
+Version	版本
+ (found by its name)	 （依名稱找到）
+Other programs in its folder (not counted)	其資料夾中的其他程式（未計入）
+Moved to	已移到
+Source	來源
+Installed for	安裝範圍
+Remove the folder	移除資料夾
+Remove this entry	移除此項目
+Open folder	開啟資料夾
+Stuck? Force the removal	卡住了？強制移除
+Open its folder	開啟其資料夾
+Move back to its original place	移回原位置
+Move to another folder or drive...	移到其他資料夾或磁碟機...
+Analyze its folder	分析其資料夾
+Copy name	複製名稱
+Remove the folder...	移除資料夾...
+Uninstall...	解除安裝...
+Unblock	解除封鎖
+Keep it from coming back...	防止它再回來...
+Move {0} programs to another drive...	將 {0} 個程式移到其他磁碟機...
+Uninstall {0} programs...	解除安裝 {0} 個程式...
+Publisher	發行者
+Size (bytes)	大小（位元組）
+programs	程式
+List exported: 	清單已匯出：
+Point at a window	指向視窗
+Find a program by its window: hold this button, drag it onto the window, release	透過視窗尋找程式：按住此按鈕，拖到視窗上，然後放開
+No installed program found for {0}	找不到與 {0} 對應的已安裝程式
+ticked program is hidden by the search or a filter: |ticked programs are hidden by the search or a filter: 	個已勾選的程式被搜尋或篩選隱藏：
+program selected|programs selected	個程式已選取
+More actions	更多動作
+What takes room, and where to start when a drive is full. Nothing is removed without asking you.	查看什麼佔用了空間，以及磁碟機已滿時從何處著手。未經詢問不會移除任何內容。
+Folders	資料夾
+Biggest files	最大的檔案
+Make room	騰出空間
+Analyze another folder...	分析其他資料夾...
+Folder to analyze	要分析的資料夾
+Open in Explorer	在檔案總管中開啟
+Analyze again	重新分析
+Look inside	查看內部
+Move to quarantine...	移到隔離區...
+Analyzing {0}\nA whole drive can take a minute.	正在分析 {0}\n分析整個磁碟機可能需要一分鐘。
+This folder is empty, or Windows does not allow reading it.	此資料夾是空的，或 Windows 不允許讀取。
+Click a drive to see what fills it.	按一下磁碟機查看是什麼佔滿了它。
+Reserved by Windows or not readable (restore points, protected folders...)	由 Windows 保留或無法讀取（還原點、受保護的資料夾...）
+Program not found	找不到程式
+on	開
+off	關
+Startup folder	啟動資料夾
+Every account	所有帳戶
+This account	此帳戶
+Stop starting this service with Windows? Its program can still start it when needed. Leave it on if it belongs to an antivirus, a driver or a device you use.	不再隨 Windows 啟動此服務？其程式仍可在需要時啟動它。如果它屬於防毒軟體、驅動程式或你使用的裝置，請保持開啟。
+Turn off	關閉啟動
+Programs that start with Windows.	隨 Windows 啟動的程式。
+{0} of {1} services start with Windows and run in the background. Those of Windows itself are not shown.	{1} 個服務中有 {0} 個隨 Windows 啟動並在背景執行。Windows 本身的服務不會顯示。
+{0} of {1} start with Windows. Turning one off deletes nothing: you can turn it back on at any time.	{1} 個中有 {0} 個隨 Windows 啟動。關閉不會刪除任何內容：你可以隨時重新開啟。
+Services	服務
+Starts	啟動
+Show the file	顯示檔案
+Copy command	複製命令
+Remove this entry...	移除此項目...
+Nothing starts with Windows.	沒有隨 Windows 啟動的內容。
+Remove this startup entry? The program itself stays installed, and you can bring the entry back from the Quarantine page.	移除此啟動項目？程式本身仍保留安裝，你可以在「隔離區」頁面復原該項目。
+ (startup)	 （啟動項目）
+What you cleaned waits here and can be put back. Its space is only freed when you empty it.	你清理的內容會保留在這裡，可以復原。只有清空後才會釋放空間。
+Space used by the quarantine	隔離區佔用的空間
+Journal	記錄
+Empty all	全部清空
+The quarantine is empty.\n\nAfter each uninstall, the app looks for leftovers. Those you clean come here first, in case one was still useful.	隔離區是空的。\n\n每次解除安裝後，應用程式都會尋找殘留。你清理的內容會先放到這裡，以防其中某項仍有用。
+for {0} days	已 {0} 天
+on drive {0}, which is not connected	位於未連接的磁碟機 {0} 上
+some files are gone	有些檔案已消失
+Registry backup	登錄備份
+Put back	復原
+Empty	清空
+The journal is empty.	記錄是空的。
+Putting {0} back...	正在復原 {0}...
+{0} is back in place.	{0} 已回到原處。
+Not everything was put back	部分內容未復原
+These items stay in quarantine:	下列項目仍在隔離區中：
+Empty the quarantine?	清空隔離區？
+{0} will be deleted for good, along with the registry backups. This cannot be undone.	{0} 將連同登錄備份一併永久刪除。此動作無法復原。
+Emptying the quarantine... 	正在清空隔離區... 
+Some files could not be deleted	有些檔案無法刪除
+They stay in quarantine:	它們仍在隔離區中：
+Notes what an installer adds, so that it can all be found again on the day you uninstall.	記錄安裝程式新增的內容，以便日後解除安裝時全部找到。
+Watching since {0}	自 {0} 起監控中
+Before you install a program	安裝程式之前
+Install your program now, start it once if you can, then come back and click Finish. You may close this app or restart the computer meanwhile.	現在安裝你的程式，如有可能請執行一次，然後回來按「完成」。期間可以關閉此應用程式或重新啟動電腦。
+Click Start watching, install the program, then click Finish. The app compares folders, registry, services, tasks and shortcuts before and after.	按「開始」，安裝程式，然後按「完成」。應用程式會比較安裝前後的資料夾、登錄、服務、工作和捷徑。
+Finish	完成
+Start watching	開始
+No monitored program yet.\n\nPrograms already installed do not need this: their leftovers are searched anyway. Monitoring only makes the search more precise.	尚無受監控的程式。\n\n已安裝的程式不需要監控：它們的殘留照樣會被尋找。監控只是讓尋找更精確。
+Monitored programs	受監控的程式
+Details	詳細資訊
+Forget	移除記錄
+Forget {0}?	移除 {0} 的記錄？
+The program stays installed, but the list of what it added is lost: its leftovers will be found less precisely. This cannot be undone.	程式仍保留安裝，但它所新增內容的清單將遺失：殘留尋找會不夠精確。此動作無法復原。
+Taking note of the current state...	正在記錄目前狀態...
+Comparing...	正在比較...
+Nothing new was found since the start.	自開始以來未發現新內容。
+Stop watching	停止監控
+Keep watching	繼續監控
+Name of the installed program:	已安裝程式的名稱：
+Save	儲存
+Every change applies and is saved at once.	每項變更都會立即生效並儲存。
+Theme	佈景主題
+Language	語言
+System follows the language of Windows (English if it is not available).	「系統」會跟隨 Windows 的語言（不支援時使用英文）。
+Interface size	介面大小
+Appearance	外觀
+Look for leftovers after each uninstall	每次解除安裝後尋找殘留
+Folders, shortcuts, registry, services and tasks. You always choose what is removed.	資料夾、捷徑、登錄、服務和工作。移除什麼始終由你選擇。
+Create a restore point before uninstalling	解除安裝前建立還原點
+Needs System Protection to be on in Windows, which allows one point per 24 hours.	需要在 Windows 中開啟系統保護，每 24 小時允許建立一個還原點。
+Uninstall without questions when possible	盡可能不詢問直接解除安裝
+Handy for several programs at once. They will not ask whether to keep your settings.	適合一次解除安裝多個程式。它們不會詢問是否保留你的設定。
+Uninstalling	解除安裝選項
+Blocked programs	已封鎖的程式
+Always start as administrator	一律以系統管理員身分啟動
+Off: the app opens without asking anything, and Windows asks for your permission the first time an action needs it.	關閉時：應用程式開啟時不會詢問，首次執行需要權限的動作時 Windows 才會請求許可。
+Restart as administrator now	立即以系統管理員身分重新啟動
+Also shows the size of folders that Windows hides from ordinary programs.	也會顯示 Windows 對一般程式隱藏的資料夾的大小。
+Restart	重新啟動
+Administrator rights	系統管理員權限
+Check for new versions automatically	自動檢查新版本
+An anonymous request to GitHub, twice a day at most. Nothing is installed without your click.	向 GitHub 傳送匿名要求，每天最多兩次。沒有你的點擊不會安裝任何內容。
+Versions	所有版本
+See what is new, update, or go back to an earlier version.	查看新功能、更新或回到較早的版本。
+Open	開啟
+Journal and backups	記錄與備份
+Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	免費開放原始碼 (MIT)。無廣告，無遙測。僅在尋找新版本時使用網際網路。
+About	關於
+Block Microsoft Edge	封鎖 Microsoft Edge
+Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge 無法再開啟，也不會隨 Windows 更新回來。其他應用程式需要的 WebView2 不受影響。
+Windows will not install it again by itself.	Windows 不會自行重新安裝它。
+Stop Windows from adding suggested apps	防止 Windows 新增建議的應用程式
+Games and apps that Windows installs without asking, for this account.	Windows 未經詢問為此帳戶安裝的遊戲和應用程式。
+Block another program	封鎖其他程式
+Right-click it in the list of programs, then Block.	在程式清單中對它按右鍵，然後選擇「封鎖」。
+See the list	查看清單
+Light	淺色
+Dark	深色
+unreadable line|unreadable lines	行無法讀取
+item added|items added	個項目已新增
+new item found.|new items found.	個新項目已找到。
+{0} to find on {1}	{1} 上還缺 {0}
+There is already enough room on {0}	{0} 上已有足夠空間
+{0} free now. How much do you need?	目前可用 {0}。你需要多少？
+The first list below is enough.	下面的第一個清單就夠了。
+Start here: what Windows recreates, and what you already set aside	從這裡開始：Windows 會重新產生的內容，以及你已放到一邊的內容
+nothing to clean	沒有可清理的內容
+{0} from the last {1} days stay.	最近 {1} 天的 {0} 會保留。
+Clean...	清理...
+What you already cleaned. Emptying it is final.	你已清理的內容。清空後無法復原。
+Then the big programs, starting with those you use the least	接著是大型程式，從你最少使用的開始
+Last use unknown	上次使用時間不明
+Last used on 	上次使用於 
+With the first list and the programs down to here, you would get the missing {0}.	加上第一個清單和到此為止的程式，就能得到所缺的 {0}。
+Tick these programs	勾選這些程式
+ You can also move a program to {0} ({1} free) and keep using it.	 你也可以將程式移到 {0}（可用 {1}）並繼續使用。
+Windows only knows the last use of programs opened from the desktop, the Start menu or Steam.	Windows 只知道從桌面、「開始」功能表或 Steam 開啟的程式的上次使用時間。
+Clean: {0}?	清理：{0}？
+{0} untouched for {1} days will be deleted for good, without going through quarantine. Files in use stay.	{1} 天內未變更的 {0} 將被永久刪除，不經過隔離區。使用中的檔案會保留。
+Stop	停止
+item in use was left.|items in use were left.	個使用中的項目已保留。
+{0} was not found	找不到 {0}
+Windows only makes one restore point per 24 hours, and there is already a recent one.	Windows 每 24 小時只建立一個還原點，且已有最近的還原點。
+this app no longer declares it	此應用程式不再宣告它
+set by your organization	由你的組織設定
+Clear	清除
+... and 	... 以及另外 
+ more	 個
+the address is not on GitHub	位址不屬於 GitHub
+no connection to GitHub	無法連線到 GitHub
+nothing is published yet	尚未發佈任何內容
+GitHub asks to wait a little: try again in an hour	GitHub 要求稍候：請一小時後再試一次
+GitHub answered with error {0}	GitHub 傳回錯誤 {0}
+too many redirections	重新導向次數過多
+the answer is too big	回應過大
+the answer cannot be read	回應無法讀取
+this version has no file to download	此版本沒有可下載的檔案
+this version has no checksum: it cannot be verified	此版本沒有總和檢查碼：無法驗證
+the file is not the one that was published	該檔案不是已發佈的檔案
+the file is not a program	該檔案不是程式
+the file announces another version	該檔案標明的是另一個版本
+the file does not have the published size	該檔案與發佈的大小不符
+Version {0} of Exile is available: click its number at the bottom left.	Exile {0} 版已可使用：按一下左下角的版本號碼。
+Check now	立即檢查
+Asking GitHub...	正在詢問 GitHub...
+Version {0} is available.	版本 {0} 已可使用。
+You have the latest version.	你使用的是最新版本。
+Could not look for versions: 	無法尋找版本：
+Exile cannot be replaced in {0}. Move Exile.exe to a folder of yours, such as Documents, then try again.	無法在 {0} 中取代 Exile。請將 Exile.exe 移到你自己的資料夾（例如「文件」），然後再試一次。
+This version will be downloaded again and will replace the current one.	將重新下載此版本並取代目前版本。
+Exile downloads it, checks it, then restarts. Your settings and the quarantine are kept.	Exile 會下載並驗證它，然後重新啟動。你的設定和隔離區會保留。
+Exile will go back to this older version, then restart. Your settings and the quarantine are kept.	Exile 將回到這個較早的版本，然後重新啟動。你的設定和隔離區會保留。
+Not installed	未安裝
+Your current version was not changed: 	你目前的版本未改變：
+Reinstall	重新安裝
+Update now	立即更新
+Go back to it	回到此版本
+What is new	新功能
+Current version	目前版本
+Latest	最新
+no file	沒有檔案
+No notes for this version.	此版本沒有說明。
+All versions	查看所有版本
+What is new in Exile {0}	Exile {0} 的新功能
