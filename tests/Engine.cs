@@ -116,7 +116,12 @@ namespace Exile
             if (Environment.GetEnvironmentVariable("GITHUB_ACTIONS") != "true") { Console.WriteLine("  seulement sur GitHub"); return; }
             Func<string, bool> has = name => Programs.Registry(false).Any(p => p.KeyName.Equals(name, StringComparison.OrdinalIgnoreCase));
             Prog edge = Programs.Registry(false).FirstOrDefault(Blocker.IsEdge);
-            if (edge == null) { Console.WriteLine("  Edge n'est pas installé ici"); return; }
+            if (edge == null)
+            {
+                Console.WriteLine("  Edge n'est pas reconnu ici. msedge.exe présent : " + File.Exists(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86) + @"\Microsoft\Edge\Application\msedge.exe"));
+                foreach (Prog p in Programs.Registry(false).Where(p => p.Name.Contains("Edge") || p.KeyName.Contains("Edge"))) Console.WriteLine("  " + p.Name + " | " + p.KeyName + " | " + p.View + " | msi " + p.IsMsi + " | système " + p.IsSystem + " | " + p.Uninstall + " | " + p.Location);
+                return;
+            }
             bool web = has("Microsoft EdgeWebView");
             string mine = Make(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\Edge\User Data\ExileTest"), "favoris.txt");
             Procs.Close(Procs.Under(new[] { edge.Location }));
