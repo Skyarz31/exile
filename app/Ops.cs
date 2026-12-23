@@ -96,7 +96,7 @@ namespace Exile
                         if (decided != null)   // annoncé dans la confirmation
                         {
                             Status(string.Format(L.T("Closing {0}...", "Fermeture de {0}..."), p.Name));
-                            await Task.Run(() => Procs.Close(Procs.Under(new[] { p.Location })));
+                            await Task.Run(() => Procs.Close(Procs.Under(new[] { Blocker.EdgeFolder(p) })));
                         }
                         bool finished = false;
                         Begin(count + string.Format(L.T("Uninstalling {0}. Follow its own window if one opens.", "Désinstallation de {0}. Suis sa propre fenêtre si elle s'ouvre."), p.Name),

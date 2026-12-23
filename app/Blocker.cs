@@ -58,7 +58,11 @@ namespace Exile
             if (code != 0) Cleaner.Log("ERROR", "edge store: " + o.Trim());
         }
 
-        public static bool IsEdge(Prog p) { return !p.IsStore && !p.IsFolder && p.KeyName.Equals("Microsoft Edge", StringComparison.OrdinalIgnoreCase); }
+        // Installé normalement, sa clé porte son nom ; par le paquet MSI des entreprises, elle porte un code et seul le nom affiché le désigne.
+        public static bool IsEdge(Prog p) { return !p.IsStore && !p.IsFolder && (p.KeyName.Equals("Microsoft Edge", StringComparison.OrdinalIgnoreCase) || p.IsMsi && p.Name.Equals("Microsoft Edge", StringComparison.OrdinalIgnoreCase)); }
+
+        // Le paquet MSI ne déclare pas de dossier : c'est toujours le même.
+        public static string EdgeFolder(Prog p) { return p.Location.Length > 0 ? p.Location : Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86) + @"\Microsoft\Edge\Application"; }
 
         // L'exe à bloquer : celui dont l'icône représente le programme, à condition qu'il soit bien dans son dossier.
         internal static string ExeOf(Prog p)
@@ -266,7 +270,7 @@ namespace Exile
             if (edge != null)   // installé : bloquer Edge le désinstalle aussi, après cette seule question
             {
                 bool already = Blocked.Any(x => x.Kind == BlockKind.Edge);
-                if (Procs.HasWindow(edge.Location)) more.Add(L.T("Edge is open: it will be closed. Finish what you are doing in it first.", "Edge est ouvert : il sera fermé. Termine d'abord ce que tu y fais."));
+                if (Procs.HasWindow(Blocker.EdgeFolder(edge))) more.Add(L.T("Edge is open: it will be closed. Finish what you are doing in it first.", "Edge est ouvert : il sera fermé. Termine d'abord ce que tu y fais."));
                 if (!Dlg.Show(already ? L.T("Uninstall?", "Désinstaller ?") : string.Format(L.T("Block {0}?", "Bloquer {0} ?"), b.Name),
                     L.T("Edge will be uninstalled.", "Edge sera désinstallé.") + " " + BlockText(b) + "\n\n"
                     + L.T("Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.", "Exporte d'abord les favoris et mots de passe que tu n'as que dans Edge. Tu peux le débloquer quand tu veux dans Réglages, mais il faudra le réinstaller toi-même."),

@@ -124,14 +124,14 @@ namespace Exile
             }
             bool web = has("Microsoft EdgeWebView");
             string mine = Make(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\Edge\User Data\ExileTest"), "favoris.txt");
-            Procs.Close(Procs.Under(new[] { edge.Location }));
+            string folder = Blocker.EdgeFolder(edge); Procs.Close(Procs.Under(new[] { folder }));
             UninstallCommand cmd = UninstallCommand.For(edge, true); var sw = Stopwatch.StartNew(); string o;
             int code = Runner.Run(edge, cmd, () => sw.ElapsedMilliseconds > 180000, out o);
             bool gone = !Programs.EntryExists(edge);
             Console.WriteLine("  Edge " + edge.Version + " : " + (gone ? "désinstallé" : "refusé") + ", code " + code + ", " + sw.ElapsedMilliseconds + " ms, " + cmd.Shown);
             Ok(sw.ElapsedMilliseconds < 180000, "le désinstalleur d'Edge rend la main");
             Ok(gone || code != 0, "Edge désinstallé, ou refus annoncé", code);
-            Ok(gone == !File.Exists(Path.Combine(edge.Location, "msedge.exe")), "l'entrée d'Edge dit vrai");
+            Ok(gone == !File.Exists(Path.Combine(folder, "msedge.exe")), "l'entrée d'Edge dit vrai");
             Eq(has("Microsoft EdgeWebView"), web, "WebView2 intact");
             Ok(File.Exists(Path.Combine(mine, "favoris.txt")), "données de l'utilisateur gardées");
         }
@@ -154,6 +154,10 @@ namespace Exile
                 UninstallCommand ask = UninstallCommand.For(edgeProg, false), quiet = UninstallCommand.For(edgeProg, true);
                 Ok(!ask.Quiet && !ask.Args.Contains("--force-uninstall") && quiet.Quiet && quiet.Args.EndsWith("--system-level --force-uninstall") && !quiet.Args.Contains("--delete-profile"), "Edge : désinstallation sans questions, données gardées", quiet.Args);
                 Ok(!UninstallCommand.For(new Prog { Name = "WebView2", KeyName = "Microsoft EdgeWebView", Uninstall = edgeProg.Uninstall }, true).Args.Contains("--force-uninstall"), "WebView2 : jamais forcé");
+                var msi = new Prog { Name = "Microsoft Edge", KeyName = "{4548FEBB-FD78-3DE7-8183-817A095E9DB7}", IsMsi = true, Uninstall = "MsiExec.exe /X{4548FEBB-FD78-3DE7-8183-817A095E9DB7}" };
+                Ok(Blocker.IsEdge(msi) && Blocker.For(msi).Kind == BlockKind.Edge && Blocker.EdgeFolder(msi).EndsWith(@"\Microsoft\Edge\Application"), "Edge installé par MSI reconnu");
+                Ok(!Blocker.IsEdge(new Prog { Name = "Microsoft Edge", KeyName = "Faux" }) && !Blocker.IsEdge(new Prog { Name = "Microsoft Edge WebView2 Runtime", KeyName = "{1}", IsMsi = true }), "un autre programme n'est pas Edge");
+                quiet = UninstallCommand.For(msi, true); Ok(quiet.Quiet && quiet.Args.Contains("/passive") && !quiet.Args.Contains("--force"), "Edge par MSI : sans questions", quiet.Args);
                 Blocker.Block(edge); Blocker.Block(edge);
                 string tool = Value(ifeo + "msedge.exe", "Debugger") as string;
                 Ok(tool != null && File.Exists(tool) && tool.StartsWith(Environment.SystemDirectory, StringComparison.OrdinalIgnoreCase), "Edge détourné vers un outil de System32", tool);
