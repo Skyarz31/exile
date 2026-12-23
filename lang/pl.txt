@@ -417,7 +417,15 @@ Journal and backups	Dziennik i kopie zapasowe
 Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	Darmowy i otwarty (MIT). Bez reklam i telemetrii. Internet służy tylko do szukania nowych wersji.
 About	Informacje
 Block Microsoft Edge	Zablokuj Microsoft Edge
-Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge nie może się już otworzyć ani wrócić z aktualizacją Windows. WebView2, potrzebny innym aplikacjom, pozostaje nietknięty.
+Edge will be uninstalled.	Edge zostanie odinstalowany.
+Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.	Najpierw wyeksportuj ulubione i hasła, które masz tylko w Edge. W każdej chwili możesz go odblokować w Ustawieniach, ale trzeba będzie zainstalować go ponownie samodzielnie.
+Edge is open: it will be closed. Finish what you are doing in it first.	Edge jest otwarty i zostanie zamknięty. Najpierw dokończ to, co w nim robisz.
+Block and uninstall	Zablokuj i odinstaluj
+Closing {0}...	Zamykanie {0}...
+Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge jest zablokowany i już się nie otworzy. Windows odmówił jednak jego odinstalowania, co często zdarza się poza Europą.
+Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge zostaje odinstalowany i nie może się już otworzyć ani wrócić z aktualizacją Windows. WebView2, potrzebny innym aplikacjom, pozostaje nietknięty.
+Edge is still installed	Edge jest nadal zainstalowany
+It is blocked and cannot open, but it still takes up space.	Jest zablokowany i nie może się otworzyć, ale nadal zajmuje miejsce.
 Windows will not install it again by itself.	Windows nie zainstaluje jej ponownie sam.
 Stop Windows from adding suggested apps	Nie pozwalaj Windows dodawać sugerowanych aplikacji
 Games and apps that Windows installs without asking, for this account.	Gry i aplikacje instalowane przez Windows bez pytania, dla tego konta.

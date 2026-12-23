@@ -84,6 +84,65 @@ namespace Exile
             return w.All.First(p => p.Name == Id);
         }
 
+        // Bloquer Edge le désinstalle : tout le parcours, avec un FAUX Edge. Le vrai peut être sur cet ordinateur et dans la même liste :
+        // chaque étape vérifie d'abord que l'appli vise le faux, et s'arrête sinon.
+        static void Edge(string dir)
+        {
+            const string key = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge";
+            using (RegistryKey there = Registry.CurrentUser.OpenSubKey(key)) if (there != null) { Console.WriteLine("  Edge : une entrée existe déjà pour ce compte, parcours non testé"); return; }
+            string root = @"Software\" + Id + "-edge", bat = Path.Combine(Cleaner.DataDir, "setup.bat"), args = Path.Combine(Cleaner.DataDir, "args.txt");
+            Blocker.TestRoot = root; Settings.Set("scanAfter", false);
+            try
+            {
+                Directory.CreateDirectory(dir);
+                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(key)) { k.SetValue("DisplayName", "Microsoft Edge"); k.SetValue("UninstallString", "\"" + bat + "\" --uninstall --system-level"); k.SetValue("InstallLocation", dir); }
+                var fake = new Prog { Name = "Microsoft Edge", KeyName = "Microsoft Edge", Hive = RegistryHive.CurrentUser, View = RegistryView.Registry64, Uninstall = "\"" + bat + "\" --uninstall --system-level", Location = dir, Folder = dir, SourceKey = "srcUser" };
+                Func<Prog[], bool> only = delegate(Prog[] list)
+                {
+                    if (!Until(() => !w.Loading && !w.Busy, 30000)) return false;
+                    w.All = list.ToList(); w.Blocked = Blocker.List(); w.Notify();   // et non les blocages réels de cet ordinateur
+                    return w.InstalledEdge() == list.FirstOrDefault();
+                };
+                Func<bool> blocked = () => Blocker.List().Any(b => b.Kind == BlockKind.Edge);
+                w.Go("settings"); Pump(200);
+
+                // pas installé : simple blocage
+                if (!only(new Prog[0])) { Ok(false, "Edge : liste vide"); return; }
+                w.All = new List<Prog> { new Prog { Name = "Autre", KeyName = "Autre" } };
+                Expect("Rien n'est supprimé", "Annuler"); w.BlockEdge(); Pump(300);
+                Ok(!blocked(), "Edge absent : annuler ne bloque rien");
+
+                // annulé
+                if (!only(new[] { fake })) { Ok(false, "Edge : pas le faux"); return; }
+                File.WriteAllText(bat, "@echo %*> \"" + args + "\"\r\n@exit 93\r\n", Encoding.ASCII);
+                Expect("Edge sera désinstallé", "Annuler"); w.BlockEdge(); Pump(500);
+                Ok(!blocked() && !File.Exists(args), "Edge : annuler ne fait rien");
+
+                // Windows refuse : bloqué quand même, et l'appli le dit
+                if (!only(new[] { fake })) { Ok(false, "Edge : pas le faux"); return; }
+                Expect("Bloquer Microsoft Edge ?", "Bloquer et désinstaller"); Expect("Windows a refusé de le désinstaller", "Fermer");
+                w.BlockEdge();
+                Ok(Until(() => script.Count == 0 && !w.Busy, 20000), "Edge : refus signalé");
+                Ok(File.Exists(args) && File.ReadAllText(args).Contains("--uninstall --system-level --force-uninstall"), "Edge : désinstalleur lancé sans questions");
+                Ok(blocked() && Programs.EntryExists(fake), "Edge : refusé mais bloqué");
+
+                // déjà bloqué, encore installé : proposé dans Réglages, et cette fois ça marche
+                if (!only(new[] { fake })) { Ok(false, "Edge : pas le faux"); return; }
+                Pump(200); Ok(Texts(w).Contains("Edge est encore installé"), "Edge : encore installé, dit dans Réglages");
+                File.WriteAllText(bat, "@reg delete \"HKCU\\" + key + "\" /f >nul\r\n", Encoding.ASCII);
+                Expect("Désinstaller ?", "Désinstaller"); w.BlockEdge();
+                Ok(Until(() => script.Count == 0 && !w.Busy && !Programs.EntryExists(fake), 20000), "Edge : désinstallé");
+                Ok(Until(() => !w.Loading, 30000) && blocked() && Settings.Get("exiled", "").Contains("Microsoft Edge"), "Edge : désinstallé, bloqué et surveillé");
+                Blocker.Unblock(Blocker.List().First(b => b.Kind == BlockKind.Edge)); Ok(!blocked(), "Edge : débloqué");
+            }
+            finally
+            {
+                Blocker.TestRoot = ""; Settings.Set("scanAfter", true); Settings.Set("exiled", "");
+                Registry.CurrentUser.DeleteSubKeyTree(key, false); Registry.CurrentUser.DeleteSubKeyTree(root, false);
+                w.Blocked = new List<BlockItem>();
+            }
+        }
+
         [STAThread]
         static int Main(string[] a)
         {
@@ -146,6 +205,8 @@ namespace Exile
                 Expect("supprimés définitivement", "Supprimer définitivement");
                 Press(Find(w, "Tout vider"));
                 Ok(Until(() => script.Count == 0 && !w.Busy && w.Batches.Count == 0, 10000), "quarantaine vidée");
+
+                Edge(Path.Combine(tmp, "Edge")); w.Reload(); Ok(Until(() => !w.Loading, 30000), "liste relue");
 
                 // 5. réglages : langue, taille et thèmes à chaud, sans perdre la liste
                 int n = w.All.Count;

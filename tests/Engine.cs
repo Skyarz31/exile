@@ -45,7 +45,7 @@ namespace Exile
             var sw = Stopwatch.StartNew();
             try
             {
-                if (a[1] == "units") Units(); else if (a[1] == "flow") Flow(); else if (a[1] == "monitor") Watch(); else if (a[1] == "move") Move(); else if (a[1] == "safety") Safety(); else if (a[1] == "quarantine") Batches(); else if (a[1] == "extras") Extras();
+                if (a[1] == "units") Units(); else if (a[1] == "flow") Flow(); else if (a[1] == "monitor") Watch(); else if (a[1] == "move") Move(); else if (a[1] == "safety") Safety(); else if (a[1] == "quarantine") Batches(); else if (a[1] == "extras") Extras(); else if (a[1] == "edge") RealEdge();
             }
             catch (Exception ex) { fails++; Console.WriteLine("  EXCEPTION " + ex); }
             finally { try { Fs.Delete(work); } catch (Exception ex) { Console.WriteLine("  cleanup: " + ex.Message); } }
@@ -109,6 +109,28 @@ namespace Exile
 
         static object Value(string key, string name) { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(key)) return k == null ? null : k.GetValue(name); }
 
+        // Le vrai désinstalleur d'Edge, sur une machine jetable de GitHub et nulle part ailleurs. Selon la région, Windows accepte ou refuse :
+        // les deux sont normaux. Ce qui compte : l'appli sait lequel, WebView2 reste, et les données de l'utilisateur aussi.
+        static void RealEdge()
+        {
+            if (Environment.GetEnvironmentVariable("GITHUB_ACTIONS") != "true") { Console.WriteLine("  seulement sur GitHub"); return; }
+            Func<string, bool> has = name => Programs.Registry(false).Any(p => p.KeyName.Equals(name, StringComparison.OrdinalIgnoreCase));
+            Prog edge = Programs.Registry(false).FirstOrDefault(Blocker.IsEdge);
+            if (edge == null) { Console.WriteLine("  Edge n'est pas installé ici"); return; }
+            bool web = has("Microsoft EdgeWebView");
+            string mine = Make(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\Edge\User Data\ExileTest"), "favoris.txt");
+            Procs.Close(Procs.Under(new[] { edge.Location }));
+            UninstallCommand cmd = UninstallCommand.For(edge, true); var sw = Stopwatch.StartNew(); string o;
+            int code = Runner.Run(edge, cmd, () => sw.ElapsedMilliseconds > 180000, out o);
+            bool gone = !Programs.EntryExists(edge);
+            Console.WriteLine("  Edge " + edge.Version + " : " + (gone ? "désinstallé" : "refusé") + ", code " + code + ", " + sw.ElapsedMilliseconds + " ms, " + cmd.Shown);
+            Ok(sw.ElapsedMilliseconds < 180000, "le désinstalleur d'Edge rend la main");
+            Ok(gone || code != 0, "Edge désinstallé, ou refus annoncé", code);
+            Ok(gone == !File.Exists(Path.Combine(edge.Location, "msedge.exe")), "l'entrée d'Edge dit vrai");
+            Eq(has("Microsoft EdgeWebView"), web, "WebView2 intact");
+            Ok(File.Exists(Path.Combine(mine, "favoris.txt")), "données de l'utilisateur gardées");
+        }
+
         static void Blocking()
         {
             string root = @"Software\" + Id + "-block"; Blocker.TestRoot = root;
@@ -122,6 +144,11 @@ namespace Exile
                 BlockItem edge = Blocker.For(edgeProg);
                 Ok(edge.Kind == BlockKind.Edge && edge.Target == "msedge.exe", "Edge reconnu");
                 Ok(!Blocker.IsEdge(new Prog { Name = "Microsoft Edge WebView2 Runtime", KeyName = "Microsoft EdgeWebView" }) && !Blocker.IsEdge(new Prog { Name = "Microsoft Edge Update", KeyName = "Microsoft Edge Update" }), "WebView2 et Edge Update ne sont pas Edge");
+                Ok(Blocker.For(new Prog { Name = "Microsoft Edge", IsStore = true, StoreFamily = "Microsoft.MicrosoftEdge.Stable_8wekyb3d8bbwe" }).Kind == BlockKind.Edge, "la coquille d'Edge du Store, c'est Edge");
+                edgeProg.Uninstall = "\"C:\\nexiste pas\\setup.exe\" --uninstall --msedge --system-level";
+                UninstallCommand ask = UninstallCommand.For(edgeProg, false), quiet = UninstallCommand.For(edgeProg, true);
+                Ok(!ask.Quiet && !ask.Args.Contains("--force-uninstall") && quiet.Quiet && quiet.Args.EndsWith("--system-level --force-uninstall") && !quiet.Args.Contains("--delete-profile"), "Edge : désinstallation sans questions, données gardées", quiet.Args);
+                Ok(!UninstallCommand.For(new Prog { Name = "WebView2", KeyName = "Microsoft EdgeWebView", Uninstall = edgeProg.Uninstall }, true).Args.Contains("--force-uninstall"), "WebView2 : jamais forcé");
                 Blocker.Block(edge); Blocker.Block(edge);
                 string tool = Value(ifeo + "msedge.exe", "Debugger") as string;
                 Ok(tool != null && File.Exists(tool) && tool.StartsWith(Environment.SystemDirectory, StringComparison.OrdinalIgnoreCase), "Edge détourné vers un outil de System32", tool);
@@ -221,7 +248,7 @@ namespace Exile
                 Ok(Fails(delegate { Updates.Download(list[2], target, null, stop.Token); }).Length > 0 && !File.Exists(tmp), "annulation");
             }
             finally { Updates.Fake = null; }
-            Ok(WhatsNew.Embedded("fr").Contains("Première") && WhatsNew.Embedded("de").Contains("First") && WhatsNew.Embedded("en") == WhatsNew.Embedded("ko"), "notes embarquées dans l'exe");
+            Ok(WhatsNew.Embedded("en").Length > 40 && WhatsNew.Embedded("fr").Length > 40 && WhatsNew.Embedded("fr") != WhatsNew.Embedded("en") && WhatsNew.Embedded("en") == WhatsNew.Embedded("ko"), "notes embarquées dans l'exe");
         }
 
         // ================================================================ petites fonctions

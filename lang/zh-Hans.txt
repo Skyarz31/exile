@@ -417,7 +417,15 @@ Journal and backups	日志与备份
 Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	免费开源 (MIT)。无广告，无遥测。仅在查找新版本时使用互联网。
 About	关于
 Block Microsoft Edge	阻止 Microsoft Edge
-Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge 无法再打开，也不会随 Windows 更新回来。其他应用需要的 WebView2 不受影响。
+Edge will be uninstalled.	Edge 将被卸载。
+Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.	请先导出仅保存在 Edge 中的收藏夹和密码。你可以随时在设置中解除阻止，但需要自己重新安装 Edge。
+Edge is open: it will be closed. Finish what you are doing in it first.	Edge 正在运行，将被关闭。请先完成你在其中的操作。
+Block and uninstall	阻止并卸载
+Closing {0}...	正在关闭 {0}...
+Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge 已被阻止，无法再打开。但 Windows 拒绝卸载它，这在欧洲以外很常见。
+Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge 会被卸载，无法再打开，也不会随 Windows 更新回来。其他应用需要的 WebView2 不受影响。
+Edge is still installed	Edge 仍处于安装状态
+It is blocked and cannot open, but it still takes up space.	它已被阻止，无法打开，但仍占用空间。
 Windows will not install it again by itself.	Windows 不会自行重新安装它。
 Stop Windows from adding suggested apps	阻止 Windows 添加推荐的应用
 Games and apps that Windows installs without asking, for this account.	Windows 未经询问为此账户安装的游戏和应用。

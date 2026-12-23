@@ -417,7 +417,15 @@ Journal and backups	Журнал и резервные копии
 Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	Бесплатно, с открытым кодом (MIT). Без рекламы и телеметрии. Интернет нужен только для поиска новых версий.
 About	О программе
 Block Microsoft Edge	Заблокировать Microsoft Edge
-Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge больше не сможет открыться или вернуться с обновлением Windows. WebView2, нужный другим приложениям, не затрагивается.
+Edge will be uninstalled.	Edge будет удалён.
+Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.	Сначала экспортируйте избранное и пароли, которые есть только в Edge. Разблокировать его можно в любой момент в настройках, но устанавливать придётся заново самостоятельно.
+Edge is open: it will be closed. Finish what you are doing in it first.	Edge открыт и будет закрыт. Сначала завершите то, что вы в нём делаете.
+Block and uninstall	Заблокировать и удалить
+Closing {0}...	Закрывается {0}...
+Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge заблокирован и больше не откроется. Но Windows отказалась его удалять: за пределами Европы это обычное дело.
+Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge удаляется и больше не сможет открыться или вернуться с обновлением Windows. WebView2, нужный другим приложениям, не затрагивается.
+Edge is still installed	Edge всё ещё установлен
+It is blocked and cannot open, but it still takes up space.	Он заблокирован и не может открыться, но всё ещё занимает место.
 Windows will not install it again by itself.	Windows не установит его снова сама.
 Stop Windows from adding suggested apps	Запретить Windows добавлять рекомендуемые приложения
 Games and apps that Windows installs without asking, for this account.	Игры и приложения, которые Windows ставит без спроса, для этой учётной записи.

@@ -64,6 +64,11 @@ namespace Exile
                 c.Args = Regex.Replace(c.Args, @"/I\s*(?=\{)", "/X", RegexOptions.IgnoreCase);
                 if (quiet && !Regex.IsMatch(c.Args, @"/(q|passive)", RegexOptions.IgnoreCase)) { c.Args += " /passive /norestart"; c.Quiet = true; }
             }
+            else if (quiet && !c.Quiet && Blocker.IsEdge(p))   // Edge ne déclare pas son mode silencieux ; ses favoris et mots de passe ne sont effacés que par "--delete-profile"
+            {
+                if (c.Args.IndexOf("--force-uninstall", StringComparison.OrdinalIgnoreCase) < 0) c.Args = (c.Args + " --force-uninstall").Trim();
+                c.Quiet = true;
+            }
             else if (quiet && !c.Quiet && !raw.Contains("://"))
             {
                 string sw = SilentSwitch(c.Exe);
@@ -219,6 +224,14 @@ namespace Exile
                 else pr.Dispose();
             }
             return res;
+        }
+
+        // Un programme de ce dossier a-t-il une fenêtre ouverte ? (Edge garde des processus invisibles même fermé)
+        public static bool HasWindow(string folder)
+        {
+            bool any = false;
+            foreach (Process p in Under(new[] { folder })) { try { any |= p.MainWindowHandle != IntPtr.Zero; } catch { } p.Dispose(); }
+            return any;
         }
 
         // Demande poliment la fermeture, puis force au bout de 4 secondes.

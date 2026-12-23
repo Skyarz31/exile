@@ -417,7 +417,15 @@ Journal and backups	記錄與備份
 Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	免費開放原始碼 (MIT)。無廣告，無遙測。僅在尋找新版本時使用網際網路。
 About	關於
 Block Microsoft Edge	封鎖 Microsoft Edge
-Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge 無法再開啟，也不會隨 Windows 更新回來。其他應用程式需要的 WebView2 不受影響。
+Edge will be uninstalled.	Edge 將被解除安裝。
+Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.	請先匯出僅儲存在 Edge 中的我的最愛和密碼。你可以隨時在設定中解除封鎖，但需要自行重新安裝 Edge。
+Edge is open: it will be closed. Finish what you are doing in it first.	Edge 正在執行，將被關閉。請先完成你在其中的操作。
+Block and uninstall	封鎖並解除安裝
+Closing {0}...	正在關閉 {0}...
+Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge 已被封鎖，無法再開啟。但 Windows 拒絕解除安裝它，這在歐洲以外很常見。
+Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge 會被解除安裝，無法再開啟，也不會隨 Windows 更新回來。其他應用程式需要的 WebView2 不受影響。
+Edge is still installed	Edge 仍處於安裝狀態
+It is blocked and cannot open, but it still takes up space.	它已被封鎖，無法開啟，但仍占用空間。
 Windows will not install it again by itself.	Windows 不會自行重新安裝它。
 Stop Windows from adding suggested apps	防止 Windows 新增建議的應用程式
 Games and apps that Windows installs without asking, for this account.	Windows 未經詢問為此帳戶安裝的遊戲和應用程式。

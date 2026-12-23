@@ -417,7 +417,15 @@ Journal and backups	Diario e backup
 Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	Gratuito e open source (MIT). Niente pubblicità, niente telemetria. Internet serve solo a cercare nuove versioni.
 About	Informazioni
 Block Microsoft Edge	Blocca Microsoft Edge
-Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge non può più aprirsi né tornare con un aggiornamento di Windows. WebView2, necessario ad altre app, non viene toccato.
+Edge will be uninstalled.	Edge verrà disinstallato.
+Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.	Esporta prima i preferiti e le password che hai solo in Edge. Puoi sbloccarlo quando vuoi nelle Impostazioni, ma dovrai reinstallarlo tu.
+Edge is open: it will be closed. Finish what you are doing in it first.	Edge è aperto: verrà chiuso. Finisci prima quello che stai facendo.
+Block and uninstall	Blocca e disinstalla
+Closing {0}...	Chiusura di {0}...
+Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge è bloccato: non può più aprirsi. Ma Windows ha rifiutato di disinstallarlo, cosa comune fuori dall'Europa.
+Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge viene disinstallato e non può più aprirsi né tornare con un aggiornamento di Windows. WebView2, necessario ad altre app, non viene toccato.
+Edge is still installed	Edge è ancora installato
+It is blocked and cannot open, but it still takes up space.	È bloccato e non può aprirsi, ma occupa ancora spazio.
 Windows will not install it again by itself.	Windows non la reinstallerà da solo.
 Stop Windows from adding suggested apps	Impedisci a Windows di aggiungere app suggerite
 Games and apps that Windows installs without asking, for this account.	Giochi e app che Windows installa senza chiedere, per questo account.

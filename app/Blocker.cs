@@ -46,6 +46,18 @@ namespace Exile
         static RegistryKey Base() { return TestRoot.Length > 0 ? Registry.CurrentUser.CreateSubKey(TestRoot) : RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64); }
         static string Stopper { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "systray.exe"); } }
 
+        // La coquille d'Edge dans les applis du Store : elle porte le même nom, et la bloquer veut dire bloquer Edge.
+        const string EdgeStore = "Microsoft.MicrosoftEdge.Stable";
+        public static bool IsEdgeStore(Prog p) { return p.IsStore && p.StoreFamily.StartsWith(EdgeStore + "_", StringComparison.OrdinalIgnoreCase); }
+
+        // Le désinstalleur d'Edge laisse parfois cette coquille : sans elle, Edge ne figure plus nulle part. Un échec est sans gravité.
+        public static void DropEdgeStore()
+        {
+            if (TestRoot.Length > 0) return;
+            string o; int code = Cleaner.Exec("powershell.exe", "-NoProfile -NonInteractive -Command \"Get-AppxPackage -Name " + EdgeStore + " | Remove-AppxPackage\"", out o, 60000);
+            if (code != 0) Cleaner.Log("ERROR", "edge store: " + o.Trim());
+        }
+
         public static bool IsEdge(Prog p) { return !p.IsStore && !p.IsFolder && p.KeyName.Equals("Microsoft Edge", StringComparison.OrdinalIgnoreCase); }
 
         // L'exe à bloquer : celui dont l'icône représente le programme, à condition qu'il soit bien dans son dossier.
@@ -70,7 +82,7 @@ namespace Exile
 
         public static BlockItem For(Prog p)
         {
-            if (IsEdge(p)) return new BlockItem { Kind = BlockKind.Edge, Name = p.Name, Target = EdgeExe };
+            if (IsEdge(p) || IsEdgeStore(p)) return new BlockItem { Kind = BlockKind.Edge, Name = p.Name, Target = EdgeExe };
             if (p.IsStore) return p.StoreFamily.Length == 0 || p.IsProtected || p.IsSystem ? null : new BlockItem { Kind = BlockKind.Store, Name = p.Name, Target = p.StoreFamily };
             if (p.IsFolder || p.IsUpdate || p.IsSystem || p.Broken) return null;
             string exe = ExeOf(p);
@@ -241,11 +253,27 @@ namespace Exile
         public void Block(Prog p) { BlockItem b = Blocker.For(p); if (b != null) Block(b, "block", "programs", Id(p)); }
         public void BlockEdge() { Block(new BlockItem { Kind = BlockKind.Edge, Name = "Microsoft Edge", Target = Blocker.EdgeExe }, "edge", "settings", ""); }
 
+        // Edge tel qu'il est installé maintenant, ou null.
+        public Prog InstalledEdge() { return All.FirstOrDefault(p => Blocker.IsEdge(p) && Programs.EntryExists(p)); }
+
         void Block(BlockItem b, string verb, string onPage, string id)
         {
             if (Busy || !BlockAllowed(b) || NeedAdmin(verb, onPage, new[] { id })) return;
+            if (b.Kind == BlockKind.Edge && All.Count == 0) { pending = new Resume { Verb = "edge", Page = onPage }; return; }   // liste pas encore lue : on ne sait pas s'il est installé
             var more = new List<string>();
             if (b.Kind == BlockKind.Edge && Blocker.EdgeIsDefault()) more.Add(L.T("Edge is your default browser: choose another one in the Windows settings, otherwise links will no longer open.", "Edge est ton navigateur par défaut : choisis-en un autre dans les paramètres de Windows, sinon les liens ne s'ouvriront plus."));
+            Prog edge = b.Kind == BlockKind.Edge ? InstalledEdge() : null;
+            if (edge != null)   // installé : bloquer Edge le désinstalle aussi, après cette seule question
+            {
+                bool already = Blocked.Any(x => x.Kind == BlockKind.Edge);
+                if (Procs.HasWindow(edge.Location)) more.Add(L.T("Edge is open: it will be closed. Finish what you are doing in it first.", "Edge est ouvert : il sera fermé. Termine d'abord ce que tu y fais."));
+                if (!Dlg.Show(already ? L.T("Uninstall?", "Désinstaller ?") : string.Format(L.T("Block {0}?", "Bloquer {0} ?"), b.Name),
+                    L.T("Edge will be uninstalled.", "Edge sera désinstallé.") + " " + BlockText(b) + "\n\n"
+                    + L.T("Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.", "Exporte d'abord les favoris et mots de passe que tu n'as que dans Edge. Tu peux le débloquer quand tu veux dans Réglages, mais il faudra le réinstaller toi-même."),
+                    more, already ? L.T("Uninstall", "Désinstaller") : L.T("Block and uninstall", "Bloquer et désinstaller"), true)) return;
+                Uninstall(new List<Prog> { edge }, false, new UninstallOptions { RestorePoint = Settings.RestorePoint, Quiet = true, Block = true });
+                return;
+            }
             if (!Dlg.Show(string.Format(L.T("Block {0}?", "Bloquer {0} ?"), b.Name), BlockText(b) + "\n\n" + L.T("Nothing is deleted, and you can unblock it at any time in Settings.", "Rien n'est supprimé, et tu peux le débloquer quand tu veux dans Réglages."), more, L.T("Block", "Bloquer"), false)) return;
             SetBlocked(b, true);
         }
@@ -268,6 +296,6 @@ namespace Exile
         public void Unblock(BlockItem b, string onPage) { if (!Busy && !NeedAdmin("", onPage, null)) SetBlocked(b, false); }
         public static void Remember(string name) { Settings.Set("exiled", string.Join("|", Exiled.Concat(new[] { name.Replace("|", " ") }).Distinct().ToArray())); }
         static void Forgotten(string name) { Settings.Set("exiled", string.Join("|", Exiled.Where(s => s != name.Replace("|", " ")).ToArray())); }
-        public Prog CameBack() { List<string> l = Exiled; return l.Count == 0 ? null : All.FirstOrDefault(p => l.Contains(p.Name.Replace("|", " ")) && IsBlocked(p)); }
+        public Prog CameBack() { List<string> l = Exiled; return l.Count == 0 ? null : All.FirstOrDefault(p => l.Contains(p.Name.Replace("|", " ")) && IsBlocked(p) && !Blocker.IsEdgeStore(p)); }
     }
 }

@@ -28,7 +28,7 @@ namespace Exile
 {
     static class App
     {
-        public const string Version = "0.9.0";   // seule source du numéro : build.ps1, l'exe et le workflow de publication le lisent ici
+        public const string Version = "0.9.1";   // seule source du numéro : build.ps1, l'exe et le workflow de publication le lisent ici
         public static ImageSource Icon;
 
         [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);

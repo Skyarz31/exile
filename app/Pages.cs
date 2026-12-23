@@ -623,8 +623,10 @@ namespace Exile
         {
             blocked.Children.Clear();
             BlockItem edge = Main.Blocked.FirstOrDefault(b => b.Kind == BlockKind.Edge);
-            blocked.Children.Add(Ui.Row(L.T("Block Microsoft Edge", "Bloquer Microsoft Edge"), L.T("Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.", "Edge ne peut plus s'ouvrir ni revenir avec une mise à jour de Windows. WebView2, dont d'autres applis ont besoin, n'est pas touché."),
+            blocked.Children.Add(Ui.Row(L.T("Block Microsoft Edge", "Bloquer Microsoft Edge"), L.T("Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.", "Edge est désinstallé, et ne peut plus s'ouvrir ni revenir avec une mise à jour de Windows. WebView2, dont d'autres applis ont besoin, n'est pas touché."),
                 Ui.Switch(edge != null, delegate(bool on) { if (on) Main.BlockEdge(); else Main.Unblock(edge, "settings"); Dispatcher.BeginInvoke(new Action(FillBlocked)); })));   // refusé ou annulé : l'interrupteur revient à l'état réel
+            if (edge != null && Main.InstalledEdge() != null)   // bloqué avant cette version, remis par Windows, ou désinstallation refusée
+                blocked.Children.Add(Ui.Row(L.T("Edge is still installed", "Edge est encore installé"), L.T("It is blocked and cannot open, but it still takes up space.", "Il est bloqué et ne peut pas s'ouvrir, mais il prend encore de la place."), Ui.Button(L.T("Uninstall", "Désinstaller"), null, "SzButton", delegate { Main.BlockEdge(); })));
             foreach (BlockItem each in Main.Blocked.Where(b => b.Kind != BlockKind.Edge))
             {
                 BlockItem b = each;

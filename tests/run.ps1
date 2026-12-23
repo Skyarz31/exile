@@ -9,19 +9,25 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $out = Join-Path $env:TEMP 'exile-tests'
 New-Item -ItemType Directory -Force $out | Out-Null
-function Build-Test([string]$file, [string]$class) {
-    $exe = Join-Path $out "$class.exe"
-    & (Join-Path $root 'build.ps1') -Out $exe -Main "Exile.$class" -Extra (Join-Path $PSScriptRoot $file) | Out-Host
-    return $exe
+$sources = @{ EngineTests = 'Engine.cs'; Clicks = 'Clicks.cs' }
+if ($Screens) { $sources['Screens'] = 'Screens.cs' }
+$builds = foreach ($class in $sources.Keys) {   # compilés en même temps
+    $log = Join-Path $out "build-$class.txt"
+    $p = Start-Process powershell.exe "-NoProfile -ExecutionPolicy Bypass -File `"$(Join-Path $root 'build.ps1')`" -Out `"$(Join-Path $out "$class.exe")`" -Main Exile.$class -Extra `"$(Join-Path $PSScriptRoot $sources[$class])`"" -PassThru -WindowStyle Hidden -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+    $null = $p.Handle
+    @{ Process = $p; Log = $log }
 }
-
-$engine = Build-Test 'Engine.cs' 'EngineTests'
-$clicks = Build-Test 'Clicks.cs' 'Clicks'
+foreach ($b in $builds) {
+    $b.Process.WaitForExit()
+    Get-Content $b.Log, "$($b.Log).err" -Encoding UTF8 | Out-Host
+    if ($b.Process.ExitCode -ne 0) { throw 'La compilation des tests a échoué' }
+}
+$engine = Join-Path $out 'EngineTests.exe'; $clicks = Join-Path $out 'Clicks.exe'; $shots = Join-Path $out 'Screens.exe'
 $jobs = @()
 foreach ($group in 'units', 'flow', 'monitor', 'move', 'safety', 'quarantine', 'extras') { $jobs += , @($engine, "`"$out`" $group", $group) }   # groupes indépendants : en parallèle
+if ($env:GITHUB_ACTIONS -eq 'true') { $jobs += , @($engine, "`"$out`" edge", 'edge') }   # désinstalle vraiment Edge : machine jetable seulement
 $jobs += , @($clicks, "`"$out`"", 'clicks')
 if ($Screens) {
-    $shots = Build-Test 'Screens.cs' 'Screens'
     foreach ($theme in 'dark', 'light', 'vice', 'langs') { $jobs += , @($shots, "`"$out\shots\$theme`" $theme 20000", "screens-$theme") }
 }
 $running = foreach ($j in $jobs) {

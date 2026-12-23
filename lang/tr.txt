@@ -417,7 +417,15 @@ Journal and backups	Günlük ve yedekler
 Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	Ücretsiz ve açık kaynak (MIT). Reklam yok, telemetri yok. İnternet yalnızca yeni sürüm aramak için kullanılır.
 About	Hakkında
 Block Microsoft Edge	Microsoft Edge'i engelle
-Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge artık açılamaz ve bir Windows güncellemesiyle geri gelemez. Diğer uygulamaların ihtiyaç duyduğu WebView2'ye dokunulmaz.
+Edge will be uninstalled.	Edge kaldırılacak.
+Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.	Önce yalnızca Edge'de bulunan sık kullanılanları ve parolaları dışa aktarın. Engeli istediğiniz zaman Ayarlar'dan kaldırabilirsiniz, ancak Edge'i kendiniz yeniden yüklemeniz gerekir.
+Edge is open: it will be closed. Finish what you are doing in it first.	Edge açık: kapatılacak. Önce içinde yaptığınız işi bitirin.
+Block and uninstall	Engelle ve kaldır
+Closing {0}...	{0} kapatılıyor...
+Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge engellendi: artık açılamaz. Ancak Windows kaldırılmasını reddetti; bu, Avrupa dışında sık görülür.
+Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge kaldırılır, artık açılamaz ve bir Windows güncellemesiyle geri gelemez. Diğer uygulamaların ihtiyaç duyduğu WebView2'ye dokunulmaz.
+Edge is still installed	Edge hâlâ yüklü
+It is blocked and cannot open, but it still takes up space.	Engellendi ve açılamıyor, ancak hâlâ yer kaplıyor.
 Windows will not install it again by itself.	Windows onu kendiliğinden yeniden yüklemez.
 Stop Windows from adding suggested apps	Windows'un önerilen uygulamaları eklemesini engelle
 Games and apps that Windows installs without asking, for this account.	Windows'un bu hesap için sormadan yüklediği oyunlar ve uygulamalar.

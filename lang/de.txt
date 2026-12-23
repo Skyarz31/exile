@@ -417,7 +417,15 @@ Journal and backups	Protokoll und Sicherungen
 Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	Kostenlos und Open Source (MIT). Keine Werbung, keine Telemetrie. Das Internet wird nur für die Suche nach neuen Versionen genutzt.
 About	Info
 Block Microsoft Edge	Microsoft Edge sperren
-Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge kann sich nicht mehr öffnen und auch nicht mit einem Windows-Update zurückkehren. WebView2, das andere Apps brauchen, bleibt unberührt.
+Edge will be uninstalled.	Edge wird deinstalliert.
+Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.	Exportiere vorher die Favoriten und Passwörter, die du nur in Edge hast. Du kannst Edge jederzeit in den Einstellungen entsperren, musst es dann aber selbst neu installieren.
+Edge is open: it will be closed. Finish what you are doing in it first.	Edge ist geöffnet und wird geschlossen. Beende vorher, was du gerade darin tust.
+Block and uninstall	Sperren und deinstallieren
+Closing {0}...	{0} wird geschlossen...
+Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge ist gesperrt und kann sich nicht mehr öffnen. Windows hat die Deinstallation aber verweigert, was außerhalb Europas häufig vorkommt.
+Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge wird deinstalliert und kann sich weder öffnen noch mit einem Windows-Update zurückkehren. WebView2, das andere Apps brauchen, bleibt unberührt.
+Edge is still installed	Edge ist noch installiert
+It is blocked and cannot open, but it still takes up space.	Es ist gesperrt und kann sich nicht öffnen, belegt aber noch Speicherplatz.
 Windows will not install it again by itself.	Windows installiert sie nicht mehr von selbst.
 Stop Windows from adding suggested apps	Windows daran hindern, vorgeschlagene Apps hinzuzufügen
 Games and apps that Windows installs without asking, for this account.	Spiele und Apps, die Windows ungefragt installiert, für dieses Konto.

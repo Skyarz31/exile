@@ -289,7 +289,7 @@ namespace Exile
                 TextBlock t = Ui.Text(string.Format(L.T("{0} is back on this computer. It is still blocked: it cannot open.", "{0} est revenu sur cet ordinateur. Il est toujours bloqué : il ne peut pas s'ouvrir."), back.Name), 13);
                 t.VerticalAlignment = VerticalAlignment.Center;
                 Ui.At(g, t, 0, 0);
-                Ui.At(g, Ui.Margin(Ui.Button(L.T("Uninstall again", "Désinstaller à nouveau"), null, "SzButton", delegate { Main.Uninstall(new List<Prog> { back }, false); }), 16, 0, 0, 0), 0, 1);
+                Ui.At(g, Ui.Margin(Ui.Button(L.T("Uninstall again", "Désinstaller à nouveau"), null, "SzButton", delegate { if (Blocker.IsEdge(back)) Main.BlockEdge(); else Main.Uninstall(new List<Prog> { back }, false); }), 16, 0, 0, 0), 0, 1);
                 notice.Child = Ui.Notice(g, "TWarn");
             }
             else if (q > 0)   // l'erreur la plus facile à faire : croire que la quarantaine a libéré de la place

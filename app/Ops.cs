@@ -23,7 +23,9 @@ namespace Exile
 
         // Désinstalle un ou plusieurs programmes, à la suite. forced : on n'exécute pas le désinstalleur (cassé ou absent),
         // on propose directement de retirer ce qui appartient au programme.
-        public async void Uninstall(List<Prog> list, bool forced)
+        // decided : les choix sont déjà faits et confirmés (bloquer Edge le désinstalle) : aucune autre question, et le blocage est posé même si
+        // Windows refuse la désinstallation.
+        public async void Uninstall(List<Prog> list, bool forced, UninstallOptions decided = null)
         {
             if (Busy || list.Count == 0) return;
             list = list.Where(p => !p.IsProtected).ToList();
@@ -35,7 +37,7 @@ namespace Exile
                 "Un service Windows tourne depuis ce dossier ({0}) : il sert à un programme encore utilisé, souvent l'anti-triche d'un jeu. Le supprimer peut empêcher ce jeu de démarrer."), used.Service), null, L.T("Continue anyway", "Continuer quand même"), true)) return;
 
             // désinstalleur introuvable : inutile de le lancer pour échouer, on propose la suppression forcée
-            if (!forced && list.Count == 1 && !list[0].IsStore && !list[0].IsFolder && UninstallCommand.For(list[0], false).Missing)
+            if (decided == null && !forced && list.Count == 1 && !list[0].IsStore && !list[0].IsFolder && UninstallCommand.For(list[0], false).Missing)
             {
                 if (!Dlg.Show(list[0].Name, L.T("Its uninstaller no longer exists on this computer. You can still remove the program by force: its files, shortcuts and registry entries are listed, and you choose what goes.",
                     "Son désinstalleur n'existe plus sur cet ordinateur. Tu peux quand même retirer le programme de force : ses fichiers, raccourcis et entrées du registre sont listés, et tu choisis ce qui part."), null, L.T("Force removal", "Forcer la suppression"), false)) return;
@@ -46,8 +48,8 @@ namespace Exile
                 if (!Dlg.Show(list[0].Name, L.T("Use this only if its own uninstaller is missing or broken. It will not be run: the app lists what belongs to the program and you choose what goes. Nothing is removed before you confirm that list.",
                     "À utiliser seulement si son désinstalleur est absent ou cassé. Il ne sera pas lancé : l'appli liste ce qui appartient au programme et tu choisis ce qui part. Rien n'est retiré avant que tu confirmes cette liste."), null, L.T("List its files", "Lister ses éléments"), false)) return;
             }
-            var opt = new UninstallOptions { RestorePoint = Settings.RestorePoint, Quiet = Settings.Quiet };
-            if (!forced && !ConfirmUninstall.Ask(list, opt)) return;
+            var opt = decided ?? new UninstallOptions { RestorePoint = Settings.RestorePoint, Quiet = Settings.Quiet };
+            if (decided == null && !forced && !ConfirmUninstall.Ask(list, opt)) return;
             BlockItem ban = opt.Block ? Blocker.For(list[0]) : null;   // lu maintenant : après, ses fichiers n'existeront plus
             if (ban != null && !BlockAllowed(ban)) ban = null;
 
@@ -91,6 +93,11 @@ namespace Exile
                     else
                     {
                         UninstallCommand cmd = UninstallCommand.For(p, opt.Quiet);
+                        if (decided != null)   // annoncé dans la confirmation
+                        {
+                            Status(string.Format(L.T("Closing {0}...", "Fermeture de {0}..."), p.Name));
+                            await Task.Run(() => Procs.Close(Procs.Under(new[] { p.Location })));
+                        }
                         bool finished = false;
                         Begin(count + string.Format(L.T("Uninstalling {0}. Follow its own window if one opens.", "Désinstallation de {0}. Suis sa propre fenêtre si elle s'ouvre."), p.Name),
                               L.T("I am done, continue", "J'ai fini, continuer"), delegate { finished = true; });
@@ -106,6 +113,7 @@ namespace Exile
                             if (!removed && output.Length > 0) errors.Add(p.Name + " : " + output);
                         }
                         else removed = !await Task.Run(() => Programs.EntryExists(p));   // sa propre entrée fait foi : une autre version peut porter le même nom
+                        if (removed && Blocker.IsEdge(p)) await Task.Run(() => Blocker.DropEdgeStore());
                     }
                     if (removed) { gone.Add(p); done++; } else stuck.Add(p);
                 }
@@ -125,14 +133,16 @@ namespace Exile
             catch (Exception ex) { errors.Add(ex.Message); Cleaner.Log("ERROR", ex.ToString()); }
             finally { End(); }
 
-            if (ban != null && gone.Count > 0 && SetBlocked(ban, true)) Remember(ban.Name);
+            bool banned = ban != null && (gone.Count > 0 || decided != null) && SetBlocked(ban, true);
+            if (banned && gone.Count > 0) Remember(ban.Name);
             Reload();
             if (errors.Count > 0) Dlg.Show(L.T("Not everything went well", "Tout n'a pas marché"), L.T("Here is what failed. Everything else was done normally.", "Voici ce qui a échoué. Tout le reste s'est déroulé normalement."), errors, null, false);
             if (stuck.Count > 0 && errors.Count == 0)
             {
                 string msg = stuck.Count == 1 ? string.Format(L.T("{0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.", "{0} est encore installé : son désinstalleur a été annulé ou n'a pas fini. Ses restes n'ont pas été cherchés."), stuck[0].Name)
                                               : L.T("These programs are still installed (cancelled or unfinished):", "Ces programmes sont encore installés (annulés ou inachevés) :");
-                if (stuck.Count == 1 && Blocker.IsEdge(stuck[0]))   // hors d'Europe, Windows refuse de le désinstaller : le bloquer reste possible, et ne casse rien
+                if (banned) Dlg.Show(L.T("Still installed", "Toujours installé"), L.T("Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.", "Edge est bloqué : il ne peut plus s'ouvrir. Mais Windows a refusé de le désinstaller, ce qui est courant hors d'Europe."), null, null, false);
+                else if (stuck.Count == 1 && Blocker.IsEdge(stuck[0]))   // hors d'Europe, Windows refuse de le désinstaller : le bloquer reste possible, et ne casse rien
                 {
                     if (Dlg.Show(L.T("Still installed", "Toujours installé"), msg + " " + L.T("You can block it instead: it will no longer open.", "Tu peux le bloquer à la place : il ne s'ouvrira plus."), null, L.T("Block...", "Bloquer..."), false, L.T("Leave it", "Laisser"))) Block(stuck[0]);
                 }

@@ -417,7 +417,15 @@ Journal and backups	로그 및 백업
 Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	무료 오픈 소스(MIT). 광고도 원격 분석도 없습니다. 인터넷은 새 버전 확인에만 사용합니다.
 About	정보
 Block Microsoft Edge	Microsoft Edge 차단
-Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge가 더 이상 열리거나 Windows 업데이트로 돌아오지 못합니다. 다른 앱에 필요한 WebView2는 건드리지 않습니다.
+Edge will be uninstalled.	Edge가 제거됩니다.
+Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.	Edge에만 있는 즐겨찾기와 비밀번호를 먼저 내보내세요. 설정에서 언제든지 차단을 해제할 수 있지만, Edge는 직접 다시 설치해야 합니다.
+Edge is open: it will be closed. Finish what you are doing in it first.	Edge가 열려 있어 닫힙니다. 하던 작업을 먼저 마치세요.
+Block and uninstall	차단하고 제거
+Closing {0}...	{0} 닫는 중...
+Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge가 차단되어 더 이상 열리지 않습니다. 하지만 Windows가 제거를 거부했습니다. 유럽 외 지역에서는 흔한 일입니다.
+Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge가 제거되고, 더 이상 열리거나 Windows 업데이트로 돌아오지 못합니다. 다른 앱에 필요한 WebView2는 건드리지 않습니다.
+Edge is still installed	Edge가 아직 설치되어 있음
+It is blocked and cannot open, but it still takes up space.	차단되어 열리지 않지만 여전히 공간을 차지합니다.
 Windows will not install it again by itself.	Windows가 스스로 다시 설치하지 않습니다.
 Stop Windows from adding suggested apps	Windows가 추천 앱을 추가하지 못하게 하기
 Games and apps that Windows installs without asking, for this account.	이 계정에 Windows가 묻지 않고 설치하는 게임과 앱입니다.

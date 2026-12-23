@@ -123,6 +123,7 @@ namespace Exile
                 Toast.Show(L.T("Toast: an example of a short message.", "Exemple de message bref en bas de la fenêtre.")); Pump(200); Shot(w, t + "-toast");
                 Modal(t + "-dlg-confirm", delegate { ConfirmUninstall.Ask(new List<Prog> { pick }, new UninstallOptions { RestorePoint = true }); });
                 Modal(t + "-dlg-message", delegate { Dlg.Show(L.T("Move it?", "Déplacer ?"), "Message d'exemple avec une phrase assez longue pour passer à la ligne dans la fenêtre.", new[] { "De :  C:\\Exemple", "Vers :  D:\\Exemple" }, L.T("Move", "Déplacer"), t == "dark"); });
+                Modal(t + "-dlg-edge", w.BlockEdge);   // la photo ferme la fenêtre : jamais confirmé
                 Updates.Fake = Published;
                 Modal(t + "-versions", delegate { VersionsWindow.Open(w); }); Pump(200); Shot(w, t + "-update-badge");
                 Modal(t + "-whatsnew", delegate { WhatsNew.Show(w); });
@@ -161,6 +162,7 @@ namespace Exile
                     foreach (string id in new[] { "startup", "cleanup", "monitor" }) { w.Go(id); Pump(id == "startup" ? 1500 : 400); Shot(w, code + "-" + id); }
                     w.Go("disk"); Press(w, L.T("Make room", "Faire de la place")); for (int n = 0; n < 150 && w.Get<DiskPage>().Busy; n++) Pump(200); Pump(300); Shot(w, code + "-room"); Press(w, L.T("Folders", "Dossiers"));
                     Modal(code + "-dlg-confirm", delegate { ConfirmUninstall.Ask(new List<Prog> { pick }, new UninstallOptions { RestorePoint = true }); });
+                    Modal(code + "-dlg-edge", w.BlockEdge);
                     Modal(code + "-dlg-residues", delegate { ResiduesWindow.Open(w, "Exemple", Items(), false); });
                 }
             }

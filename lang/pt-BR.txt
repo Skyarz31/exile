@@ -417,7 +417,15 @@ Journal and backups	Diário e backups
 Free and open source (MIT). No ads, no telemetry. The Internet is only used to look for new versions.	Gratuito e de código aberto (MIT). Sem anúncios, sem telemetria. A Internet só é usada para procurar novas versões.
 About	Sobre
 Block Microsoft Edge	Bloquear o Microsoft Edge
-Edge can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	O Edge não pode mais abrir nem voltar com uma atualização do Windows. O WebView2, de que outros apps precisam, não é alterado.
+Edge will be uninstalled.	O Edge será desinstalado.
+Export the favorites and passwords that you only have in Edge first. You can unblock it at any time in Settings, but you will have to install it again yourself.	Exporte antes os favoritos e senhas que você só tem no Edge. Você pode desbloqueá-lo quando quiser nas Configurações, mas terá de instalá-lo de novo.
+Edge is open: it will be closed. Finish what you are doing in it first.	O Edge está aberto: ele será fechado. Termine antes o que estiver fazendo nele.
+Block and uninstall	Bloquear e desinstalar
+Closing {0}...	Fechando {0}...
+Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	O Edge está bloqueado: não pode mais abrir. Mas o Windows se recusou a desinstalá-lo, o que é comum fora da Europa.
+Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	O Edge é desinstalado e não pode mais abrir nem voltar com uma atualização do Windows. O WebView2, de que outros apps precisam, não é alterado.
+Edge is still installed	O Edge ainda está instalado
+It is blocked and cannot open, but it still takes up space.	Ele está bloqueado e não pode abrir, mas ainda ocupa espaço.
 Windows will not install it again by itself.	O Windows não o instalará de novo sozinho.
 Stop Windows from adding suggested apps	Impedir o Windows de adicionar apps sugeridos
 Games and apps that Windows installs without asking, for this account.	Jogos e apps que o Windows instala sem perguntar, para esta conta.

@@ -76,8 +76,9 @@ Before each uninstall, Exile shows the free space on the drive now and afterward
 
 ### Block Microsoft Edge, or any program that keeps coming back
 
-Uninstalling Edge is only possible where Windows allows it (in the European Economic Area, for example), and Windows can bring it back. **Settings → Blocked programs → Block Microsoft Edge** works everywhere, whether Edge is installed or not:
+**Settings → Blocked programs → Block Microsoft Edge**, one confirmation, and Exile does the rest:
 
+- **Edge is uninstalled** if it is installed. Windows only allows this in some places (the European Economic Area, for example). Where it refuses, Exile tells you, and Edge is still blocked.
 - Edge no longer opens, even if Windows installs it again.
 - Its installer is told not to install it.
 - **WebView2 is left alone**: many other apps need it.
@@ -86,7 +87,8 @@ For another program: right-click it in the list → **Block**. A Store app that 
 
 Good to know:
 
-- Nothing is deleted, and you can unblock at any time in Settings.
+- You can unblock at any time in Settings. Edge then has to be installed again by hand; for any other program, blocking deletes nothing.
+- Export the favorites and passwords that you only have in Edge before you block it.
 - Exile refuses to block Edge if it is your only browser, and warns you if it is your default one.
 - Links that Windows forces into Edge (some widgets and search results), and web apps installed with Edge, do nothing while it is blocked.
 - How it works: a documented Windows setting (`Image File Execution Options`) starts a small Windows tool that closes at once instead of the program. A program with a common file name (`Launcher.exe`) is blocked by its full path, so that others are not affected.
