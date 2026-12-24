@@ -81,7 +81,7 @@ namespace Exile
             string folder = EdgeFolder(p).Trim('"', ' ').TrimEnd('\\'), real = Locator.RealPath(folder).TrimEnd('\\');
             if (!IsEdge(p) || p.IsMsi || !folder.EndsWith(EdgeTail, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException(L.T("protected path, left alone", "chemin protégé, laissé intact"));
             Cleaner.Log("FORCE", p.Name + " | " + folder);
-            List<Residue> rest = EdgeTraces(p, folder, test);   // lu avant : il faut le dossier pour reconnaître ce qui y mène
+            List<Residue> rest = EdgeTraces(p, new[] { folder, Cleaner.Place(folder), real }, test);   // lu avant : il faut le dossier pour reconnaître ce qui y mène
 
             var errors = new List<string>();
             foreach (string d in new[] { folder, real }.Distinct(StringComparer.OrdinalIgnoreCase)) errors.AddRange(DropFolder(d));
@@ -120,10 +120,12 @@ namespace Exile
         }
 
         // Ce qu'Edge a inscrit dans Windows. Son entrée de désinstallation part en dernier.
-        static List<Residue> EdgeTraces(Prog p, string folder, bool test)
+        // folders : le même dossier sous tous ses noms (abrégé "MICROS~1", long, déplacé), car un raccourci peut utiliser n'importe lequel.
+        static List<Residue> EdgeTraces(Prog p, string[] folders, bool test)
         {
             var res = new List<Residue>();
             RegistryHive machine = test ? RegistryHive.CurrentUser : RegistryHive.LocalMachine;
+            Func<string, bool> mine = text => folders.Any(f => LeftoverScanner.Mentions(text, f));
             string under = test ? TestRoot + "\\" : "";
             Action<RegistryHive, string, string> reg = delegate(RegistryHive h, string sub, string value)
             {
@@ -131,7 +133,7 @@ namespace Exile
             };
             if (!test)
                 foreach (string svc in LeftoverScanner.Services())
-                    if (LeftoverScanner.Mentions(LeftoverScanner.ImageOf(svc), folder)) res.Add(new Residue { Kind = ResKind.Service, Path = svc, Hive = machine, SubPath = LeftoverScanner.SvcRoot + "\\" + svc });
+                    if (mine(LeftoverScanner.ImageOf(svc))) res.Add(new Residue { Kind = ResKind.Service, Path = svc, Hive = machine, SubPath = LeftoverScanner.SvcRoot + "\\" + svc });
             foreach (string s in new[] { @"SOFTWARE\", @"SOFTWARE\WOW6432Node\" })
             {
                 reg(machine, under + s + "RegisteredApplications", "Microsoft Edge");
@@ -144,14 +146,14 @@ namespace Exile
             foreach (string k in new[] { "MSEdgeHTM", "MSEdgePDF", "MSEdgeMHT" }) reg(machine, under + @"SOFTWARE\Classes\" + k, "");
             string run = under + @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
             using (RegistryKey k = Registry.CurrentUser.OpenSubKey(run))
-                if (k != null) foreach (string n in k.GetValueNames()) if (n.Length > 0 && LeftoverScanner.Mentions(Convert.ToString(k.GetValue(n)), folder)) reg(RegistryHive.CurrentUser, run, n);
+                if (k != null) foreach (string n in k.GetValueNames()) if (n.Length > 0 && mine(Convert.ToString(k.GetValue(n)))) reg(RegistryHive.CurrentUser, run, n);
 
             foreach (string root in ShortcutRoots ?? new[] {
                 Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), Environment.GetFolderPath(Environment.SpecialFolder.Programs),
                 Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory), Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory),
                 Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData) + @"\Microsoft\Internet Explorer\Quick Launch" })
                 foreach (string lnk in EdgeLinks(root, 4))
-                    if (LeftoverScanner.Mentions(LeftoverScanner.LnkTarget(lnk), folder)) res.Add(new Residue { Kind = ResKind.Shortcut, Path = lnk });
+                    if (mine(LeftoverScanner.LnkTarget(lnk))) res.Add(new Residue { Kind = ResKind.Shortcut, Path = lnk });
             string own = Programs.EntryPath(p);
             reg(p.Hive, own.Substring(5), "");
             return res;
