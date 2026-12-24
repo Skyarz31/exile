@@ -123,7 +123,6 @@ Here is what failed. Everything else was done normally.	Ecco cosa non è riuscit
 {0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.	{0} è ancora installato: la disinstallazione è stata annullata o non è finita. I residui non sono stati cercati.
 These programs are still installed (cancelled or unfinished):	Questi programmi sono ancora installati (annullati o non finiti):
 Still installed	Ancora installato
-You can block it instead: it will no longer open.	Puoi invece bloccarlo: non si aprirà più.
 Block...	Blocca...
 Leave it	Lascia
 Force removal...	Forza la rimozione...
@@ -422,8 +421,8 @@ Export the favorites and passwords that you only have in Edge first. You can unb
 Edge is open: it will be closed. Finish what you are doing in it first.	Edge è aperto: verrà chiuso. Finisci prima quello che stai facendo.
 Block and uninstall	Blocca e disinstalla
 Closing {0}...	Chiusura di {0}...
-Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge è bloccato: non può più aprirsi. Ma Windows ha rifiutato di disinstallarlo, cosa comune fuori dall'Europa.
 Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge viene disinstallato e non può più aprirsi né tornare con un aggiornamento di Windows. WebView2, necessario ad altre app, non viene toccato.
+Edge is blocked, but it is still installed. Uninstall it now?	Edge è bloccato, ma è ancora installato. Disinstallarlo ora?
 Edge is still installed	Edge è ancora installato
 It is blocked and cannot open, but it still takes up space.	È bloccato e non può aprirsi, ma occupa ancora spazio.
 Windows will not install it again by itself.	Windows non la reinstallerà da solo.
@@ -500,3 +499,7 @@ no file	nessun file
 No notes for this version.	Nessuna nota per questa versione.
 All versions	Tutte le versioni
 What is new in Exile {0}	Novità di Exile {0}
+If its own uninstaller refuses, Exile removes it by force.	Se il suo programma di disinstallazione si rifiuta, Exile lo rimuove forzatamente.
+Edge refuses to be uninstalled. Removing it by force...	Edge rifiuta di essere disinstallato. Rimozione forzata...
+Edge is blocked: it can no longer open. But it is still installed. Restart the computer, then try again in Settings.	Edge è bloccato: non può più aprirsi. Ma è ancora installato. Riavvia il computer, poi riprova nelle Impostazioni.
+You can block it: Exile then removes it by force, and it can no longer open.	Puoi bloccarlo: Exile lo rimuove allora forzatamente e non può più aprirsi.

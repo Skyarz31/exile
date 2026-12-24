@@ -30,6 +30,7 @@ namespace Exile
             if (Busy || list.Count == 0) return;
             list = list.Where(p => !p.IsProtected).ToList();
             if (list.Count == 0) { Dlg.Show("Exile", L.T("Windows does not allow this app to be uninstalled.", "Windows ne permet pas de désinstaller cette appli."), null, null, false); return; }
+            if (decided == null && !forced && list.Count == 1 && Blocker.IsEdge(list[0]) && IsBlocked(list[0])) { Block(Blocker.For(list[0]), "edge", "programs", ""); return; }   // déjà bloqué : sans la fenêtre de Windows
             if (NeedAdmin(forced ? "force" : "uninstall", list)) return;
 
             Prog used = list.FirstOrDefault(p => p.Service.Length > 0);
@@ -104,7 +105,7 @@ namespace Exile
                         if (p.Manifest.Length > 0) Status(count + string.Format(L.T("In the Epic library that opens, click the three dots of {0}, then Uninstall. This page continues by itself.", "Dans la bibliothèque Epic qui s'ouvre, clique sur les trois points de {0}, puis Désinstaller. La suite se fait toute seule."), p.Name));
                         string output = ""; int code = 0;
                         try { code = await Task.Run(() => { string o; int c = Runner.Run(p, cmd, () => finished, out o); output = o; return c; }); }
-                        catch (Exception ex) { errors.Add(p.Name + " : " + ex.Message); code = -1; }
+                        catch (Exception ex) { if (decided == null) errors.Add(p.Name + " : " + ex.Message); else Cleaner.Log("ERROR", p.Name + ": " + ex.Message); code = -1; }
                         Begin(count + string.Format(L.T("Checking {0}...", "Vérification de {0}..."), p.Name));
                         Cleaner.Log("UNINSTALL", p.Name + " | " + cmd.Shown + " | code " + code);
                         if (p.IsStore)
@@ -113,6 +114,13 @@ namespace Exile
                             if (!removed && output.Length > 0) errors.Add(p.Name + " : " + output);
                         }
                         else removed = !await Task.Run(() => Programs.EntryExists(p));   // sa propre entrée fait foi : une autre version peut porter le même nom
+                        if (!removed && decided != null && !finished && !p.IsMsi && Blocker.IsEdge(p))   // il refuse : Exile le retire lui-même
+                        {
+                            Begin(L.T("Edge refuses to be uninstalled. Removing it by force...", "Edge refuse d'être désinstallé. Suppression forcée..."));
+                            errors.AddRange(await Task.Run(() => Blocker.ForceEdge(p)));
+                            removed = !await Task.Run(() => Programs.EntryExists(p));
+                            Cleaner.Log("UNINSTALL", p.Name + " | force | " + (removed ? "removed" : "still installed"));
+                        }
                         if (removed && Blocker.IsEdge(p)) await Task.Run(() => Blocker.DropEdgeStore());
                     }
                     if (removed) { gone.Add(p); done++; } else stuck.Add(p);
@@ -126,7 +134,8 @@ namespace Exile
                     {
                         Prog p = each;
                         Begin((gone.Count > 1 ? "(" + (gone.IndexOf(p) + 1) + "/" + gone.Count + ")  " : "") + string.Format(L.T("Looking for what {0} left behind...", "Recherche des restes de {0}..."), p.Name));
-                        leftovers.AddRange(await Task.Run(() => LeftoverScanner.Scan(AppProfile.From(p, live, profiles[p]), CancellationToken.None)));
+                        List<Residue> found = await Task.Run(() => LeftoverScanner.Scan(AppProfile.From(p, live, profiles[p]), CancellationToken.None));
+                        leftovers.AddRange(Blocker.IsEdge(p) ? found.Where(r => !Blocker.ForWebView(r)) : found);   // WebView2 sert à d'autres applis
                     }
                 }
             }
@@ -141,10 +150,10 @@ namespace Exile
             {
                 string msg = stuck.Count == 1 ? string.Format(L.T("{0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.", "{0} est encore installé : son désinstalleur a été annulé ou n'a pas fini. Ses restes n'ont pas été cherchés."), stuck[0].Name)
                                               : L.T("These programs are still installed (cancelled or unfinished):", "Ces programmes sont encore installés (annulés ou inachevés) :");
-                if (banned) Dlg.Show(L.T("Still installed", "Toujours installé"), L.T("Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.", "Edge est bloqué : il ne peut plus s'ouvrir. Mais Windows a refusé de le désinstaller, ce qui est courant hors d'Europe."), null, null, false);
-                else if (stuck.Count == 1 && Blocker.IsEdge(stuck[0]))   // hors d'Europe, Windows refuse de le désinstaller : le bloquer reste possible, et ne casse rien
+                if (banned) Dlg.Show(L.T("Still installed", "Toujours installé"), L.T("Edge is blocked: it can no longer open. But it is still installed. Restart the computer, then try again in Settings.", "Edge est bloqué : il ne peut plus s'ouvrir. Mais il est encore installé. Redémarre l'ordinateur, puis réessaie dans Réglages."), null, null, false);
+                else if (stuck.Count == 1 && Blocker.IsEdge(stuck[0]))   // il refuse souvent : le bloquer le retire de force
                 {
-                    if (Dlg.Show(L.T("Still installed", "Toujours installé"), msg + " " + L.T("You can block it instead: it will no longer open.", "Tu peux le bloquer à la place : il ne s'ouvrira plus."), null, L.T("Block...", "Bloquer..."), false, L.T("Leave it", "Laisser"))) Block(stuck[0]);
+                    if (Dlg.Show(L.T("Still installed", "Toujours installé"), msg + " " + L.T("You can block it: Exile then removes it by force, and it can no longer open.", "Tu peux le bloquer : Exile le supprime alors de force, et il ne peut plus s'ouvrir."), null, L.T("Block...", "Bloquer..."), false, L.T("Leave it", "Laisser"))) Block(stuck[0]);
                 }
                 else if (stuck.Count == 1 && !stuck[0].IsStore && !stuck[0].IsFolder)
                 {

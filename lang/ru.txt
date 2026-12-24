@@ -123,7 +123,6 @@ Here is what failed. Everything else was done normally.	Вот что не уд�
 {0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.	{0}: всё ещё установлено, удаление отменено или не завершено. Остатки не искались.
 These programs are still installed (cancelled or unfinished):	Эти программы всё ещё установлены (отменено или не завершено):
 Still installed	Всё ещё установлено
-You can block it instead: it will no longer open.	Вместо этого программу можно заблокировать: она больше не откроется.
 Block...	Заблокировать...
 Leave it	Оставить
 Force removal...	Удалить принудительно...
@@ -422,8 +421,8 @@ Export the favorites and passwords that you only have in Edge first. You can unb
 Edge is open: it will be closed. Finish what you are doing in it first.	Edge открыт и будет закрыт. Сначала завершите то, что вы в нём делаете.
 Block and uninstall	Заблокировать и удалить
 Closing {0}...	Закрывается {0}...
-Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge заблокирован и больше не откроется. Но Windows отказалась его удалять: за пределами Европы это обычное дело.
 Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge удаляется и больше не сможет открыться или вернуться с обновлением Windows. WebView2, нужный другим приложениям, не затрагивается.
+Edge is blocked, but it is still installed. Uninstall it now?	Edge заблокирован, но всё ещё установлен. Удалить его сейчас?
 Edge is still installed	Edge всё ещё установлен
 It is blocked and cannot open, but it still takes up space.	Он заблокирован и не может открыться, но всё ещё занимает место.
 Windows will not install it again by itself.	Windows не установит его снова сама.
@@ -500,3 +499,7 @@ no file	нет файла
 No notes for this version.	Нет заметок к этой версии.
 All versions	Все версии
 What is new in Exile {0}	Что нового в Exile {0}
+If its own uninstaller refuses, Exile removes it by force.	Если его собственный деинсталлятор откажет, Exile удалит его принудительно.
+Edge refuses to be uninstalled. Removing it by force...	Edge отказывается удаляться. Принудительное удаление...
+Edge is blocked: it can no longer open. But it is still installed. Restart the computer, then try again in Settings.	Edge заблокирован и больше не откроется. Но он всё ещё установлен. Перезагрузи компьютер и попробуй ещё раз в настройках.
+You can block it: Exile then removes it by force, and it can no longer open.	Его можно заблокировать: тогда Exile удалит его принудительно, и он больше не откроется.

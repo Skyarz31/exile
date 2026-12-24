@@ -45,7 +45,7 @@ namespace Exile
             var sw = Stopwatch.StartNew();
             try
             {
-                if (a[1] == "units") Units(); else if (a[1] == "flow") Flow(); else if (a[1] == "monitor") Watch(); else if (a[1] == "move") Move(); else if (a[1] == "safety") Safety(); else if (a[1] == "quarantine") Batches(); else if (a[1] == "extras") Extras(); else if (a[1] == "edge") RealEdge();
+                if (a[1] == "edgeforce") ForcedEdge(); else if (a[1] == "units") Units(); else if (a[1] == "flow") Flow(); else if (a[1] == "monitor") Watch(); else if (a[1] == "move") Move(); else if (a[1] == "safety") Safety(); else if (a[1] == "quarantine") Batches(); else if (a[1] == "extras") Extras(); else if (a[1] == "edge") RealEdge();
             }
             catch (Exception ex) { fails++; Console.WriteLine("  EXCEPTION " + ex); }
             finally { try { Fs.Delete(work); } catch (Exception ex) { Console.WriteLine("  cleanup: " + ex.Message); } }
@@ -133,6 +133,37 @@ namespace Exile
             Ok(gone || code != 0, "Edge désinstallé, ou refus annoncé", code);
             Ok(gone == !File.Exists(Path.Combine(folder, "msedge.exe")), "l'entrée d'Edge dit vrai");
             Eq(has("Microsoft EdgeWebView"), web, "WebView2 intact");
+            Ok(File.Exists(Path.Combine(mine, "favoris.txt")), "données de l'utilisateur gardées");
+        }
+
+        // La suppression forcée, sur le vrai Edge d'une machine jetable de GitHub. Il y est installé par MSI : on le décrit comme un Edge
+        // classique, car ses fichiers, son service et ses inscriptions sont les mêmes. Son entrée est créée si elle manque.
+        static void ForcedEdge()
+        {
+            if (Environment.GetEnvironmentVariable("GITHUB_ACTIONS") != "true") { Console.WriteLine("  seulement sur GitHub"); return; }
+            string ms = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86) + @"\Microsoft", folder = ms + @"\Edge\Application", web = ms + @"\EdgeWebView\Application";
+            const string soft = @"HKEY_LOCAL_MACHINE\SOFTWARE\", clients = soft + @"WOW6432Node\Microsoft\EdgeUpdate\Clients\", entry = soft + @"WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Microsoft Edge";
+            if (!File.Exists(folder + @"\msedge.exe")) { Ok(false, "pas d'Edge sur cette machine : suppression forcée non vérifiée"); return; }
+            Func<string> webFiles = () => !Directory.Exists(web) ? "absent" : Directory.GetFiles(web, "*", SearchOption.AllDirectories).Length + " fichiers";
+            Func<List<string>> services = () => LeftoverScanner.Services().Where(s => LeftoverScanner.Mentions(LeftoverScanner.ImageOf(s), folder)).ToList();
+            string webBefore = webFiles(); object webKey = Registry.GetValue(clients + "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}", "pv", null);
+            bool updater = Directory.Exists(ms + @"\EdgeUpdate"), core = Directory.Exists(ms + @"\EdgeCore");
+            string mine = Make(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Microsoft\Edge\User Data\ExileTest"), "favoris.txt");
+            Registry.SetValue(entry, "DisplayName", "Microsoft Edge"); Registry.SetValue(entry, "InstallLocation", folder);
+            Console.WriteLine("  avant : services " + string.Join(", ", services().ToArray()) + " ; WebView2 " + webBefore + " ; EdgeUpdate " + updater + " ; EdgeCore " + core);
+            Process.Start(new ProcessStartInfo(folder + @"\msedge.exe", "--no-first-run about:blank") { UseShellExecute = false }); System.Threading.Thread.Sleep(4000);
+            Console.WriteLine("  Edge ouvert : " + Procs.Under(new[] { folder }).Count + " processus");
+
+            var edge = new Prog { Name = "Microsoft Edge", KeyName = "Microsoft Edge", Hive = RegistryHive.LocalMachine, View = RegistryView.Registry32, Location = folder, Folder = folder };
+            var sw = Stopwatch.StartNew(); List<string> errors = Blocker.ForceEdge(edge);
+            Console.WriteLine("  suppression forcée : " + sw.ElapsedMilliseconds + " ms, " + errors.Count + " erreur(s) " + string.Join(" / ", errors.ToArray()));
+            Eq(errors.Count, 0, "suppression forcée sans erreur");
+            Ok(!Directory.Exists(folder) && !Directory.Exists(folder + ".exile"), "dossier d'Edge supprimé, même ouvert");
+            Ok(!Programs.EntryExists(edge), "entrée d'Edge retirée");
+            Eq(services().Count, 0, "service d'Edge retiré");
+            Ok(Registry.GetValue(clients + "{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}", "pv", null) == null && Registry.GetValue(soft + @"Classes\MSEdgeHTM", "", null) == null && Registry.GetValue(soft + "RegisteredApplications", "Microsoft Edge", null) == null, "inscriptions d'Edge retirées");
+            Ok(webFiles() == webBefore && Equals(Registry.GetValue(clients + "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}", "pv", null), webKey), "WebView2 intact " + webFiles());
+            Ok(Directory.Exists(ms + @"\EdgeUpdate") == updater && Directory.Exists(ms + @"\EdgeCore") == core, "EdgeUpdate et EdgeCore intacts");
             Ok(File.Exists(Path.Combine(mine, "favoris.txt")), "données de l'utilisateur gardées");
         }
 

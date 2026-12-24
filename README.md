@@ -78,7 +78,7 @@ Before each uninstall, Exile shows the free space on the drive now and afterward
 
 **Settings → Blocked programs → Block Microsoft Edge**, one confirmation, and Exile does the rest:
 
-- **Edge is uninstalled** if it is installed. Windows only allows this in some places (the European Economic Area, for example). Where it refuses, Exile tells you, and Edge is still blocked.
+- **Edge is uninstalled** if it is installed. Edge's own uninstaller is tried first. It often refuses, so Exile then removes Edge by force: its program folder, shortcuts, service and registry entries (saved first). Your favorites and passwords stay in your Windows account folder.
 - Edge no longer opens, even if Windows installs it again.
 - Its installer is told not to install it.
 - **WebView2 is left alone**: many other apps need it.

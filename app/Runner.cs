@@ -131,6 +131,7 @@ namespace Exile
         public static int Run(Prog p, UninstallCommand c, Func<bool> finished, out string output)
         {
             output = "";
+            if (Blocker.TestRoot.Length > 0 && Blocker.IsEdge(p) && p.Hive != Microsoft.Win32.RegistryHive.CurrentUser) throw new InvalidOperationException("test : le vrai Edge ne se touche pas");
             string full = Sys.Find(c.Exe);
             if (full == null) throw new FileNotFoundException(string.Format(L.T("{0} was not found", "{0} est introuvable"), c.Exe));
             var psi = new ProcessStartInfo(full, c.Args);

@@ -11,7 +11,17 @@ permissions:
   contents: write
 
 jobs:
+  # Supprime de force le vrai Edge de cette machine jetable. Séparé des autres tests, qui ont besoin d'Edge.
+  edge:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Suppression forcée d'Edge
+        shell: powershell
+        run: .\tests\run.ps1 -EdgeForce
   build:
+    needs: edge
     runs-on: windows-latest
     timeout-minutes: 20
     steps:

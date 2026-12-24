@@ -123,7 +123,6 @@ Here is what failed. Everything else was done normally.	以下是失敗的內容
 {0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.	{0} 仍處於安裝狀態：解除安裝已取消或未完成。未尋找其殘留。
 These programs are still installed (cancelled or unfinished):	下列程式仍處於安裝狀態（已取消或未完成）：
 Still installed	仍處於安裝狀態
-You can block it instead: it will no longer open.	你可以改為封鎖它：它將不會再開啟。
 Block...	封鎖...
 Leave it	保持不變
 Force removal...	強制移除...
@@ -422,8 +421,8 @@ Export the favorites and passwords that you only have in Edge first. You can unb
 Edge is open: it will be closed. Finish what you are doing in it first.	Edge 正在執行，將被關閉。請先完成你在其中的操作。
 Block and uninstall	封鎖並解除安裝
 Closing {0}...	正在關閉 {0}...
-Edge is blocked: it can no longer open. But Windows refused to uninstall it, which is common outside Europe.	Edge 已被封鎖，無法再開啟。但 Windows 拒絕解除安裝它，這在歐洲以外很常見。
 Edge is uninstalled, and can no longer open or come back with an update of Windows. WebView2, which other apps need, is left alone.	Edge 會被解除安裝，無法再開啟，也不會隨 Windows 更新回來。其他應用程式需要的 WebView2 不受影響。
+Edge is blocked, but it is still installed. Uninstall it now?	Edge 已被封鎖，但仍處於安裝狀態。要現在解除安裝嗎？
 Edge is still installed	Edge 仍處於安裝狀態
 It is blocked and cannot open, but it still takes up space.	它已被封鎖，無法開啟，但仍占用空間。
 Windows will not install it again by itself.	Windows 不會自行重新安裝它。
@@ -500,3 +499,7 @@ no file	沒有檔案
 No notes for this version.	此版本沒有說明。
 All versions	查看所有版本
 What is new in Exile {0}	Exile {0} 的新功能
+If its own uninstaller refuses, Exile removes it by force.	如果它自己的解除安裝程式拒絕，Exile 會強制移除它。
+Edge refuses to be uninstalled. Removing it by force...	Edge 拒絕被解除安裝。正在強制移除...
+Edge is blocked: it can no longer open. But it is still installed. Restart the computer, then try again in Settings.	Edge 已被封鎖，無法再開啟，但仍處於安裝狀態。請重新啟動電腦，然後在設定中再試一次。
+You can block it: Exile then removes it by force, and it can no longer open.	你可以封鎖它：Exile 會強制移除它，之後它無法再開啟。

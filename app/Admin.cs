@@ -3,6 +3,7 @@
 // L'appli s'ouvre sans rien demander : lire la liste, mesurer les disques ou changer un réglage n'exige aucun droit. Dès qu'une action
 // touche au système, l'appli se relance avec l'accord de Windows (une seule fenêtre UAC) et reprend là où elle en était.
 // Ce qui est transmis au nouveau processus ne fait qu'ouvrir la bonne page et la bonne confirmation : rien n'est retiré sans ton clic.
+// Seule exception, "edgeout" : la question a été posée juste avant, et ne vaut que pour un Edge déjà bloqué.
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -128,6 +129,7 @@ namespace Exile
                     case "back": { string link = Mover.FolderOf(found[0]); if (link != null && Mover.IsMoved(link)) MoveBack(found[0], link); break; }
                     case "block": Block(found[0]); break;
                     case "edge": BlockEdge(); break;
+                    case "edgeout": ResumeEdgeOut(); break;
                     case "room": Get<DiskPage>().OpenRoom(); break;
                     case "discard": if (Fs.Exists(first)) Discard(first); break;
                     case "name": ScanByName(); break;

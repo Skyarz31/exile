@@ -92,10 +92,28 @@ namespace Exile
             using (RegistryKey there = Registry.CurrentUser.OpenSubKey(key)) if (there != null) { Console.WriteLine("  Edge : une entrée existe déjà pour ce compte, parcours non testé"); return; }
             string root = @"Software\" + Id + "-edge", bat = Path.Combine(Cleaner.DataDir, "setup.bat"), args = Path.Combine(Cleaner.DataDir, "args.txt");
             Blocker.TestRoot = root; Settings.Set("scanAfter", false);
+            Ok(Until(() => !w.Loading, 30000) && w.InstalledEdge() == null, "le vrai Edge n'est jamais visé par les tests");
             try
             {
-                Directory.CreateDirectory(dir);
-                using (RegistryKey k = Registry.CurrentUser.CreateSubKey(key)) { k.SetValue("DisplayName", "Microsoft Edge"); k.SetValue("UninstallString", "\"" + bat + "\" --uninstall --system-level"); k.SetValue("InstallLocation", dir); }
+                // un faux Edge complet, et ses voisins qui doivent rester : WebView2, le service de mise à jour, les favoris
+                string soft = root + @"\SOFTWARE\", update = soft + @"WOW6432Node\Microsoft\EdgeUpdate\Clients\", ms = Path.GetDirectoryName(Path.GetDirectoryName(dir)), links = Path.Combine(ms, "Liens");
+                const string edgeId = "{56EB18F8-B008-4CBD-B6D2-8C97FE7E9062}", webId = "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}", run = @"SOFTWARE\Microsoft\Windows\CurrentVersion\Run";
+                Action<string, string, object> set = delegate(string sub, string name, object v) { using (RegistryKey k = Registry.CurrentUser.CreateSubKey(sub)) k.SetValue(name, v); };
+                Func<string, bool> there2 = delegate(string sub) { using (RegistryKey k = Registry.CurrentUser.OpenSubKey(sub)) return k != null; };
+                Action install = delegate
+                {
+                    foreach (string f in new[] { dir + @"\msedge.exe", dir + @"\1.0\msedge.dll", ms + @"\EdgeWebView\Application\msedgewebview2.exe", ms + @"\EdgeCore\1.0\msedge.dll", ms + @"\Edge\User Data\Bookmarks", links + @"\x.txt" }) { Directory.CreateDirectory(Path.GetDirectoryName(f)); File.WriteAllText(f, "x"); }
+                    set(key, "DisplayName", "Microsoft Edge"); set(key, "UninstallString", "\"" + bat + "\" --uninstall --system-level"); set(key, "InstallLocation", dir);
+                    set(update + edgeId, "pv", "1.0"); set(update + webId, "pv", "1.0"); set(soft + @"Classes\MSEdgeHTM", "", "x"); set(soft + "RegisteredApplications", "Microsoft Edge", "x"); set(soft + "RegisteredApplications", "Autre", "x");
+                    set(root + "\\" + run, "MicrosoftEdgeAutoLaunch_1", "\"" + dir + "\\msedge.exe\" --no-startup-window"); set(root + "\\" + run, "Autre", "\"" + ms + @"\EdgeWebView\Application\msedgewebview2.exe""");
+                    Link(Path.Combine(links, "Microsoft Edge.lnk"), dir + @"\msedge.exe"); Link(Path.Combine(links, "Microsoft Edge WebView.lnk"), ms + @"\EdgeWebView\Application\msedgewebview2.exe");
+                };
+                Func<bool> removed = () => !Directory.Exists(dir) && !Directory.Exists(dir + ".exile") && !there2(key) && !there2(update + edgeId) && !there2(soft + @"Classes\MSEdgeHTM") && Registry.GetValue(@"HKEY_CURRENT_USER\" + soft + "RegisteredApplications", "Microsoft Edge", null) == null
+                    && Registry.GetValue(@"HKEY_CURRENT_USER\" + root + "\\" + run, "MicrosoftEdgeAutoLaunch_1", null) == null && !File.Exists(Path.Combine(links, "Microsoft Edge.lnk"));
+                Func<bool> kept = () => File.Exists(ms + @"\EdgeWebView\Application\msedgewebview2.exe") && File.Exists(ms + @"\EdgeCore\1.0\msedge.dll") && File.Exists(ms + @"\Edge\User Data\Bookmarks") && there2(update + webId) && Registry.GetValue(@"HKEY_CURRENT_USER\" + soft + "RegisteredApplications", "Autre", null) != null
+                    && Registry.GetValue(@"HKEY_CURRENT_USER\" + root + "\\" + run, "Autre", null) != null && File.Exists(Path.Combine(links, "Microsoft Edge WebView.lnk"));
+                Blocker.ShortcutRoots = new[] { links }; install();
+                Ok(!removed() && kept(), "Edge : faux Edge en place");
                 var fake = new Prog { Name = "Microsoft Edge", KeyName = "Microsoft Edge", Hive = RegistryHive.CurrentUser, View = RegistryView.Registry64, Uninstall = "\"" + bat + "\" --uninstall --system-level", Location = dir, Folder = dir, SourceKey = "srcUser" };
                 Func<Prog[], bool> only = delegate(Prog[] list)
                 {
@@ -118,13 +136,39 @@ namespace Exile
                 Expect("Edge sera désinstallé", "Annuler"); w.BlockEdge(); Pump(500);
                 Ok(!blocked() && !File.Exists(args), "Edge : annuler ne fait rien");
 
-                // Windows refuse : bloqué quand même, et l'appli le dit
+                // un fichier d'Edge est retenu : rien n'est supprimé à moitié, l'appli dit lequel, et Edge est bloqué quand même
                 if (!only(new[] { fake })) { Ok(false, "Edge : pas le faux"); return; }
-                Expect("Bloquer Microsoft Edge ?", "Bloquer et désinstaller"); Expect("Windows a refusé de le désinstaller", "Fermer");
-                w.BlockEdge();
-                Ok(Until(() => script.Count == 0 && !w.Busy, 20000), "Edge : refus signalé");
+                Expect("Bloquer Microsoft Edge ?", "Bloquer et désinstaller"); Expect("msedge.dll", "Fermer");
+                using (File.Open(dir + @"\1.0\msedge.dll", FileMode.Open, FileAccess.Read, FileShare.None)) { w.BlockEdge(); Ok(Until(() => script.Count == 0 && !w.Busy, 40000), "Edge retenu : signalé"); }
+                Ok(File.Exists(dir + @"\msedge.exe") && there2(key) && there2(update + edgeId) && File.Exists(Path.Combine(links, "Microsoft Edge.lnk")) && kept(), "Edge retenu : rien n'est supprimé à moitié");
                 Ok(File.Exists(args) && File.ReadAllText(args).Contains("--uninstall --system-level --force-uninstall"), "Edge : désinstalleur lancé sans questions");
-                Ok(blocked() && Programs.EntryExists(fake), "Edge : refusé mais bloqué");
+                Ok(blocked() && Programs.EntryExists(fake), "Edge retenu : bloqué quand même");
+
+                // à l'ouverture : une question, une seule fois par version d'Edge
+                fake.Version = "1.0"; w.Watching = true;
+                if (!only(new[] { fake })) { Ok(false, "Edge : pas le faux"); return; }
+                Settings.Set("edgeAsked", ""); File.Delete(args);
+                Expect("Edge est bloqué, mais il est encore installé", "Laisser"); w.EdgeStillHere(); Pump(300);
+                Ok(script.Count == 0 && !File.Exists(args), "Edge à l'ouverture : laissé");
+                w.EdgeStillHere(); Pump(400); Ok(!w.Busy && !File.Exists(args), "Edge à l'ouverture : la question n'insiste pas");
+                fake.Version = "2.0"; Expect("Exile le supprime de force", "Désinstaller"); w.EdgeStillHere();
+                Ok(Until(() => script.Count == 0 && !w.Busy && File.Exists(args), 40000), "Edge à l'ouverture : son désinstalleur essayé d'abord");
+                w.Watching = false; Ok(removed() && kept() && blocked(), "Edge refuse : supprimé de force, WebView2 et favoris gardés, bloqué");
+
+                // déplacé par Exile : le lien et les vrais fichiers partent
+                install(); string far = Path.Combine(ms, @"Ailleurs\Application"); Directory.CreateDirectory(Path.GetDirectoryName(far)); Directory.Move(dir, far); Fs.CreateJunction(dir, far);
+                List<string> bad = Blocker.ForceEdge(fake); Ok(bad.Count == 0 && removed() && kept() && !Directory.Exists(far), "Edge déplacé : supprimé de force " + string.Join(" / ", bad.ToArray()));
+
+                // jamais autre chose que le dossier d'Edge
+                bool refused = false; install(); fake.Location = ms + @"\EdgeWebView\Application";
+                try { Blocker.ForceEdge(fake); } catch (InvalidOperationException) { refused = true; }
+                fake.Location = dir; Ok(refused && kept() && there2(key), "suppression forcée : un autre dossier est refusé");
+                refused = false; try { Blocker.ForceEdge(new Prog { Name = "Microsoft Edge", KeyName = "Microsoft Edge", Hive = RegistryHive.LocalMachine }); } catch (InvalidOperationException) { refused = true; }
+                Ok(refused, "suppression forcée : jamais le vrai Edge pendant les tests");
+
+                // bouton Désinstaller d'un Edge bloqué : même parcours, pas la fenêtre d'Edge
+                if (!only(new[] { fake })) { Ok(false, "Edge : pas le faux"); return; }
+                Expect("Edge sera désinstallé", "Annuler"); w.Uninstall(new List<Prog> { fake }, false); Pump(300); Ok(script.Count == 0, "Edge bloqué : bouton Désinstaller");
 
                 // déjà bloqué, encore installé : proposé dans Réglages, et cette fois ça marche
                 if (!only(new[] { fake })) { Ok(false, "Edge : pas le faux"); return; }
@@ -137,10 +181,18 @@ namespace Exile
             }
             finally
             {
-                Blocker.TestRoot = ""; Settings.Set("scanAfter", true); Settings.Set("exiled", "");
+                w.Watching = false; Blocker.ShortcutRoots = null; Blocker.TestRoot = ""; Settings.Set("scanAfter", true); Settings.Set("exiled", "");
                 Registry.CurrentUser.DeleteSubKeyTree(key, false); Registry.CurrentUser.DeleteSubKeyTree(root, false);
                 w.Blocked = new List<BlockItem>();
             }
+        }
+
+        static void Link(string lnk, string target)
+        {
+            Type t = Type.GetTypeFromProgID("WScript.Shell"); object sh = Activator.CreateInstance(t);
+            object sc = t.InvokeMember("CreateShortcut", System.Reflection.BindingFlags.InvokeMethod, null, sh, new object[] { lnk });
+            sc.GetType().InvokeMember("TargetPath", System.Reflection.BindingFlags.SetProperty, null, sc, new object[] { target });
+            sc.GetType().InvokeMember("Save", System.Reflection.BindingFlags.InvokeMethod, null, sc, null);
         }
 
         [STAThread]
@@ -206,7 +258,7 @@ namespace Exile
                 Press(Find(w, "Tout vider"));
                 Ok(Until(() => script.Count == 0 && !w.Busy && w.Batches.Count == 0, 10000), "quarantaine vidée");
 
-                Edge(Path.Combine(tmp, "Edge")); w.Reload(); Ok(Until(() => !w.Loading, 30000), "liste relue");
+                Edge(Path.Combine(tmp, @"Microsoft\Edge\Application")); w.Reload(); Ok(Until(() => !w.Loading, 30000), "liste relue");
 
                 // 5. réglages : langue, taille et thèmes à chaud, sans perdre la liste
                 int n = w.All.Count;
