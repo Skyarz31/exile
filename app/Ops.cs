@@ -21,6 +21,15 @@ namespace Exile
     {
         public static long FreeOn(string root) { try { return new DriveInfo(root).AvailableFreeSpace; } catch { return 0; } }
 
+        // Les applis du Store et les dossiers orphelins n'ont pas de désinstalleur à contourner.
+        public static bool CanForce(Prog p) { return !p.IsStore && !p.IsFolder && !p.IsProtected; }
+
+        // Éléments utilisés en ce moment : Windows les retirera au prochain démarrage.
+        public static void TellLater(CleanResult r)
+        {
+            if (r != null && r.Later.Count > 0) Dlg.Show(L.T("Restart the computer to finish", "Redémarre l'ordinateur pour finir"), L.T("These items are in use. Windows will remove them at the next restart. Restart before you install this program again.", "Ces éléments sont en cours d'utilisation. Windows les retirera au prochain redémarrage. Redémarre avant de réinstaller ce programme."), r.Later.Select(x => "•  " + x.Path), null, false);
+        }
+
         // Désinstalle un ou plusieurs programmes, à la suite. forced : on n'exécute pas le désinstalleur (cassé ou absent),
         // on propose directement de retirer ce qui appartient au programme.
         // decided : les choix sont déjà faits et confirmés (bloquer Edge le désinstalle) : aucune autre question, et le blocage est posé même si
@@ -46,7 +55,12 @@ namespace Exile
             }
             else if (forced)
             {
-                if (!Dlg.Show(list[0].Name, L.T("Use this only if its own uninstaller is missing or broken. It will not be run: the app lists what belongs to the program and you choose what goes. Nothing is removed before you confirm that list.",
+                if (list.Count > 1)
+                {
+                    if (!Dlg.Show(L.Count(list.Count, "program", "programs", "programme", "programmes"), L.T("Use this only if their own uninstallers are missing or broken. They will not be run: the app lists what belongs to these programs and you choose what goes. Nothing is removed before you confirm that list.",
+                        "À utiliser seulement si leurs désinstalleurs sont absents ou cassés. Ils ne seront pas lancés : l'appli liste ce qui appartient à ces programmes et tu choisis ce qui part. Rien n'est retiré avant que tu confirmes cette liste."), list.Select(p => "•  " + p.Name), L.T("List its files", "Lister ses éléments"), false)) return;
+                }
+                else if (!Dlg.Show(list[0].Name, L.T("Use this only if its own uninstaller is missing or broken. It will not be run: the app lists what belongs to the program and you choose what goes. Nothing is removed before you confirm that list.",
                     "À utiliser seulement si son désinstalleur est absent ou cassé. Il ne sera pas lancé : l'appli liste ce qui appartient au programme et tu choisis ce qui part. Rien n'est retiré avant que tu confirmes cette liste."), null, L.T("List its files", "Lister ses éléments"), false)) return;
             }
             var opt = decided ?? new UninstallOptions { RestorePoint = Settings.RestorePoint, Quiet = Settings.Quiet };
@@ -61,6 +75,7 @@ namespace Exile
             foreach (string d in list.Select(p => p.Drive).Distinct()) before[d] = FreeOn(d);
             List<Prog> snapshot = All.ToList();
             var leftovers = new List<Residue>();
+            var byForce = new HashSet<Prog>(); CleanResult folderResult = null;
             var stuck = new List<Prog>(); var gone = new List<Prog>(); var errors = new List<string>();
             var profiles = new Dictionary<Prog, AppProfile>();
             int done = 0;
@@ -88,9 +103,10 @@ namespace Exile
                         if (item.AsLink) items.Add(new Residue { Kind = ResKind.Folder, Path = Locator.RealPath(p.Location).TrimEnd('\\'), Size = p.SizeBytes, Reason = "rMovedDir" });
                         CleanResult cr = await Task.Run(() => Cleaner.Run(items, p.Name, false, opt.Permanent, null));
                         errors.AddRange(cr.Errors);
+                        if (folderResult == null) folderResult = cr; else folderResult.Later.AddRange(cr.Later);
                         removed = cr.Errors.Count == 0;
                     }
-                    else if (forced) removed = true;
+                    else if (forced || (decided == null && list.Count > 1 && !p.IsStore && UninstallCommand.For(p, false).Missing)) { byForce.Add(p); removed = true; }   // désinstalleur absent, dans un lot : on passe directement à la liste de ce qui lui appartient
                     else
                     {
                         UninstallCommand cmd = UninstallCommand.For(p, opt.Quiet);
@@ -127,10 +143,10 @@ namespace Exile
                 }
                 // Les restes sont cherchés quand TOUS les désinstalleurs ont fini, et comparés à ce qui est encore vraiment installé : sinon un
                 // programme du lot, annulé ou pas encore désinstallé, passerait pour un reste d'un autre.
-                if ((forced || Settings.ScanAfter) && gone.Count > 0)
+                if ((byForce.Count > 0 || Settings.ScanAfter) && gone.Count > 0)
                 {
                     List<Prog> live = await Task.Run(() => snapshot.Where(o => !gone.Contains(o) && Programs.EntryExists(o)).ToList());
-                    foreach (Prog each in gone)
+                    foreach (Prog each in gone.Where(g => Settings.ScanAfter || byForce.Contains(g)))
                     {
                         Prog p = each;
                         Begin((gone.Count > 1 ? "(" + (gone.IndexOf(p) + 1) + "/" + gone.Count + ")  " : "") + string.Format(L.T("Looking for what {0} left behind...", "Recherche des restes de {0}..."), p.Name));
@@ -145,7 +161,10 @@ namespace Exile
             bool banned = ban != null && (gone.Count > 0 || decided != null) && SetBlocked(ban, true);
             if (banned && gone.Count > 0) Remember(ban.Name);
             Reload();
-            if (errors.Count > 0) Dlg.Show(L.T("Not everything went well", "Tout n'a pas marché"), L.T("Here is what failed. Everything else was done normally.", "Voici ce qui a échoué. Tout le reste s'est déroulé normalement."), errors, null, false);
+            TellLater(folderResult);
+            List<Prog> hard = forced || decided != null ? new List<Prog>() : stuck.Where(p => CanForce(p) && !Blocker.IsEdge(p)).ToList();
+            bool force = false;   // proposé dès qu'un désinstalleur refuse ou échoue, même pour un seul programme du lot
+            if (errors.Count > 0) force = Dlg.Show(L.T("Not everything went well", "Tout n'a pas marché"), L.T("Here is what failed. Everything else was done normally.", "Voici ce qui a échoué. Tout le reste s'est déroulé normalement."), errors, hard.Count > 0 ? L.T("Force removal...", "Forcer la suppression...") : null, false, hard.Count > 0 ? L.T("Leave it", "Laisser") : null);
             if (stuck.Count > 0 && errors.Count == 0)
             {
                 string msg = stuck.Count == 1 ? string.Format(L.T("{0} is still installed: its uninstaller was cancelled or did not finish. Its leftovers were not searched.", "{0} est encore installé : son désinstalleur a été annulé ou n'a pas fini. Ses restes n'ont pas été cherchés."), stuck[0].Name)
@@ -155,10 +174,7 @@ namespace Exile
                 {
                     if (Dlg.Show(L.T("Still installed", "Toujours installé"), msg + " " + L.T("You can block it: Exile then removes it by force, and it can no longer open.", "Tu peux le bloquer : Exile le supprime alors de force, et il ne peut plus s'ouvrir."), null, L.T("Block...", "Bloquer..."), false, L.T("Leave it", "Laisser"))) Block(stuck[0]);
                 }
-                else if (stuck.Count == 1 && !stuck[0].IsStore && !stuck[0].IsFolder)
-                {
-                    if (Dlg.Show(L.T("Still installed", "Toujours installé"), msg, null, L.T("Force removal...", "Forcer la suppression..."), false, L.T("Leave it", "Laisser"))) { Uninstall(stuck, true); return; }
-                }
+                else if (hard.Count > 0) force = Dlg.Show(L.T("Still installed", "Toujours installé"), msg, stuck.Count > 1 ? stuck.Select(p => "•  " + p.Name) : null, L.T("Force removal...", "Forcer la suppression..."), false, L.T("Leave it", "Laisser"));
                 else Dlg.Show(L.T("Still installed", "Toujours installé"), msg, stuck.Count > 1 ? stuck.Select(p => "•  " + p.Name) : null, null, false);
             }
             string title = list.Count == 1 ? list[0].Name : L.Count(list.Count, "program", "programs", "programme", "programmes");
@@ -170,7 +186,8 @@ namespace Exile
                 bool quarantined = folders.Count > 0 && !opt.Permanent;
                 Toast.Show(string.Format(quarantined ? L.T("{0}: moved to quarantine. Empty it to free the space.", "{0} : mis en quarantaine. Vide-la pour libérer la place.") : L.T("{0}: removed, nothing left behind.", "{0} : supprimé, aucun reste."), title) + "   " + gain);
             }
-            else if (forced) Toast.Show(L.T("Nothing found that clearly belongs to this program.", "Rien trouvé qui appartienne clairement à ce programme."));
+            else if (forced && !force) Toast.Show(L.T("Nothing found that clearly belongs to this program.", "Rien trouvé qui appartienne clairement à ce programme."));
+            if (force) Uninstall(hard, true);
         }
 
         // Des programmes tournent-ils depuis ces dossiers ? Si oui, demande avant de les fermer. Retourne false si l'utilisateur renonce.
@@ -316,6 +333,7 @@ namespace Exile
             End();
             if (r != null && r.Errors.Count > 0) fail = r.Errors[0];
             if (fail != null) Dlg.Show(name, fail, null, null, false);
+            else if (r.Later.Count > 0) TellLater(r);
             else Toast.Show(string.Format(L.T("{0} is in quarantine: empty it to free {1}.", "{0} est en quarantaine : vide-la pour libérer {1}."), name, L.Size(size)));
             if (fail == null) Get<DiskPage>().Gone(path, size);
             RefreshBatches();
@@ -617,6 +635,7 @@ namespace Exile
                 return;
             }
             Load(rows.Select(r => r.R).Where(r => !res.Done.Contains(r)).ToList());
+            MainWindow.TellLater(res);
             if (res.Errors.Count > 0) Dlg.Show(L.T("Some items stayed in place", "Certains éléments sont restés"), string.Format(L.T("{0} handled. These could not be:", "{0} traités. Ceux-ci n'ont pas pu l'être :"), L.Count(res.Ok, "item", "items", "élément", "éléments")), res.Errors, null, false);
             else
             {

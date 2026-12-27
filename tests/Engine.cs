@@ -103,6 +103,19 @@ namespace Exile
             Cleaner.DataDir = keep;
             Ok(Cleaner.IsQuarantine("SZ-Quarantine") && Cleaner.IsQuarantine(Cleaner.QuarantineName) && !Cleaner.IsQuarantine("Documents"), "anciens et nouveaux noms de quarantaine");
 
+            // --- installation : l'exe, les réglages et les données suivent, l'original reste
+            string ini = Settings.FilePath, place = Path.Combine(work, "installé"); Make(Cleaner.DataDir, @"batches\1\manifest.txt"); Settings.Set("theme", "dark");
+            try
+            {
+                string exe = Setup.Install("\"" + place + "\\\"", false);
+                Ok(exe == Path.Combine(place, "Exile.exe") && new FileInfo(exe).Length == new FileInfo(Updates.Exe).Length && File.Exists(Path.Combine(place, @"Exile-Data\batches\1\manifest.txt")), "installation : fichiers copiés");
+                Settings.Load(); Ok(Settings.On("installed", false) && Settings.Get("theme", "") == "dark", "installation : réglages repris");
+                Settings.Set("theme", "light"); Settings.FilePath = ini; Settings.Load(); Ok(!Settings.On("installed", false), "installation : l'original n'est pas marqué");
+                Setup.Install(place, false); Eq(Settings.Get("theme", ""), "light", "réinstallation : réglages gardés");
+                Ok(Fails(delegate { Setup.Install("Exile", false); }).Length > 0, "installation : chemin incomplet refusé");
+            }
+            finally { Settings.FilePath = ini; Settings.Load(); }
+
             Blocking();
             Publishing();
         }

@@ -503,3 +503,14 @@ If its own uninstaller refuses, Exile removes it by force.	Se o desinstalador de
 Edge refuses to be uninstalled. Removing it by force...	O Edge se recusa a ser desinstalado. Removendo à força...
 Edge is blocked: it can no longer open. But it is still installed. Restart the computer, then try again in Settings.	O Edge está bloqueado: não pode mais abrir. Mas ainda está instalado. Reinicie o computador e tente de novo em Configurações.
 You can block it: Exile then removes it by force, and it can no longer open.	Você pode bloqueá-lo: o Exile então o remove à força, e ele não pode mais abrir.
+Restart the computer to finish	Reinicie o computador para terminar
+These items are in use. Windows will remove them at the next restart. Restart before you install this program again.	Estes itens estão em uso. O Windows vai removê-los na próxima reinicialização. Reinicie antes de instalar este programa de novo.
+Use this only if their own uninstallers are missing or broken. They will not be run: the app lists what belongs to these programs and you choose what goes. Nothing is removed before you confirm that list.	Use só se os desinstaladores desses programas estiverem ausentes ou quebrados. Eles não serão executados: o app lista o que pertence a esses programas e você escolhe o que sai. Nada é removido antes de você confirmar essa lista.
+Windows hides some scheduled tasks from ordinary programs.	O Windows esconde algumas tarefas agendadas dos programas comuns.
+Exile copies itself to this folder, with a shortcut on the desktop and in the Start menu. You can then delete the downloaded file.	O Exile se copia para esta pasta, com um atalho na área de trabalho e no menu Iniciar. Depois você pode apagar o arquivo baixado.
+Browse...	Procurar...
+Install Exile	Instalar o Exile
+Use without installing	Usar sem instalar
+Install	Instalar
+Exile could not be installed in this folder. Choose another one.	Não foi possível instalar o Exile nesta pasta. Escolha outra.
+the full path of a folder is needed, such as C:\Exile	é preciso o caminho completo de uma pasta, como C:\Exile

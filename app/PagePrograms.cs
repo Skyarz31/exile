@@ -436,6 +436,8 @@ namespace Exile
                 if (sel.Count > 14) s.Children.Add(Ui.Text("...", 13, "TMuted"));
                 Add(actions, string.Format(L.T("Uninstall all {0}", "Désinstaller les {0}"), sel.Count), "\uE74D", "AccentButton", !Main.Busy, delegate { Main.Uninstall(sel, false); });
                 Add(actions, L.T("Move them...", "Les déplacer..."), "\uE8DE", "SzButton", !Main.Busy && sel.All(p => !p.IsStore), delegate { Main.Move(sel); });
+                List<Prog> hard = sel.Where(MainWindow.CanForce).ToList();
+                if (hard.Count > 0) Add(actions, L.T("Stuck? Force the removal", "Ça bloque ? Forcer la suppression"), null, "QuietButton", !Main.Busy, delegate { Main.Uninstall(hard, true); });
                 Add(actions, L.T("Clear selection", "Annuler la sélection"), null, "QuietButton", true, delegate { hidden.Clear(); list.SelectedItems.Clear(); ShowDetails(); });
             }
             else
@@ -519,6 +521,8 @@ namespace Exile
             {
                 Ui.Item(m, string.Format(L.T("Move {0} programs to another drive...", "Déplacer {0} programmes vers un autre disque..."), sel.Count), "\uE8DE", !Main.Busy && sel.All(p => !p.IsStore), delegate { Main.Move(sel); });
                 Ui.Item(m, string.Format(L.T("Uninstall {0} programs...", "Désinstaller {0} programmes..."), sel.Count), "\uE74D", !Main.Busy, delegate { Main.Uninstall(sel, false); });
+                List<Prog> hard = sel.Where(MainWindow.CanForce).ToList();
+                if (hard.Count > 0) Ui.Item(m, L.T("Force removal...", "Forcer la suppression..."), "\uE75C", !Main.Busy, delegate { Main.Uninstall(hard, true); });
             }
             return m;
         }

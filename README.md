@@ -4,7 +4,7 @@
 
 A **free, open-source uninstaller for Windows**: it removes a program, then what it left behind, and can stop it from coming back.
 
-- One small file (`Exile.exe`, under 1 MB). Nothing to install.
+- One small file (`Exile.exe`, under 1 MB). It installs itself in one click, without administrator rights.
 - No ads, no account, **no telemetry**. The only network access is an optional, anonymous check for new versions (see [Updates](#updates)).
 - Opens without administrator rights: Windows only asks when an action needs them.
 - What you clean goes to a **quarantine** first, so that a mistake can be undone.
@@ -16,8 +16,8 @@ A **free, open-source uninstaller for Windows**: it removes a program, then what
 
 1. Open the [**latest release**](https://github.com/Skyarz31/exile/releases/latest).
 2. Under **Assets**, download **`Exile.exe`**.
-3. Put it in a folder you own and want to keep it in, for example `C:\Users\<you>\Apps\Exile\`.
-4. Double-click `Exile.exe`.
+3. Double-click `Exile.exe`.
+4. The first time, Exile shows where it will be installed (`C:\Users\<you>\AppData\Local\Programs\Exile` unless you choose another folder). Click **Install**: you can then empty your Downloads folder. **Use without installing** keeps it where it is.
 5. **If Windows SmartScreen shows "Windows protected your PC":** the file is not code-signed. Click **More info**, then **Run anyway**.
 
 **Optional: check your download.** Each release has a `SHA256SUMS.txt` file. In PowerShell, from the folder that contains the exe:
@@ -53,7 +53,7 @@ Windows 10 or Windows 11, 64-bit. .NET Framework 4.8, which is part of Windows.
 
 1. In **Quarantine**, empty what you no longer need (or put it back).
 2. In **Settings → Blocked programs**, unblock what you want to be able to open again.
-3. Delete `Exile.exe`, `settings.ini` and the `Exile-Data` folder next to it. If the exe is in Program Files, those two are in `%LocalAppData%\Exile`.
+3. Delete the shortcuts, `Exile.exe`, `settings.ini` and the `Exile-Data` folder next to it (all in the folder chosen at installation). If the exe is in Program Files, those two are in `%LocalAppData%\Exile`.
 
 ## What it does
 
@@ -112,6 +112,7 @@ Safeguards:
 - Never the folders or keys of another installed program, and never system folders.
 - A folder whose name has nothing to do with the program, or that was only guessed, is shown but never ticked.
 - By default files go to a **quarantine** (a hidden `Exile-Quarantine` folder at the root of each drive).
+- What a program still has open is moved or deleted by Windows at the next restart, and Exile tells you so.
 - Every registry key, service and scheduled task is **exported** (`.reg` / `.xml`) before it is deleted: no backup, no deletion.
 - **Simulate** changes nothing and writes on each line what would happen.
 - A **journal** is written to `Exile-Data\journal.log`.

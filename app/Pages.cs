@@ -294,7 +294,16 @@ namespace Exile
             RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto }); RowDefinitions.Add(new RowDefinition());
             Border seg = Ui.Segmented(view, delegate(string v) { view = v; loaded = false; list.ItemsSource = null; Shown(); }, "programs", L.T("Programs", "Programmes"), "services", L.T("Services", "Services"));
             seg.HorizontalAlignment = HorizontalAlignment.Left;
-            Ui.At(this, Ui.Margin(seg, 0, 0, 0, 10), 0, 0);
+            Grid bar = Ui.Cols(-1, 0, -1);
+            Ui.At(bar, seg, 0, 0);
+            if (Admin.Missing)
+            {
+                TextBlock hint = Ui.Text(L.T("Windows hides some scheduled tasks from ordinary programs.", "Windows cache certaines tâches planifiées aux programmes ordinaires."), 12.5, "TMuted");
+                hint.VerticalAlignment = VerticalAlignment.Center;
+                Ui.At(bar, Ui.Margin(hint, 14, 0, 14, 0), 0, 1);
+                Ui.At(bar, Ui.Button(L.T("Restart as administrator now", "Redémarrer en administrateur maintenant"), null, "SzButton", delegate { if (!Main.Busy) Main.NeedAdmin("", "startup", null); }), 0, 2);
+            }
+            Ui.At(this, Ui.Margin(bar, 0, 0, 0, 10), 0, 0);
             Grid head = Ui.Cols(58, 0, 190, 150, 108);
             string[] names = { L.T("Name", "Nom"), L.T("Publisher", "Éditeur"), L.T("Source", "Source"), L.T("Starts", "Lancé") };
             for (int i = 0; i < 4; i++) { TextBlock t = Ui.Text(names[i], 12, "TMuted", true); t.VerticalAlignment = VerticalAlignment.Center; Ui.At(head, t, 0, i + 1); }

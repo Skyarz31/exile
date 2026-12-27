@@ -503,3 +503,14 @@ If its own uninstaller refuses, Exile removes it by force.	Kendi kaldırıcısı
 Edge refuses to be uninstalled. Removing it by force...	Edge kaldırılmayı reddediyor. Zorla kaldırılıyor...
 Edge is blocked: it can no longer open. But it is still installed. Restart the computer, then try again in Settings.	Edge engellendi: artık açılamaz. Ama hâlâ yüklü. Bilgisayarı yeniden başlat, sonra Ayarlar'dan tekrar dene.
 You can block it: Exile then removes it by force, and it can no longer open.	Onu engelleyebilirsin: Exile o zaman onu zorla kaldırır ve artık açılamaz.
+Restart the computer to finish	Bitirmek için bilgisayarı yeniden başlatın
+These items are in use. Windows will remove them at the next restart. Restart before you install this program again.	Bu öğeler kullanımda. Windows bunları bir sonraki yeniden başlatmada kaldıracak. Bu programı tekrar yüklemeden önce yeniden başlatın.
+Use this only if their own uninstallers are missing or broken. They will not be run: the app lists what belongs to these programs and you choose what goes. Nothing is removed before you confirm that list.	Yalnızca kendi kaldırıcıları yoksa veya bozuksa kullanın. Kaldırıcılar çalıştırılmaz: uygulama bu programlara ait olanları listeler, neyin gideceğini siz seçersiniz. Listeyi onaylamadan hiçbir şey kaldırılmaz.
+Windows hides some scheduled tasks from ordinary programs.	Windows bazı zamanlanmış görevleri sıradan programlardan gizler.
+Exile copies itself to this folder, with a shortcut on the desktop and in the Start menu. You can then delete the downloaded file.	Exile kendini bu klasöre kopyalar, masaüstüne ve Başlat menüsüne kısayol ekler. Ardından indirilen dosyayı silebilirsiniz.
+Browse...	Gözat...
+Install Exile	Exile'ı yükle
+Use without installing	Yüklemeden kullan
+Install	Yükle
+Exile could not be installed in this folder. Choose another one.	Exile bu klasöre yüklenemedi. Başka bir klasör seçin.
+the full path of a folder is needed, such as C:\Exile	bir klasörün tam yolu gerekli, örneğin C:\Exile
