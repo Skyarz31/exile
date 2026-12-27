@@ -28,7 +28,7 @@ namespace Exile
 {
     static class App
     {
-        public const string Version = "0.9.2";   // seule source du numéro : build.ps1, l'exe et le workflow de publication le lisent ici
+        public const string Version = "0.9.3";   // seule source du numéro : build.ps1, l'exe et le workflow de publication le lisent ici
         public static ImageSource Icon;
 
         [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
@@ -53,7 +53,7 @@ namespace Exile
                     return;
                 }
                 Cleaner.AdoptOldData(AppDomain.CurrentDomain.BaseDirectory);
-                Cleaner.ScanDrives = true;
+                Cleaner.ScanDrives = true; Cleaner.AtRestart = true;
                 Updates.CleanupOld(Updates.Exe);
                 Application app = Create();
                 app.DispatcherUnhandledException += delegate(object s, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
@@ -62,6 +62,7 @@ namespace Exile
                     e.Handled = true;
                     Dlg.Error(L.T("Something went wrong: ", "Un problème est survenu : ") + e.Exception.Message + "\n\n" + L.T("Details are in the journal.", "Les détails sont dans le journal."));
                 };
+                if (!args.Contains("--resume") && Setup.Offer(app)) return;
                 app.Run(new MainWindow { Pending = Resume.Decode(Admin.Argument(args, "--resume")) });
             }
         }

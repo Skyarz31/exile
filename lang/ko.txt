@@ -503,3 +503,14 @@ If its own uninstaller refuses, Exile removes it by force.	자체 제거 프로�
 Edge refuses to be uninstalled. Removing it by force...	Edge가 제거를 거부합니다. 강제로 제거하는 중...
 Edge is blocked: it can no longer open. But it is still installed. Restart the computer, then try again in Settings.	Edge가 차단되어 더 이상 열리지 않습니다. 하지만 아직 설치되어 있습니다. 컴퓨터를 다시 시작한 다음 설정에서 다시 시도하세요.
 You can block it: Exile then removes it by force, and it can no longer open.	차단할 수 있습니다. 그러면 Exile이 강제로 제거하고 더 이상 열리지 않습니다.
+Restart the computer to finish	마치려면 컴퓨터를 다시 시작하세요
+These items are in use. Windows will remove them at the next restart. Restart before you install this program again.	이 항목들은 사용 중입니다. 다음에 다시 시작할 때 Windows가 제거합니다. 이 프로그램을 다시 설치하기 전에 컴퓨터를 다시 시작하세요.
+Use this only if their own uninstallers are missing or broken. They will not be run: the app lists what belongs to these programs and you choose what goes. Nothing is removed before you confirm that list.	자체 제거 프로그램이 없거나 고장 난 경우에만 사용하세요. 제거 프로그램은 실행되지 않으며, 앱이 이 프로그램들에 속한 항목을 나열하면 무엇을 지울지 직접 선택합니다. 확인하기 전에는 아무것도 제거되지 않습니다.
+Windows hides some scheduled tasks from ordinary programs.	Windows는 일부 예약된 작업을 일반 프로그램에 숨깁니다.
+Exile copies itself to this folder, with a shortcut on the desktop and in the Start menu. You can then delete the downloaded file.	Exile이 이 폴더에 복사되고 바탕 화면과 시작 메뉴에 바로 가기가 만들어집니다. 그런 다음 다운로드한 파일을 삭제해도 됩니다.
+Browse...	찾아보기...
+Install Exile	Exile 설치
+Use without installing	설치하지 않고 사용
+Install	설치
+Exile could not be installed in this folder. Choose another one.	이 폴더에 Exile을 설치할 수 없습니다. 다른 폴더를 선택하세요.
+the full path of a folder is needed, such as C:\Exile	C:\Exile처럼 폴더의 전체 경로가 필요합니다

@@ -24,6 +24,7 @@ namespace Exile
         public string BatchId = "";
         public readonly List<string> Errors = new List<string>();
         public readonly List<Residue> Done = new List<Residue>();
+        public readonly List<Residue> Later = new List<Residue>();   // en cours d'utilisation : partiront au prochain redémarrage (comptés aussi dans Done)
     }
 
     static class Cleaner
@@ -35,6 +36,7 @@ namespace Exile
         // Chercher aussi les lots sur les disques eux-mêmes, et pas seulement dans Exile-Data. Activé par App.Main uniquement : ainsi, un
         // test qui vide "sa" quarantaine ne peut jamais voir la vraie.
         public static bool ScanDrives;
+        public static bool AtRestart;   // confier à Windows ce qui est verrouillé. Activé par App.Main uniquement : un test ne laisse rien en attente
         public const string Side = "_sz";   // copie du manifeste et des sauvegardes, dans le dossier de quarantaine lui-même
         // Dossier de données : à côté de l'exe (portable). Les tests le redirigent ailleurs.
         public static string DataDir = Path.Combine(Settings.Home, "Exile-Data");
@@ -100,7 +102,7 @@ namespace Exile
             catch (Exception ex) { output = ex.Message; return -1; }
         }
 
-        public static void DeleteTree(string path) { Fs.Delete(path); }
+        public static void DeleteTree(string path) { Fs.Delete(path, true); }
 
         static bool RegExport(string fullKey, string file)
         {
@@ -207,7 +209,8 @@ namespace Exile
             if (!Fs.Exists(r.Path)) return;   // déjà parti
             if (permanent)
             {
-                DeleteTree(r.Path);
+                try { DeleteTree(r.Path); }
+                catch (IOException) { if (!AtRestart || !Fs.DeleteAtRestart(r.Path)) throw; result.Later.Add(r); Log("DELETE AT RESTART", r.Path); return; }
                 result.DeletedBytes += r.Size;
                 Log("DELETE", r.Path);
                 return;
@@ -218,20 +221,26 @@ namespace Exile
             Directory.CreateDirectory(qroot);
             try { File.SetAttributes(Path.Combine(vol, QuarantineName), FileAttributes.Hidden | FileAttributes.Directory); } catch { }
             string dest = Path.Combine(qroot, idx + "_" + Path.GetFileName(r.Path));
-            try { if (Directory.Exists(real)) Directory.Move(real, dest); else File.Move(real, dest); }
-            catch (IOException)
+            Action move = delegate { if (Directory.Exists(real)) Directory.Move(real, dest); else File.Move(real, dest); };
+            bool later = false; Exception refused = null;
+            try { move(); } catch (IOException ex) { refused = ex; } catch (UnauthorizedAccessException ex) { refused = ex; }
+            // Refusé : soit les droits du dossier excluent les administrateurs, soit un de ses fichiers est ouvert.
+            if (refused != null && Fs.Denied(real) && Rights.TakeFile(real)) try { move(); refused = null; } catch (IOException ex) { refused = ex; } catch (UnauthorizedAccessException ex) { refused = ex; }
+            if (refused != null && AtRestart && Admin.Is && Fs.Exists(real) && !Fs.Exists(dest)) { refused = null; later = true; }
+            if (refused != null)
             {
                 try { if (!Directory.EnumerateFileSystemEntries(qroot).Any()) Directory.Delete(qroot); } catch { }
                 if (Fs.Exists(r.Path) && !Fs.Exists(dest)) throw new IOException(L.T("in use: close the program and try again", "en cours d'utilisation : ferme le programme et réessaie"));
-                throw;
+                throw refused;
             }
             string line = "F|" + r.Path + "|" + dest + "|" + r.Size.ToString(CultureInfo.InvariantCulture);
             try { note(line); }
             catch   // impossible de noter où il est : on le remet, sinon il serait introuvable
             {
-                if (Directory.Exists(dest)) Directory.Move(dest, real); else File.Move(dest, real);
+                if (Directory.Exists(dest)) Directory.Move(dest, real); else if (File.Exists(dest)) File.Move(dest, real);
                 throw;
             }
+            if (later && !Fs.MoveAtRestart(real, dest)) throw new IOException(L.T("in use: close the program and try again", "en cours d'utilisation : ferme le programme et réessaie"));   // après la note : une fois demandé, cela ne s'annule plus
             try   // noté aussi sur place : même si Exile-Data est perdu, on saura d'où vient ce fichier
             {
                 string side = Path.Combine(qroot, Side), copy = Path.Combine(side, "manifest.txt");
@@ -239,8 +248,8 @@ namespace Exile
                 File.AppendAllText(copy, (File.Exists(copy) ? "" : result.Header + "\r\n") + line + "\r\n", Encoding.UTF8);
             }
             catch { }
-            result.QuarantinedBytes += r.Size;
-            Log("QUARANTINE", r.Path + " -> " + dest);
+            if (later) result.Later.Add(r); else result.QuarantinedBytes += r.Size;
+            Log(later ? "QUARANTINE AT RESTART" : "QUARANTINE", r.Path + " -> " + dest);
         }
 
         static void CleanRegistry(Residue r, string batchDir, int idx, Action<string> note)
@@ -261,11 +270,13 @@ namespace Exile
                     Log("REG VALUE DELETE", full + " [" + r.ValueName + "]");
                     return;
                 }
-                using (RegistryKey k = bk.OpenSubKey(r.SubPath)) if (k == null) return;   // déjà partie
+                try { using (RegistryKey k = bk.OpenSubKey(r.SubPath)) if (k == null) return; }   // déjà partie
+                catch (System.Security.SecurityException) { if (!Rights.TakeKey(r.Hive, r.SubPath)) throw; }
                 string rf = Path.Combine(batchDir, "reg_" + idx + ".reg");
-                if (!RegExport(full, rf)) throw new IOException(L.T("backup failed, not deleted", "sauvegarde impossible, non supprimé"));   // pas de sauvegarde = pas de suppression
+                if (!RegExport(full, rf) && !(Rights.TakeKey(r.Hive, r.SubPath) && RegExport(full, rf))) throw new IOException(L.T("backup failed, not deleted", "sauvegarde impossible, non supprimé"));   // pas de sauvegarde = pas de suppression
                 note("R|" + rf);
-                bk.DeleteSubKeyTree(r.SubPath, false);
+                try { bk.DeleteSubKeyTree(r.SubPath, false); }
+                catch (Exception) { if (!Rights.TakeKey(r.Hive, r.SubPath)) throw; bk.DeleteSubKeyTree(r.SubPath, false); }
                 Log("REG DELETE", full + " (backup " + rf + ")");
             }
         }
@@ -283,7 +294,7 @@ namespace Exile
                 Thread.Sleep(500);
             }
             int rc = Exec("sc.exe", "delete \"" + r.Path + "\"", out o);
-            if (rc != 0 && rc != 1060) throw new IOException("sc delete : " + o.Trim());
+            if (rc != 0 && rc != 1060 && rc != 1072) throw new IOException("sc delete : " + o.Trim());
             Log("SERVICE DELETE", r.Path + " (backup " + rf + ")");
         }
 
@@ -338,6 +349,7 @@ namespace Exile
         public long Size;   // taille des fichiers en quarantaine
         public bool Missing;   // des fichiers notés dans le manifeste n'existent plus
         public string Offline = "";   // disque débranché ("E:")
+        public bool Waiting;   // des fichiers n'arriveront qu'au prochain démarrage de Windows
         internal bool FromDrive;      // retrouvé sur le disque, sans Exile-Data
     }
 
@@ -382,7 +394,7 @@ namespace Exile
                 long s = 0;
                 bool noted = f.Length > 3 && long.TryParse(f[3], NumberStyles.None, CultureInfo.InvariantCulture, out s);
                 if (!Directory.Exists(f[2].Substring(0, 3))) { b.Offline = f[2].Substring(0, 2); b.Size += s; continue; }
-                if (!Fs.Exists(f[2])) { b.Missing = true; continue; }
+                if (!Fs.Exists(f[2])) { if (Fs.ComesAtRestart(f[2])) b.Waiting = true; else b.Missing = true; continue; }
                 b.Size += noted ? s : Disk.SizeOf(f[2], CancellationToken.None);   // sans taille : lots créés par une version précédente
             }
         }
@@ -480,9 +492,15 @@ namespace Exile
             return File.Exists(near) ? near : noted;
         }
 
+        // Des fichiers de ce lot sont encore à leur place, et Windows les amènera ici au prochain démarrage. D'ici là on ne touche pas au lot :
+        // le vider ferait échouer ce déplacement sans rien dire, le remettre serait défait au démarrage. Relu à chaque fois, jamais mémorisé.
+        static bool Waits(QBatch b) { return b.Lines.Select(Fields).Any(f => f[0] == "F" && !Fs.Exists(f[2]) && Fs.ComesAtRestart(f[2])); }
+        static List<string> RestartFirst(QBatch b) { return new List<string> { b.Program + " : " + L.T("Restart the computer to finish", "Redémarre l'ordinateur pour finir") }; }
+
         // Remet les éléments à leur place d'origine. Retourne les erreurs (liste vide = tout restauré).
         public static List<string> Restore(QBatch b)
         {
+            if (Waits(b)) return RestartFirst(b);
             var errors = new List<string>();
             var remaining = new List<string>();
             foreach (string l in Enumerable.Reverse(b.Lines))   // ordre inverse du nettoyage : fichiers d'abord, services à la fin
@@ -530,6 +548,7 @@ namespace Exile
         // Supprime DÉFINITIVEMENT le contenu de la quarantaine (c'est là que l'espace disque est vraiment libéré).
         public static List<string> Purge(QBatch b, Action<string> progress)
         {
+            if (Waits(b)) return RestartFirst(b);
             var errors = new List<string>();
             var remaining = new List<string>();
             foreach (string l in b.Lines)

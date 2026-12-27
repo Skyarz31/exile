@@ -11,6 +11,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
+using Microsoft.Win32;
 
 namespace Exile
 {
@@ -112,14 +113,60 @@ namespace Exile
 
         // Supprime un fichier ou un dossier entier. Un lien est retiré SANS toucher à ce qu'il désigne.
         // Continue malgré les échecs, puis signale le premier : on ne laisse pas un dossier à moitié traité sans le dire.
-        public static void Delete(string path)
+        // force : reprend les droits de ce que Windows refuse de supprimer, si l'appli est en administrateur.
+        public static void Delete(string path, bool force = false)
         {
             string error = null;
-            DeleteInner(path.TrimEnd('\\'), ref error);
+            DeleteInner(path.TrimEnd('\\'), force, ref error);
             if (error != null) throw new IOException(error);
         }
 
-        static void DeleteInner(string path, ref string error)
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "MoveFileExW")]
+        static extern bool MoveFileEx(string from, string to, uint flags);
+
+        // Refusé à cause des droits, et non parce qu'un programme l'utilise ?
+        public static bool Denied(string path)
+        {
+            IntPtr h = CreateFile(Long(path), 0x10000, 7, IntPtr.Zero, 3, 0x02200000, IntPtr.Zero);   // droit de supprimer, sans rien faire
+            if (h == Invalid) return Marshal.GetLastWin32Error() == 5;
+            CloseHandle(h);
+            return false;
+        }
+
+        // Demande à Windows de faire le déplacement ou la suppression au prochain démarrage, avant que quoi que ce soit n'ouvre ces fichiers.
+        public static bool MoveAtRestart(string from, string to) { return MoveFileEx(Long(from), Long(to), 4); }
+
+        // Ce que Windows fera au prochain démarrage. Remplaçable par les tests, qui ne laissent rien en attente.
+        public static Func<string[]> AtRestartList = delegate
+        {
+            try { using (RegistryKey k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\Session Manager")) return k == null ? null : k.GetValue("PendingFileRenameOperations") as string[]; }
+            catch { return null; }
+        };
+        // Un déplacement vers ce chemin attend-il le prochain démarrage ?
+        public static bool ComesAtRestart(string to)
+        {
+            string name = @"\??\" + to.TrimEnd('\\');   // précédé de "!" si la destination peut être remplacée
+            foreach (string s in AtRestartList() ?? new string[0]) if (s.TrimStart('!').Equals(name, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
+        public static bool DeleteAtRestart(string path)   // le contenu d'abord : Windows ne retire que des dossiers vides
+        {
+            path = path.TrimEnd('\\');
+            uint a = GetAttributesNative(Long(path));
+            if (a == 0xFFFFFFFF) return true;
+            if (IsLink(path)) return false;
+            if ((a & AttrDirectory) != 0)
+            {
+                bool denied;
+                List<FsItem> items = List(path, out denied);
+                if (denied) return false;
+                foreach (FsItem it in items) if (!DeleteAtRestart(it.Path)) return false;
+            }
+            return MoveFileEx(Long(path), null, 4);
+        }
+
+        static void DeleteInner(string path, bool force, ref string error)
         {
             uint a = GetAttributesNative(Long(path));
             if (a == 0xFFFFFFFF)
@@ -130,10 +177,21 @@ namespace Exile
             }
             bool dir = (a & AttrDirectory) != 0;
             if (dir && !IsLink(path))
-                foreach (FsItem it in List(path)) DeleteInner(it.Path, ref error);
+            {
+                bool denied;
+                List<FsItem> items = List(path, out denied);
+                if (denied && force && Rights.TakeFile(path)) items = List(path);
+                foreach (FsItem it in items) DeleteInner(it.Path, force, ref error);
+            }
             if ((a & 0x7) != 0) SetAttributesNative(Long(path), dir ? AttrDirectory : AttrNormal);   // lecture seule, caché, système
             bool ok = dir ? RemoveDirectoryNative(Long(path)) : DeleteFileNative(Long(path));
-            if (!ok && error == null) error = path + " : " + new Win32Exception(Marshal.GetLastWin32Error()).Message;
+            int why = ok ? 0 : Marshal.GetLastWin32Error();
+            if (why == 5 && force && Denied(path) && Rights.TakeFile(path))
+            {
+                ok = dir ? RemoveDirectoryNative(Long(path)) : DeleteFileNative(Long(path));
+                why = ok ? 0 : Marshal.GetLastWin32Error();
+            }
+            if (!ok && error == null) error = path + " : " + new Win32Exception(why).Message;
         }
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true, EntryPoint = "CreateFileW")]

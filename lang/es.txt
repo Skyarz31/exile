@@ -503,3 +503,14 @@ If its own uninstaller refuses, Exile removes it by force.	Si su propio desinsta
 Edge refuses to be uninstalled. Removing it by force...	Edge se niega a desinstalarse. Eliminándolo por la fuerza...
 Edge is blocked: it can no longer open. But it is still installed. Restart the computer, then try again in Settings.	Edge está bloqueado: ya no puede abrirse. Pero sigue instalado. Reinicia el ordenador y vuelve a intentarlo en Ajustes.
 You can block it: Exile then removes it by force, and it can no longer open.	Puedes bloquearlo: Exile lo elimina entonces por la fuerza y ya no puede abrirse.
+Restart the computer to finish	Reinicia el ordenador para terminar
+These items are in use. Windows will remove them at the next restart. Restart before you install this program again.	Estos elementos están en uso. Windows los quitará en el próximo reinicio. Reinicia antes de volver a instalar este programa.
+Use this only if their own uninstallers are missing or broken. They will not be run: the app lists what belongs to these programs and you choose what goes. Nothing is removed before you confirm that list.	Úsalo solo si sus propios desinstaladores faltan o están rotos. No se ejecutarán: la aplicación lista lo que pertenece a estos programas y tú eliges qué se va. No se quita nada antes de que confirmes esa lista.
+Windows hides some scheduled tasks from ordinary programs.	Windows oculta algunas tareas programadas a los programas normales.
+Exile copies itself to this folder, with a shortcut on the desktop and in the Start menu. You can then delete the downloaded file.	Exile se copia en esta carpeta, con un acceso directo en el escritorio y en el menú Inicio. Después puedes borrar el archivo descargado.
+Browse...	Examinar...
+Install Exile	Instalar Exile
+Use without installing	Usar sin instalar
+Install	Instalar
+Exile could not be installed in this folder. Choose another one.	Exile no se pudo instalar en esta carpeta. Elige otra.
+the full path of a folder is needed, such as C:\Exile	se necesita la ruta completa de una carpeta, como C:\Exile

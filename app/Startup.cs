@@ -102,8 +102,9 @@ namespace Exile
         static void FromFolder(List<StartItem> list, RegistryHive hive, Environment.SpecialFolder folder)
         {
             string dir = Environment.GetFolderPath(folder);
-            if (!Directory.Exists(dir)) return;
-            foreach (string f in Directory.GetFiles(dir))
+            string[] files;
+            try { files = Directory.GetFiles(dir); } catch { return; }
+            foreach (string f in files)
             {
                 string fn = Path.GetFileName(f);
                 if (fn.Equals("desktop.ini", StringComparison.OrdinalIgnoreCase)) continue;
@@ -116,26 +117,58 @@ namespace Exile
             }
         }
 
+        static object Com(object o, string name, System.Reflection.BindingFlags how, params object[] args) { return o.GetType().InvokeMember(name, how, null, o, args); }
+
+        // Toutes les tâches que Windows accepte de montrer : chemin -> description XML. On les demande au Planificateur lui-même : son dossier
+        // System32\Tasks est illisible sans droits administrateur, et l'appli s'ouvre sans ces droits.
+        static Dictionary<string, string> Tasks()
+        {
+            const System.Reflection.BindingFlags call = System.Reflection.BindingFlags.InvokeMethod, get = System.Reflection.BindingFlags.GetProperty;
+            var found = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                object service = Activator.CreateInstance(Type.GetTypeFromProgID("Schedule.Service"));
+                Com(service, "Connect", call);
+                var folders = new Stack<object>();
+                folders.Push(Com(service, "GetFolder", call, "\\"));
+                while (folders.Count > 0)
+                {
+                    object folder = folders.Pop();
+                    try
+                    {
+                        object tasks = Com(folder, "GetTasks", call, 1);   // 1 : les tâches cachées aussi
+                        for (int i = 1, n = (int)Com(tasks, "Count", get); i <= n; i++)
+                            try { object t = Com(tasks, "Item", get, i); found[(string)Com(t, "Path", get)] = (string)Com(t, "Xml", get); } catch { }
+                    }
+                    catch { }
+                    try
+                    {
+                        object subs = Com(folder, "GetFolders", call, 0);
+                        for (int i = 1, n = (int)Com(subs, "Count", get); i <= n; i++) folders.Push(Com(subs, "Item", get, i));
+                    }
+                    catch { }   // un dossier refusé n'empêche pas de lire les autres
+                }
+            }
+            catch (Exception ex) { Cleaner.Log("ERROR", "tasks: " + ex.Message); }
+            return found;
+        }
+
         // Tâches planifiées déclenchées à l'ouverture de session, hors tâches de Windows.
         static void FromTasks(List<StartItem> list)
         {
-            string root = Environment.GetFolderPath(Environment.SpecialFolder.System) + "\\Tasks";
-            string[] files;
-            try { files = Directory.GetFiles(root, "*", SearchOption.AllDirectories); } catch { return; }
-            foreach (string f in files)
+            foreach (var task in Tasks())
             {
-                string rel = f.Substring(root.Length);
-                if (rel.StartsWith("\\Microsoft\\", StringComparison.OrdinalIgnoreCase)) continue;
-                string xml;
-                try { xml = File.ReadAllText(f); } catch { continue; }
+                string rel = task.Key, xml = task.Value;
+                if (rel.StartsWith("\\Microsoft\\Windows\\", StringComparison.OrdinalIgnoreCase)) continue;
                 if (xml.IndexOf("<LogonTrigger", StringComparison.OrdinalIgnoreCase) < 0 && xml.IndexOf("<BootTrigger", StringComparison.OrdinalIgnoreCase) < 0) continue;
                 Match cmd = Regex.Match(xml, @"<Command>(.*?)</Command>", RegexOptions.Singleline), args = Regex.Match(xml, @"<Arguments>(.*?)</Arguments>", RegexOptions.Singleline);
                 Match settings = Regex.Match(xml, @"<Settings>.*?</Settings>", RegexOptions.Singleline);
-                var s = new StartItem { Kind = StartKind.Task, Name = Path.GetFileName(f), FilePath = rel };
+                var s = new StartItem { Kind = StartKind.Task, Name = Sys.NameOf(rel), FilePath = rel };
                 string exe = System.Net.WebUtility.HtmlDecode(cmd.Groups[1].Value).Trim().Trim('"');
                 s.Command = (exe.Contains(" ") ? "\"" + exe + "\"" : exe) + (args.Success ? " " + System.Net.WebUtility.HtmlDecode(args.Groups[1].Value) : "");
                 s.Enabled = !Regex.IsMatch(settings.Value, @"<Enabled>\s*false\s*</Enabled>", RegexOptions.IgnoreCase);
                 Describe(s);
+                if (rel.StartsWith("\\Microsoft\\", StringComparison.OrdinalIgnoreCase) && (s.Exe.Length == 0 || LeftoverScanner.InWindows(s.Exe))) continue;   // rangée hors de "Windows" (Xbox...), mais à lui
                 list.Add(s);
             }
         }
@@ -201,6 +234,7 @@ namespace Exile
             var list = new List<StartItem>();
             FromStore(list, all);
             FromRegistry(list, RegistryHive.CurrentUser, Cv + @"\Run", "Run");
+            FromRegistry(list, RegistryHive.CurrentUser, @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run", "Run32");
             FromRegistry(list, RegistryHive.LocalMachine, Cv + @"\Run", "Run");
             FromRegistry(list, RegistryHive.LocalMachine, @"SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run", "Run32");
             FromFolder(list, RegistryHive.CurrentUser, Environment.SpecialFolder.Startup);
