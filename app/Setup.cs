@@ -57,8 +57,9 @@ namespace Exile
             folder = Environment.ExpandEnvironmentVariables((folder ?? "").Trim().Trim('"'));
             if (folder.Length < 4 || folder[1] != ':' || folder[2] != '\\') throw new IOException(L.T("the full path of a folder is needed, such as C:\\Exile", "il faut le chemin complet d'un dossier, comme C:\\Exile"));
             folder = Path.GetFullPath(folder).TrimEnd('\\');
-            Directory.CreateDirectory(folder);
-            string exe = Path.Combine(folder, "Exile.exe"), data = Path.Combine(folder, "Exile-Data"), ini = Path.Combine(folder, "settings.ini");
+            string home = Settings.HomeOf(folder);   // dans Program Files, l'exe installé cherchera ses réglages et ses données ailleurs que chez lui
+            Directory.CreateDirectory(folder); Directory.CreateDirectory(home);
+            string exe = Path.Combine(folder, "Exile.exe"), data = Path.Combine(home, "Exile-Data"), ini = Path.Combine(home, "settings.ini");
             // Relu puis réécrit, et non copié : la marque "vient d'Internet" ferait réapparaître l'avertissement de Windows à chaque raccourci.
             if (!exe.Equals(Updates.Exe, StringComparison.OrdinalIgnoreCase)) File.WriteAllBytes(exe, File.ReadAllBytes(Updates.Exe));
             if (Directory.Exists(Cleaner.DataDir) && !Directory.Exists(data)) CopyTree(Cleaner.DataDir, data);   // sauvegardes du registre : sans elles, la quarantaine ne pourrait plus tout remettre

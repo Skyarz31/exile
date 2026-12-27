@@ -113,6 +113,10 @@ namespace Exile
                 Settings.Set("theme", "light"); Settings.FilePath = ini; Settings.Load(); Ok(!Settings.On("installed", false), "installation : l'original n'est pas marqué");
                 Setup.Install(place, false); Eq(Settings.Get("theme", ""), "light", "réinstallation : réglages gardés");
                 Ok(Fails(delegate { Setup.Install("Exile", false); }).Length > 0, "installation : chemin incomplet refusé");
+                string own = Path.Combine(Local, "Exile");
+                foreach (var pf in new[] { Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86 }) Eq(Settings.HomeOf(Path.Combine(Environment.GetFolderPath(pf), "Exile")), own, "installation : données hors de " + pf);
+                Eq(Settings.HomeOf(place), place, "installation : données à côté de l'exe");
+                Eq(Settings.HomeOf(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles) + " Exile"), Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles) + " Exile", "installation : nom voisin de Program Files");
             }
             finally { Settings.FilePath = ini; Settings.Load(); }
 
@@ -756,6 +760,26 @@ namespace Exile
                         if (b != null) Ok(Quarantine.Restore(b).Count == 0 && File.Exists(real + "\\app\\x.bin"), "remis à travers le lien");
                     }
                     finally { try { Directory.Delete(link); } catch { } try { Fs.Delete(real); } catch { } }
+                }
+
+                // fichier utilisé, que Windows n'amènera qu'au prochain démarrage (attente simulée)
+                {
+                    string id = "20260103-000000", bd = Make(Path.Combine(Cleaner.BatchesDir, id)), qdir = Path.Combine(root, id), q = qdir + "\\1_app", orig = Make(Path.Combine(work, "utilisé"), "a.bin");
+                    Directory.CreateDirectory(qdir);
+                    File.WriteAllText(bd + "\\manifest.txt", "#Utilisé|2026-01-03 00:00:00\r\nF|" + orig + "|" + q + "|1000\r\n", Encoding.UTF8);
+                    Func<string[]> real = Fs.AtRestartList;
+                    try
+                    {
+                        Fs.AtRestartList = () => new[] { @"\??\" + orig, @"!\??\" + q.ToUpperInvariant(), @"\??\C:\autre", "" };
+                        QBatch b = Quarantine.List().Single();
+                        Ok(b.Waiting && !b.Missing, "attente du redémarrage reconnue");
+                        Eq(Quarantine.Purge(b, null).Count, 1, "vider avant le redémarrage : refusé"); Eq(Quarantine.Restore(b).Count, 1, "remettre avant le redémarrage : refusé");
+                        Ok(Quarantine.List().Count == 1 && Directory.Exists(qdir) && File.Exists(orig + "\\a.bin"), "avant le redémarrage : lot, dossier d'arrivée et original gardés");
+                        Fs.AtRestartList = () => null; Directory.Move(orig, q);   // Windows a redémarré
+                        b = Quarantine.List().Single(); Ok(!b.Waiting && !b.Missing && b.Size == 1000, "après le redémarrage : lot normal");
+                        Ok(Quarantine.Purge(b, null).Count == 0 && !Directory.Exists(qdir) && Quarantine.List().Count == 0, "après le redémarrage : se vide");
+                    }
+                    finally { Fs.AtRestartList = real; }
                 }
 
                 // disque débranché (simulé par un disque virtuel qu'on retire)

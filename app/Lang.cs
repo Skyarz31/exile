@@ -180,16 +180,21 @@ namespace Exile
         public static readonly string Home = FindHome();
         static string FindHome()
         {
-            string here = AppDomain.CurrentDomain.BaseDirectory;
+            string here = AppDomain.CurrentDomain.BaseDirectory, home = HomeOf(here);
+            if (home != here) try { Directory.CreateDirectory(home); } catch { }
+            return home;
+        }
+        // Où un Exile.exe placé dans ce dossier garde ses réglages et ses données. Ne crée rien.
+        public static string HomeOf(string folder)
+        {
+            string here = folder.TrimEnd('\\') + "\\";
             foreach (var f in new[] { Environment.SpecialFolder.ProgramFiles, Environment.SpecialFolder.ProgramFilesX86, Environment.SpecialFolder.Windows })
             {
                 string d = Environment.GetFolderPath(f);
                 if (d.Length == 0 || !here.StartsWith(d.TrimEnd('\\') + "\\", StringComparison.OrdinalIgnoreCase)) continue;
-                string own = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Exile");
-                try { Directory.CreateDirectory(own); } catch { }
-                return own;
+                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Exile");
             }
-            return here;
+            return folder;
         }
         public static string FilePath = Path.Combine(Home, "settings.ini");
         static readonly Dictionary<string, string> values = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

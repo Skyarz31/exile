@@ -349,6 +349,7 @@ namespace Exile
         public long Size;   // taille des fichiers en quarantaine
         public bool Missing;   // des fichiers notés dans le manifeste n'existent plus
         public string Offline = "";   // disque débranché ("E:")
+        public bool Waiting;   // des fichiers n'arriveront qu'au prochain démarrage de Windows
         internal bool FromDrive;      // retrouvé sur le disque, sans Exile-Data
     }
 
@@ -393,7 +394,7 @@ namespace Exile
                 long s = 0;
                 bool noted = f.Length > 3 && long.TryParse(f[3], NumberStyles.None, CultureInfo.InvariantCulture, out s);
                 if (!Directory.Exists(f[2].Substring(0, 3))) { b.Offline = f[2].Substring(0, 2); b.Size += s; continue; }
-                if (!Fs.Exists(f[2])) { b.Missing = true; continue; }
+                if (!Fs.Exists(f[2])) { if (Fs.ComesAtRestart(f[2])) b.Waiting = true; else b.Missing = true; continue; }
                 b.Size += noted ? s : Disk.SizeOf(f[2], CancellationToken.None);   // sans taille : lots créés par une version précédente
             }
         }
@@ -491,9 +492,15 @@ namespace Exile
             return File.Exists(near) ? near : noted;
         }
 
+        // Des fichiers de ce lot sont encore à leur place, et Windows les amènera ici au prochain démarrage. D'ici là on ne touche pas au lot :
+        // le vider ferait échouer ce déplacement sans rien dire, le remettre serait défait au démarrage. Relu à chaque fois, jamais mémorisé.
+        static bool Waits(QBatch b) { return b.Lines.Select(Fields).Any(f => f[0] == "F" && !Fs.Exists(f[2]) && Fs.ComesAtRestart(f[2])); }
+        static List<string> RestartFirst(QBatch b) { return new List<string> { b.Program + " : " + L.T("Restart the computer to finish", "Redémarre l'ordinateur pour finir") }; }
+
         // Remet les éléments à leur place d'origine. Retourne les erreurs (liste vide = tout restauré).
         public static List<string> Restore(QBatch b)
         {
+            if (Waits(b)) return RestartFirst(b);
             var errors = new List<string>();
             var remaining = new List<string>();
             foreach (string l in Enumerable.Reverse(b.Lines))   // ordre inverse du nettoyage : fichiers d'abord, services à la fin
@@ -541,6 +548,7 @@ namespace Exile
         // Supprime DÉFINITIVEMENT le contenu de la quarantaine (c'est là que l'espace disque est vraiment libéré).
         public static List<string> Purge(QBatch b, Action<string> progress)
         {
+            if (Waits(b)) return RestartFirst(b);
             var errors = new List<string>();
             var remaining = new List<string>();
             foreach (string l in b.Lines)

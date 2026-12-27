@@ -392,7 +392,7 @@ namespace Exile
             right.Children.Add(Ui.Margin(Ui.Button(L.T("Journal", "Journal"), "\uE7C3", "SzButton", OpenJournal), 8, 0, 0, 0));
             if (all.Count > 0)
             {
-                List<QBatch> here = all.Where(b => b.Offline.Length == 0).ToList();
+                List<QBatch> here = all.Where(b => b.Offline.Length == 0 && !b.Waiting).ToList();
                 Button purge = Ui.Button(L.T("Empty all", "Tout vider"), "\uE74D", "DangerButton", delegate { Purge(here); });
                 purge.IsEnabled = !Main.Busy && here.Count > 0;
                 right.Children.Add(Ui.Margin(purge, 8, 0, 0, 0));
@@ -419,14 +419,14 @@ namespace Exile
                 r.MinHeight = 62; r.Margin = new Thickness(20, 0, 14, 0);
                 var n = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 10, 16, 10) };
                 n.Children.Add(Ui.Text(b.Program, 14, "TText", true));
-                n.Children.Add(Ui.Text(L.Date(b.Date) + "  •  " + L.Count(b.Count, "item", "items", "élément", "éléments") + (age >= 30 ? "  •  " + string.Format(L.T("for {0} days", "depuis {0} jours"), age) : "") + (off ? "  •  " + string.Format(L.T("on drive {0}, which is not connected", "sur le disque {0}, qui n'est pas branché"), b.Offline) : b.Missing ? "  •  " + L.T("some files are gone", "des fichiers ont disparu") : "") + (b.Unknown.Count > 0 ? "  •  " + L.Count(b.Unknown.Count, "unreadable line", "unreadable lines", "ligne illisible", "lignes illisibles") : ""), 12.5, off ? "TWarn" : b.Missing || b.Unknown.Count > 0 ? "TDanger" : "TMuted"));
+                n.Children.Add(Ui.Text(L.Date(b.Date) + "  •  " + L.Count(b.Count, "item", "items", "élément", "éléments") + (age >= 30 ? "  •  " + string.Format(L.T("for {0} days", "depuis {0} jours"), age) : "") + (off ? "  •  " + string.Format(L.T("on drive {0}, which is not connected", "sur le disque {0}, qui n'est pas branché"), b.Offline) : b.Waiting ? "  •  " + L.T("Restart the computer to finish", "Redémarre l'ordinateur pour finir") : b.Missing ? "  •  " + L.T("some files are gone", "des fichiers ont disparu") : "") + (b.Unknown.Count > 0 ? "  •  " + L.Count(b.Unknown.Count, "unreadable line", "unreadable lines", "ligne illisible", "lignes illisibles") : ""), 12.5, off || b.Waiting ? "TWarn" : b.Missing || b.Unknown.Count > 0 ? "TDanger" : "TMuted"));
                 n.ToolTip = string.Join("\n", b.Lines.Take(12).Select(l => { string[] f = Quarantine.Fields(l); return f == null ? l : f[0] == "R" ? L.T("Registry backup", "Sauvegarde du registre") : f[0] == "V" ? f[1] + "\\" + f[2] : f[1]; }).ToArray());
                 Ui.At(r, n, 0, 0);
                 TextBlock size = Ui.Text(b.Size > 0 ? L.Size(b.Size) : "", 14, "TText", true); size.VerticalAlignment = VerticalAlignment.Center;
                 Ui.At(r, size, 0, 1);
                 var act = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
                 Button back = Ui.Button(L.T("Put back", "Remettre"), "\uE7A7", "SzButton", delegate { Restore(b); }), del = Ui.Button(L.T("Empty", "Vider"), null, "QuietButton", delegate { Purge(new List<QBatch> { b }); });
-                back.IsEnabled = del.IsEnabled = !Main.Busy && !off;
+                back.IsEnabled = del.IsEnabled = !Main.Busy && !off && !b.Waiting;
                 AutomationProperties.SetName(back, L.T("Put back", "Remettre")); AutomationProperties.SetHelpText(back, b.Program);
                 act.Children.Add(back); act.Children.Add(Ui.Margin(del, 6, 0, 0, 0));
                 Ui.At(r, act, 0, 2);
@@ -447,7 +447,7 @@ namespace Exile
         public async void Resume(List<string> ids)
         {
             List<QBatch> all = await Task.Run(() => Quarantine.List());
-            List<QBatch> same = all.Where(b => ids.Contains(b.Id) && b.Offline.Length == 0).ToList();
+            List<QBatch> same = all.Where(b => ids.Contains(b.Id) && b.Offline.Length == 0 && !b.Waiting).ToList();
             if (same.Count > 0) Purge(same);
         }
 

@@ -11,6 +11,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
+using Microsoft.Win32;
 
 namespace Exile
 {
@@ -134,6 +135,21 @@ namespace Exile
 
         // Demande à Windows de faire le déplacement ou la suppression au prochain démarrage, avant que quoi que ce soit n'ouvre ces fichiers.
         public static bool MoveAtRestart(string from, string to) { return MoveFileEx(Long(from), Long(to), 4); }
+
+        // Ce que Windows fera au prochain démarrage. Remplaçable par les tests, qui ne laissent rien en attente.
+        public static Func<string[]> AtRestartList = delegate
+        {
+            try { using (RegistryKey k = Registry.LocalMachine.OpenSubKey(@"SYSTEM\CurrentControlSet\Control\Session Manager")) return k == null ? null : k.GetValue("PendingFileRenameOperations") as string[]; }
+            catch { return null; }
+        };
+        // Un déplacement vers ce chemin attend-il le prochain démarrage ?
+        public static bool ComesAtRestart(string to)
+        {
+            string name = @"\??\" + to.TrimEnd('\\');   // précédé de "!" si la destination peut être remplacée
+            foreach (string s in AtRestartList() ?? new string[0]) if (s.TrimStart('!').Equals(name, StringComparison.OrdinalIgnoreCase)) return true;
+            return false;
+        }
+
         public static bool DeleteAtRestart(string path)   // le contenu d'abord : Windows ne retire que des dossiers vides
         {
             path = path.TrimEnd('\\');
