@@ -108,7 +108,9 @@ namespace Exile
             try
             {
                 string exe = Setup.Install("\"" + place + "\\\"", false);
-                Ok(exe == Path.Combine(place, "Exile.exe") && new FileInfo(exe).Length == new FileInfo(Updates.Exe).Length && File.Exists(Path.Combine(place, @"Exile-Data\batches\1\manifest.txt")), "installation : fichiers copiés");
+                Eq(exe, Path.Combine(Path.GetFullPath(place), "Exile.exe"), "installation : chemin du nouvel exe");   // GetFullPath : le dossier temporaire de GitHub est donné par son nom court (RUNNER~1)
+                Eq(new FileInfo(exe).Length, new FileInfo(Updates.Exe).Length, "installation : exe copié");
+                Ok(File.Exists(Path.Combine(place, @"Exile-Data\batches\1\manifest.txt")), "installation : données copiées");
                 Settings.Load(); Ok(Settings.On("installed", false) && Settings.Get("theme", "") == "dark", "installation : réglages repris");
                 Settings.Set("theme", "light"); Settings.FilePath = ini; Settings.Load(); Ok(!Settings.On("installed", false), "installation : l'original n'est pas marqué");
                 Setup.Install(place, false); Eq(Settings.Get("theme", ""), "light", "réinstallation : réglages gardés");
